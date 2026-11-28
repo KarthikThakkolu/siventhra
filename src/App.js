@@ -19,6 +19,9 @@ import CurtainOrder from "./Pages/CurtainOrder";
 import Wallpapers from "./Pages/Wallpapers";
 import WallpaperDetails from "./Pages/WallpaperDetails";
 import CeilingHangers from "./Pages/CeilingHangers";
+import BlindsPage from "./Pages/BlindsPage";
+import BlindDetailsPage from "./Pages/BlindDetailsPage";
+import BlindsSection from "./Pages/BlindsSection";
 
 function App() {
   return (
@@ -39,6 +42,9 @@ function App() {
         <Route path="/Pages/Wallpapers" element={<Wallpapers />} />
         <Route path="/Pages/WallpaperDetails" element={<WallpaperDetails />} />
         <Route path="/Pages/CeilingHangers" element={<CeilingHangers/>}/>
+        <Route path="/Pages/BlindsPage" element={<BlindsPage/>}/>
+        <Route path="/BlindDetailsPage" element={<BlindDetailsPage/>}/>
+        <Route path="/Pages/BlindsSection" element={<BlindsSection />} />
       </Routes>
 
       <Footer />

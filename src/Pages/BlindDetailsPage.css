@@ -1,0 +1,1142 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+.blind-detail-page {
+  --bd-green: #243d30;
+  --bd-green-soft: #516953;
+  --bd-cream: #f5f3ed;
+  --bd-paper: #e9e7de;
+  --bd-text: #29372e;
+  --bd-muted: #85877e;
+  --bd-border: #dcdad0;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--bd-cream);
+  color: var(--bd-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.blind-detail-main-photo,
+.blind-detail-thumbnail-photo,
+.blind-detail-story-photo,
+.blind-detail-story-small-photo,
+.blind-detail-room-image,
+.blind-detail-custom-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blind-detail-main-photo,
+.blind-detail-story-photo,
+.blind-detail-room-image,
+.blind-detail-custom-photo {
+  transition: transform 0.7s ease;
+}
+
+/* BREADCRUMB */
+
+.blind-detail-hero {
+  padding: 22px 5.5% 110px;
+}
+
+.blind-detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.blind-detail-back,
+.blind-detail-breadcrumb-path {
+  color: var(--bd-muted);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.blind-detail-back {
+  cursor: pointer;
+}
+
+.blind-detail-breadcrumb-path {
+  text-align: right;
+}
+
+/* MAIN PRODUCT */
+
+.blind-detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(360px, 0.87fr);
+  align-items: start;
+  gap: 65px;
+}
+
+.blind-detail-gallery {
+  min-width: 0;
+}
+
+.blind-detail-image-main {
+  position: relative;
+  height: min(690px, 62vw);
+  min-height: 470px;
+  overflow: hidden;
+  background: #dfddd4;
+}
+
+.blind-detail-main-photo {
+  object-position: center;
+}
+
+.blind-detail-image-label {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+
+.blind-detail-thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.blind-detail-thumbnail {
+  width: 83px;
+  height: 90px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.58;
+  border: 1px solid transparent;
+  transition: opacity 0.25s ease, border 0.25s ease;
+}
+
+.blind-detail-thumbnail-active {
+  opacity: 1;
+  border-color: var(--bd-green);
+}
+
+.blind-detail-thumbnail-photo {
+  object-position: center;
+}
+
+.blind-detail-gallery-note {
+  margin-left: auto;
+  color: #96988e;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+
+/* PRODUCT INFORMATION */
+
+.blind-detail-info {
+  position: sticky;
+  top: 25px;
+  padding-top: 17px;
+}
+
+.blind-detail-eyebrow,
+.blind-detail-story-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--bd-muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.blind-detail-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #73846c;
+  flex-shrink: 0;
+}
+
+.blind-detail-heading {
+  margin-top: 32px;
+}
+
+.blind-detail-model-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 4.2vw, 65px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+}
+
+.blind-detail-model-subtitle {
+  margin-top: 10px;
+  color: var(--bd-green-soft);
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.blind-detail-description {
+  margin-top: 25px;
+  max-width: 450px;
+  color: #76786f;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.blind-detail-divider {
+  width: 100%;
+  height: 1px;
+  margin: 30px 0;
+  background: var(--bd-border);
+}
+
+/* OPTIONS */
+
+.blind-detail-choice-block {
+  width: 100%;
+}
+
+.blind-detail-choice-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.blind-detail-choice-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #344238;
+}
+
+.blind-detail-choice-count,
+.blind-detail-fabric-name {
+  color: #87897f;
+  font-size: 10px;
+}
+
+.blind-detail-light-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.blind-detail-light-option {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.blind-detail-light-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 83px;
+  padding: 12px;
+  border: 1px solid var(--bd-border);
+  background: #eeece5;
+  transition: border 0.25s ease, background 0.25s ease;
+}
+
+.blind-detail-light-option-active .blind-detail-light-icon {
+  border-color: var(--bd-green);
+  background: #e5e6dc;
+}
+
+.blind-light-graphic {
+  width: 36px;
+  height: 47px;
+  border: 1px solid #8c9284;
+  background: repeating-linear-gradient(
+    180deg,
+    #d8d8cd 0px,
+    #d8d8cd 4px,
+    #9da295 5px,
+    #9da295 7px
+  );
+}
+
+.blind-light-graphic-0 {
+  background: repeating-linear-gradient(
+    180deg,
+    #e7e2d7 0px,
+    #e7e2d7 5px,
+    #b9b9ac 6px,
+    #b9b9ac 7px
+  );
+}
+
+.blind-light-graphic-1 {
+  background: repeating-linear-gradient(
+    180deg,
+    #b4b4a8 0px,
+    #b4b4a8 4px,
+    #e1dfd4 5px,
+    #e1dfd4 8px
+  );
+}
+
+.blind-light-graphic-2 {
+  background: repeating-linear-gradient(
+    180deg,
+    #858b7e 0px,
+    #858b7e 6px,
+    #858b7e 7px,
+    #858b7e 8px
+  );
+}
+
+.blind-detail-light-name {
+  margin-top: 10px;
+  color: #7d8076;
+  font-size: 9px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.blind-detail-light-option-active .blind-detail-light-name {
+  color: var(--bd-green);
+  font-weight: 600;
+}
+
+/* FABRIC SWATCHES */
+
+.blind-detail-fabric-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.blind-detail-fabric-swatch {
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border 0.2s ease;
+}
+
+.blind-detail-fabric-swatch-active {
+  border-color: var(--bd-green);
+}
+
+.blind-detail-fabric-color {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(80, 80, 70, 0.12);
+}
+
+.blind-detail-fabric-caption {
+  margin-top: 15px;
+  color: #92948a;
+  font-size: 7px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+/* QUOTE */
+
+.blind-detail-order-note {
+  margin-bottom: 15px;
+  color: #888b80;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.blind-detail-quote-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 22px;
+  background: var(--bd-green);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.blind-detail-quote-arrow {
+  font-size: 17px;
+}
+
+.blind-detail-order-meta {
+  margin-top: 13px;
+  color: #85877e;
+  font-size: 9px;
+  text-align: center;
+}
+
+.blind-detail-order-meta span {
+  padding: 0 5px;
+}
+
+/* STORY */
+
+.blind-detail-story {
+  padding: 100px 7.5% 120px;
+  background: #e9e7de;
+}
+
+.blind-detail-story-top {
+  margin-bottom: 55px;
+}
+
+.blind-detail-story-heading {
+  margin-top: 28px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.blind-detail-story-italic {
+  color: #687964;
+  font-style: italic;
+}
+
+.blind-detail-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  gap: 60px;
+  align-items: end;
+}
+
+.blind-detail-story-image-large {
+  position: relative;
+  height: 650px;
+  overflow: hidden;
+  background: #d6d3ca;
+}
+
+.blind-detail-story-image-caption {
+  position: absolute;
+  bottom: 23px;
+  left: 23px;
+  color: white;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.blind-detail-story-text {
+  padding-bottom: 15px;
+}
+
+.blind-detail-story-small-image {
+  height: 290px;
+  overflow: hidden;
+  background: #d6d3ca;
+}
+
+.blind-detail-story-paragraph {
+  margin-top: 27px;
+  color: #72756b;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.blind-detail-story-signature {
+  margin-top: 30px;
+  color: #435643;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* FEATURES */
+
+.blind-detail-features {
+  padding: 110px 7.5%;
+}
+
+.blind-detail-features-header {
+  margin-bottom: 45px;
+}
+
+.blind-detail-features-title {
+  margin-top: 25px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4.7vw, 63px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.blind-detail-features-title span {
+  display: block;
+  color: #657763;
+  font-style: italic;
+}
+
+.blind-detail-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--bd-border);
+  border-bottom: 1px solid var(--bd-border);
+}
+
+.blind-detail-feature-card {
+  min-height: 205px;
+  padding: 25px;
+  border-right: 1px solid var(--bd-border);
+}
+
+.blind-detail-feature-card:first-child {
+  border-left: 1px solid var(--bd-border);
+}
+
+.blind-detail-feature-number {
+  color: #909287;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.blind-detail-feature-symbol {
+  margin-top: 25px;
+  color: #667963;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+}
+
+.blind-detail-feature-text {
+  margin-top: 15px;
+  color: #37483a;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.blind-detail-features-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  gap: 20px;
+  margin-top: 25px;
+  color: #596b55;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  cursor: pointer;
+}
+
+.blind-detail-features-toggle span {
+  font-size: 17px;
+}
+
+/* ROOM GALLERY */
+
+.blind-detail-rooms {
+  padding: 85px 7.5% 115px;
+  background: #e9e7de;
+}
+
+.blind-detail-rooms-heading {
+  margin-bottom: 42px;
+}
+
+.blind-detail-rooms-title {
+  margin-top: 24px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 5vw, 67px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.blind-detail-rooms-title span {
+  color: #667762;
+  font-style: italic;
+}
+
+.blind-detail-room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.blind-detail-room-card {
+  min-width: 0;
+}
+
+.blind-detail-room-image-wrap {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  background: #d5d3ca;
+}
+
+.blind-detail-room-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  color: white;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.blind-detail-room-name {
+  margin-top: 16px;
+  color: #36473a;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+}
+
+/* CUSTOM FIT */
+
+.blind-detail-custom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bd-green);
+  color: white;
+}
+
+.blind-detail-custom-image {
+  min-height: 580px;
+  overflow: hidden;
+}
+
+.blind-detail-custom-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 10%;
+}
+
+.blind-detail-custom-label {
+  color: #c1cabb;
+}
+
+.blind-detail-custom-title {
+  margin-top: 28px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 4.4vw, 62px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.blind-detail-custom-title span {
+  display: block;
+  color: #cbd5c5;
+  font-style: italic;
+}
+
+.blind-detail-custom-description {
+  max-width: 370px;
+  margin-top: 24px;
+  color: #d2d9d0;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.blind-detail-custom-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: fit-content;
+  min-width: 255px;
+  margin-top: 35px;
+  padding: 17px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+}
+
+/* FINAL CTA */
+
+.blind-detail-final {
+  padding: 110px 25px;
+  text-align: center;
+  background: var(--bd-cream);
+}
+
+.blind-detail-final-eyebrow {
+  color: #788071;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.blind-detail-final-title {
+  margin-top: 28px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 78px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.blind-detail-final-title span {
+  display: block;
+  color: #667862;
+  font-style: italic;
+}
+
+.blind-detail-final-description {
+  max-width: 400px;
+  margin: 24px auto 0;
+  color: #777a70;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.blind-detail-final-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  width: fit-content;
+  min-width: 250px;
+  margin: 32px auto 0;
+  padding: 18px 20px;
+  background: var(--bd-green);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+}
+
+/* INTERACTION STATES */
+
+@media (hover: hover) {
+  .blind-detail-back:hover {
+    color: var(--bd-green);
+  }
+
+  .blind-detail-main-photo:hover,
+  .blind-detail-story-photo:hover,
+  .blind-detail-room-image:hover,
+  .blind-detail-custom-photo:hover {
+    transform: scale(1.025);
+  }
+
+  .blind-detail-thumbnail:hover {
+    opacity: 1;
+  }
+
+  .blind-detail-quote-button:hover,
+  .blind-detail-final-button:hover {
+    background: #405b48;
+  }
+
+  .blind-detail-custom-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .blind-detail-hero {
+    padding: 20px 4.5% 85px;
+  }
+
+  .blind-detail-main {
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 0.85fr);
+    gap: 35px;
+  }
+
+  .blind-detail-image-main {
+    min-height: 430px;
+    height: 58vw;
+  }
+
+  .blind-detail-info {
+    top: 15px;
+  }
+
+  .blind-detail-model-title {
+    font-size: clamp(40px, 5vw, 56px);
+  }
+
+  .blind-detail-model-subtitle {
+    font-size: 21px;
+  }
+
+  .blind-detail-story {
+    padding: 85px 5.5%;
+  }
+
+  .blind-detail-story-grid {
+    gap: 35px;
+  }
+
+  .blind-detail-story-image-large {
+    height: 530px;
+  }
+
+  .blind-detail-story-small-image {
+    height: 230px;
+  }
+
+  .blind-detail-features {
+    padding: 85px 5.5%;
+  }
+
+  .blind-detail-feature-card {
+    padding: 20px;
+  }
+
+  .blind-detail-rooms {
+    padding: 75px 5.5% 90px;
+  }
+
+  .blind-detail-room-image-wrap {
+    height: 300px;
+  }
+
+  .blind-detail-custom-content {
+    padding: 65px 8%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  .blind-detail-hero {
+    padding: 16px 16px 75px;
+  }
+
+  .blind-detail-breadcrumb {
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .blind-detail-back,
+  .blind-detail-breadcrumb-path {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .blind-detail-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .blind-detail-image-main {
+    min-height: 0;
+    height: 110vw;
+    max-height: 620px;
+  }
+
+  .blind-detail-image-label {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 7px;
+  }
+
+  .blind-detail-thumbnails {
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .blind-detail-thumbnail {
+    width: 68px;
+    height: 70px;
+  }
+
+  .blind-detail-gallery-note {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .blind-detail-info {
+    position: static;
+    padding-top: 5px;
+  }
+
+  .blind-detail-heading {
+    margin-top: 23px;
+  }
+
+  .blind-detail-model-title {
+    font-size: clamp(43px, 12vw, 60px);
+  }
+
+  .blind-detail-model-subtitle {
+    font-size: 21px;
+  }
+
+  .blind-detail-description {
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .blind-detail-divider {
+    margin: 23px 0;
+  }
+
+  .blind-detail-light-icon {
+    height: 75px;
+  }
+
+  .blind-detail-light-name {
+    font-size: 8px;
+  }
+
+  .blind-detail-fabric-swatches {
+    gap: 11px;
+  }
+
+  .blind-detail-fabric-swatch {
+    width: 38px;
+    height: 38px;
+  }
+
+  .blind-detail-quote-button {
+    padding: 17px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .blind-detail-order-meta {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+
+  .blind-detail-story {
+    padding: 70px 18px 80px;
+  }
+
+  .blind-detail-story-top {
+    margin-bottom: 30px;
+  }
+
+  .blind-detail-story-heading {
+    margin-top: 22px;
+    font-size: clamp(39px, 10vw, 57px);
+    letter-spacing: -1.3px;
+  }
+
+  .blind-detail-story-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .blind-detail-story-image-large {
+    height: 105vw;
+    max-height: 530px;
+  }
+
+  .blind-detail-story-image-caption {
+    bottom: 15px;
+    left: 15px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .blind-detail-story-text {
+    padding-bottom: 0;
+  }
+
+  .blind-detail-story-small-image {
+    height: 70vw;
+    max-height: 340px;
+  }
+
+  .blind-detail-story-paragraph {
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 2;
+  }
+
+  .blind-detail-story-signature {
+    margin-top: 22px;
+    font-size: 16px;
+  }
+
+  .blind-detail-features {
+    padding: 70px 18px;
+  }
+
+  .blind-detail-features-header {
+    margin-bottom: 28px;
+  }
+
+  .blind-detail-features-title {
+    margin-top: 20px;
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .blind-detail-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blind-detail-feature-card {
+    min-height: 175px;
+    padding: 17px;
+    border-bottom: 1px solid var(--bd-border);
+  }
+
+  .blind-detail-feature-card:nth-child(odd) {
+    border-left: 1px solid var(--bd-border);
+  }
+
+  .blind-detail-feature-card:nth-child(even) {
+    border-right: 1px solid var(--bd-border);
+  }
+
+  .blind-detail-feature-symbol {
+    margin-top: 20px;
+    font-size: 29px;
+  }
+
+  .blind-detail-feature-text {
+    font-size: 10px;
+  }
+
+  .blind-detail-rooms {
+    padding: 70px 18px 80px;
+  }
+
+  .blind-detail-rooms-heading {
+    margin-bottom: 28px;
+  }
+
+  .blind-detail-rooms-title {
+    margin-top: 20px;
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .blind-detail-room-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .blind-detail-room-image-wrap {
+    height: 105vw;
+    max-height: 480px;
+  }
+
+  .blind-detail-room-name {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .blind-detail-custom {
+    grid-template-columns: 1fr;
+  }
+
+  .blind-detail-custom-image {
+    min-height: 0;
+    height: 100vw;
+    max-height: 520px;
+  }
+
+  .blind-detail-custom-content {
+    padding: 55px 23px 65px;
+  }
+
+  .blind-detail-custom-title {
+    margin-top: 23px;
+    font-size: 42px;
+  }
+
+  .blind-detail-custom-description {
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .blind-detail-custom-button {
+    width: 100%;
+    min-width: 0;
+    margin-top: 28px;
+    padding: 16px;
+    font-size: 8px;
+  }
+
+  .blind-detail-final {
+    padding: 80px 20px;
+  }
+
+  .blind-detail-final-title {
+    margin-top: 22px;
+    font-size: 44px;
+    letter-spacing: -1px;
+  }
+
+  .blind-detail-final-description {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .blind-detail-final-button {
+    width: 100%;
+    max-width: 290px;
+    min-width: 0;
+    margin-top: 28px;
+    padding: 17px;
+    font-size: 8px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .blind-detail-hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .blind-detail-breadcrumb-path {
+    font-size: 7px;
+  }
+
+  .blind-detail-thumbnail {
+    width: 58px;
+    height: 62px;
+  }
+
+  .blind-detail-gallery-note {
+    font-size: 6px;
+  }
+
+  .blind-detail-model-title {
+    font-size: 42px;
+  }
+
+  .blind-detail-light-options {
+    gap: 7px;
+  }
+
+  .blind-detail-light-icon {
+    height: 68px;
+  }
+
+  .blind-detail-fabric-swatch {
+    width: 34px;
+    height: 34px;
+  }
+
+  .blind-detail-order-meta {
+    font-size: 7px;
+  }
+
+  .blind-detail-feature-card {
+    padding: 14px;
+  }
+
+  .blind-detail-features-title,
+  .blind-detail-rooms-title {
+    font-size: 35px;
+  }
+}

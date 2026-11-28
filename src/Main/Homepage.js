@@ -25,7 +25,7 @@ const slides = [
         eyebrow: "03 / LIGHT & LIVING",
         title: "Let the light\nfind its place.",
         description: "Beautiful window solutions that balance light, privacy and everyday comfort.",
-        link: "/Pages/Blinds",
+        link: "/Pages/BlindsPage",
         label: "Window Blinds",
     },
 ];
@@ -55,7 +55,7 @@ const collections = [
     category: "CONTROL / COMFORT / STYLE",
         description: "A smarter way to shape sunlight, privacy and the mood of your room.",
         image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-        link: "/Pages/Blinds",
+        link: "/Pages/BlindsPage",
         style: "collection-small",
     },
     {
@@ -72,7 +72,7 @@ const collections = [
 const services = [
     { number: "01", title: "Curtains", detail: "Custom fabric & finishing", link: "/Pages/CurtainExplorer" },
     { number: "02", title: "Wallpapers", detail: "Patterns & wall textures", link: "/Pages/Wallpapers" },
-    { number: "03", title: "Window Blinds", detail: "Roller, zebra & roman", link: "/Pages/Blinds" },
+    { number: "03", title: "Window Blinds", detail: "Roller, zebra & roman", link: "/Pages/BlindsPage" },
     { number: "04", title: "Wooden Flooring", detail: "SPC & laminate flooring", link: "/Pages/Flooring" },
     { number: "05", title: "PVC Wall Panels", detail: "Decorative wall solutions", link: "/Pages/PVC" },
     { number: "06", title: "Room Partitions", detail: "Space & privacy design", link: "/Pages/Partitions" },
