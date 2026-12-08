@@ -1,656 +1,643 @@
 
-import React, { useState, useEffect, useCallback } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Homepage.css";
 
 const slides = [
-    {
-        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=90",
-        eyebrow: "01 / CURTAIN COLLECTION",
-        title: "Spaces that\nfeel like you.",
-        description: "Thoughtfully chosen interiors. Beautifully finished spaces. A feeling that stays.",
-        link: "/Pages/Curtains",
-        label: "Curtains",
-    },
-    {
-        image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2200&q=90",
-        eyebrow: "02 / WALL DESIGN",
-        title: "A wall can\nchange everything.",
-        description: "Bring your walls to life with textures, tones and patterns that tell your story.",
-        link: "/Pages/Wallpapers",
-        label: "Wallpapers",
-    },
-    {
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90",
-        eyebrow: "03 / LIGHT & LIVING",
-        title: "Let the light\nfind its place.",
-        description: "Beautiful window solutions that balance light, privacy and everyday comfort.",
-        link: "/Pages/BlindsPage",
-        label: "Window Blinds",
-    },
+  {
+    eyebrow: "SIVENTHRA INTERIOR & DECORS",
+    title: "Spaces that feel\nbeautifully yours.",
+    description:
+      "Thoughtfully selected curtains, blinds, wallpapers and interior solutions to bring comfort and character into every corner.",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90",
+    action: "Explore our collections",
+    path: "/Pages/Curtains",
+  },
+  {
+    eyebrow: "DESIGN YOUR EVERYDAY",
+    title: "A little detail.\nA whole new feeling.",
+    description:
+      "Discover textures, light-filtering fabrics and contemporary finishes that make your home feel complete.",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90",
+    action: "Discover wallpapers",
+    path: "/Pages/Wallpapers",
+  },
+  {
+    eyebrow: "COMFORT MEETS STYLE",
+    title: "Make room\nfor better living.",
+    description:
+      "From elegant window treatments to practical home solutions, find the right finish for your space.",
+    image:
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=90",
+    action: "Explore blinds",
+    path: "/Pages/BlindsPage",
+  },
 ];
 
 const collections = [
-    {
-        number: "01",
-        title: "Curtains",
-        category: "FABRIC / LIGHT / ELEGANCE",
-        description: "Make every window a statement with beautifully tailored curtains and textures.",
-        image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85",
-        link: "/Pages/CurtainExplorer",
-        style: "collection-large",
-    },
-    {
-        number: "02",
-        title: "Wallpapers",
-        category: "PATTERN / PERSONALITY / DEPTH",
-        description: "Walls with character. Explore designs that bring personality into every corner.",
-        image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85",
-        link: "/Pages/Wallpapers",
-        style: "collection-small",
-    },
-    {
-        number: "03",
-        title: "Window Blinds",
-    category: "CONTROL / COMFORT / STYLE",
-        description: "A smarter way to shape sunlight, privacy and the mood of your room.",
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-        link: "/Pages/BlindsPage",
-        style: "collection-small",
-    },
-    {
-        number: "04",
-        title: "Flooring",
-        category: "FOUNDATION / WARMTH / DETAIL",
-        description: "Understated flooring that brings the whole space together.",
-        image: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=85",
-        link: "/Pages/CeilingHangers",
-        style: "collection-large",
-    },
+  {
+    number: "01",
+    title: "Curtains & Drapes",
+    category: "SOFT FURNISHINGS",
+    description:
+      "Sheers, blackout curtains and custom drapes that bring warmth, privacy and personality to your windows.",
+    image:
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85",
+    path: "/Pages/Curtains",
+    link: "Explore curtains",
+  },
+  {
+    number: "02",
+    title: "Designer Blinds",
+    category: "WINDOW SOLUTIONS",
+    description:
+      "Roller, zebra, Roman and more—beautiful light control with a clean, contemporary finish.",
+    image:
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85",
+    path: "/Pages/BlindsPage",
+    link: "Explore blinds",
+  },
+  {
+    number: "03",
+    title: "Wallpapers",
+    category: "WALL FINISHES",
+    description:
+      "Give your walls a new identity with refined patterns, textures and statement designs.",
+    image:
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85",
+    path: "/Pages/Wallpapers",
+    link: "Explore wallpapers",
+  },
+  {
+    number: "04",
+    title: "Ceiling Hangers",
+    category: "SMART HOME DETAILS",
+    description:
+      "Practical ceiling-mounted drying solutions designed to keep everyday spaces organised.",
+    image:
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85",
+    path: "/Pages/CeilingHangers",
+    link: "Explore solutions",
+  },
 ];
 
 const services = [
-    { number: "01", title: "Curtains", detail: "Custom fabric & finishing", link: "/Pages/CurtainExplorer" },
-    { number: "02", title: "Wallpapers", detail: "Patterns & wall textures", link: "/Pages/Wallpapers" },
-    { number: "03", title: "Window Blinds", detail: "Roller, zebra & roman", link: "/Pages/BlindsPage" },
-    { number: "04", title: "Wooden Flooring", detail: "SPC & laminate flooring", link: "/Pages/Flooring" },
-    { number: "05", title: "PVC Wall Panels", detail: "Decorative wall solutions", link: "/Pages/PVC" },
-    { number: "06", title: "Room Partitions", detail: "Space & privacy design", link: "/Pages/Partitions" },
-    { number: "07", title: "Mosquito Mesh", detail: "Protection with a clear view", link: "/Pages/Mesh" },
-    { number: "08", title: "Ceiling Hangers", detail: "Modern drying systems", link: "/Pages/CeilingHangers" },
+  {
+    icon: "✦",
+    title: "Custom Curtains",
+    text: "Made-to-measure fabrics, tracks and stitching.",
+    path: "/Pages/Curtains",
+  },
+  {
+    icon: "◫",
+    title: "Window Blinds",
+    text: "Modern styles for light, privacy and comfort.",
+    path: "/Pages/BlindsSection",
+  },
+  {
+    icon: "▧",
+    title: "Wall Treatments",
+    text: "Wallpaper, panels and distinctive textures.",
+    path: "/Pages/Wallpapers",
+  },
+  {
+    icon: "⌂",
+    title: "Interior Solutions",
+    text: "Thoughtful finishing touches for your home.",
+    path: "/orderrequest",
+  },
 ];
 
 const testimonials = [
-    {
-        name: "Karthik Thakkolu",
-        location: "Homeowner · Nellore",
-        image: "https://i.pravatar.cc/150?img=12",
-        review: "Excellent work by Siventhra Interiors. Wallpaper installation and mosquito mesh quality exceeded my expectations. The finishing was premium, the staff were professional, and the project was completed on time. Highly recommended for home interiors.",
-    },
-    {
-        name: "Our Happy Customer",
-        location: "Homeowner",
-        image: "https://i.pravatar.cc/150?img=47",
-        review: "Beautiful quality and excellent finishing. The team helped us choose the right designs for our home. Everything looks elegant and feels comfortable.",
-    },
-    {
-        name: "Our Happy Customer",
-        location: "Homeowner",
-        image: "https://i.pravatar.cc/150?img=32",
-        review: "A wonderful experience from choosing the materials to the final installation. The design, attention to detail and overall work were impressive.",
-    },
+  {
+    quote:
+      "The finish, fabric quality and installation were excellent. The team helped us choose exactly what suited our home.",
+    name: "Happy Customer",
+    place: "Residential project",
+  },
+  {
+    quote:
+      "A lovely range of designs and a smooth experience from selection to completion. Highly recommended.",
+    name: "Happy Customer",
+    place: "Interior styling project",
+  },
+  {
+    quote:
+      "Professional guidance and beautiful results. Our windows and living space look completely refreshed.",
+    name: "Happy Customer",
+    place: "Home improvement project",
+  },
 ];
 
-const Homepage = () => {
-    const navigate = useNavigate();
-    const [current, setCurrent] = useState(0);
-    const [reviewIndex, setReviewIndex] = useState(0);
-
-    const nextSlide = useCallback(() => {
-        setCurrent((prev) => (prev + 1) % slides.length);
-    }, []);
-
-    const prevSlide = useCallback(() => {
-        setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
-    }, []);
-
-    useEffect(() => {
-        const timer = setInterval(nextSlide, 6500);
-        return () => clearInterval(timer);
-    }, [nextSlide]);
-
-    useEffect(() => {
-        const elements = document.querySelectorAll(".home-reveal");
-
-        if (!("IntersectionObserver" in window)) {
-            elements.forEach((element) => element.classList.add("home-visible"));
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("home-visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -40px 0px",
-            }
-        );
-
-        elements.forEach((element) => observer.observe(element));
-
-        return () => observer.disconnect();
-    }, []);
-
-    const nextReview = () => {
-        setReviewIndex((prev) => (prev + 1) % testimonials.length);
-    };
-
-    const prevReview = () => {
-        setReviewIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-    };
-
-    const activeReview = testimonials[reviewIndex];
-
-    return (
-        <main className="sv-homepage">
-
-            {/* ================= HERO ================= */}
-
-            <section className="sv-hero">
-
-                <div className="sv-hero-slides">
-                    {slides.map((slide, index) => (
-                        <div
-                            key={slide.eyebrow}
-                            className={`sv-hero-slide ${index === current ? "sv-active" : ""}`}
-                        >
-                            <img
-                                src={slide.image}
-                                alt={slide.label}
-                                className="sv-hero-image"
-                            />
-
-                            <div className="sv-hero-shade"></div>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="sv-hero-content">
-
-                    <div className="sv-hero-left">
-
-                        <span className="sv-hero-eyebrow" key={slides[current].eyebrow}>
-                            {slides[current].eyebrow}
-                        </span>
-
-                        <h1 className="sv-hero-title" key={`title-${current}`}>
-                            {slides[current].title.split("\n").map((line, index) => (
-                                <span key={index}>
-                                    {line}
-                                    {index === 0 && <br />}
-                                </span>
-                            ))}
-                        </h1>
-
-                        <p className="sv-hero-description" key={`description-${current}`}>
-                            {slides[current].description}
-                        </p>
-
-                        <button
-                            className="sv-hero-cta"
-                            onClick={() => navigate(slides[current].link)}
-                        >
-                            <span>Explore collection</span>
-                            <span className="sv-cta-arrow">↗</span>
-                        </button>
-
-                    </div>
-
-                    <div className="sv-hero-bottom">
-
-                        <div className="sv-hero-note">
-                            <span className="sv-hero-note-line"></span>
-                            <span>Interiors made meaningful</span>
-                        </div>
-
-                        <div className="sv-hero-controls">
-
-                            <span className="sv-hero-counter">
-                                <span>{String(current + 1).padStart(2, "0")}</span>
-                                <span className="sv-counter-divider">/</span>
-                                <span>{String(slides.length).padStart(2, "0")}</span>
-                            </span>
-
-                            <button
-                                className="sv-hero-arrow"
-                                onClick={prevSlide}
-                                aria-label="Previous slide"
-                            >
-                                ←
-                            </button>
-
-                            <button
-                                className="sv-hero-arrow"
-                                onClick={nextSlide}
-                                aria-label="Next slide"
-                            >
-                                →
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div className="sv-hero-side-label">
-                    SIVENTHRA / INTERIOR & DECORS
-                </div>
-
-                <div className="sv-hero-progress">
-                    {slides.map((slide, index) => (
-                        <button
-                            key={slide.label}
-                            className={`sv-progress-item ${index === current ? "sv-progress-active" : ""}`}
-                            onClick={() => setCurrent(index)}
-                            aria-label={`Go to ${slide.label}`}
-                        >
-                            <span></span>
-                        </button>
-                    ))}
-                </div>
-
-            </section>
-
-
-            {/* ================= MOVING TICKER ================= */}
-
-            <section className="sv-ticker" aria-label="Interior design categories">
-
-                <div className="sv-ticker-track">
-                    {[0, 1, 2, 3].map((group) => (
-                        <div className="sv-ticker-group" key={group}>
-                            <span>DESIGN</span>
-                            <span className="sv-ticker-star">✳</span>
-                            <span>TEXTURE</span>
-                            <span className="sv-ticker-star">✳</span>
-                            <span>COMFORT</span>
-                            <span className="sv-ticker-star">✳</span>
-                            <span>DETAIL</span>
-                            <span className="sv-ticker-star">✳</span>
-                        </div>
-                    ))}
-                </div>
-
-            </section>
-
-
-            {/* ================= INTRO ================= */}
-
-            <section className="sv-intro home-reveal">
-
-                <div className="sv-intro-label">
-                    <span className="sv-section-number">01 — OUR WORLD</span>
-                    <span className="sv-label-line"></span>
-                    <span>More than decoration</span>
-                </div>
-
-                <div className="sv-intro-main">
-
-                    <h2>
-                        Your home is a feeling.
-                        <br />
-                        <span>We make it visible.</span>
-                    </h2>
-
-                    <div className="sv-intro-description">
-
-                        <p>
-                            Every room has a story waiting to unfold.
-                            We bring together beautiful materials, thoughtful
-                            details and functional design to create spaces
-                            that feel unmistakably yours.
-                        </p>
-
-                        <Link to="/About" className="sv-text-link">
-                            <span>Get to know us</span>
-                            <span>↗</span>
-                        </Link>
-
-                    </div>
-
-                </div>
-
-                <div className="sv-intro-bottom">
-
-                    <div className="sv-intro-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
-                            alt="Warm modern interior designed with thoughtful details"
-                        />
-                    </div>
-
-                    <div className="sv-intro-stats">
-
-                        <div className="sv-stat">
-                            <strong>500<span>+</span></strong>
-                            <span>Happy customers</span>
-                        </div>
-
-                        <div className="sv-stat">
-                            <strong>30<span>+</span></strong>
-                            <span>Interior solutions</span>
-                        </div>
-
-                        <div className="sv-stat">
-                            <strong>5<span>+</span></strong>
-                            <span>Years of experience</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            {/* ================= COLLECTIONS ================= */}
-
-            <section className="sv-collections">
-
-                <div className="sv-collections-heading home-reveal">
-
-                    <div>
-                        <span className="sv-section-number">02 — THE COLLECTIONS</span>
-
-                        <h2>
-                            Pieces that make
-                            <br />
-                            <span>a space yours.</span>
-                        </h2>
-                    </div>
-
-                    <p>
-                        Explore our collection of textures, materials
-                        and designs. Find the details that make a house
-                        feel like home.
-                    </p>
-
-                </div>
-
-                <div className="sv-collections-grid">
-
-                    {collections.map((item, index) => (
-                        <Link
-                            to={item.link}
-                            className={`sv-collection-card ${item.style} home-reveal`}
-                            key={item.number}
-                            style={{ "--reveal-delay": `${index * 100}ms` }}
-                        >
-
-                            <div className="sv-collection-image">
-                                <img src={item.image} alt={item.title} />
-
-                                <div className="sv-collection-image-shade"></div>
-
-                                <span className="sv-collection-number">
-                                    {item.number}
-                                </span>
-
-                                <span className="sv-collection-open">
-                                    ↗
-                                </span>
-                            </div>
-
-                            <div className="sv-collection-info">
-
-                                <div>
-                                    <span className="sv-collection-category">
-                                        {item.category}
-                                    </span>
-
-                                    <h3>{item.title}</h3>
-                                </div>
-
-                                <p>{item.description}</p>
-
-                            </div>
-
-                        </Link>
-                    ))}
-
-                </div>
-
-                <div className="sv-collections-footer">
-
-                    <span>DESIGNED FOR YOUR EVERYDAY</span>
-
-                    <Link to="/Services" className="sv-round-link">
-                        <span>Explore everything</span>
-                        <span>↗</span>
-                    </Link>
-
-                </div>
-
-            </section>
-
-
-            {/* ================= SERVICES ================= */}
-
-            <section className="sv-services">
-
-                <div className="sv-services-heading home-reveal">
-
-                    <span className="sv-section-number">03 — WHAT WE DO</span>
-
-                    <h2>
-                        Thoughtful design.
-                        <br />
-                        <span>Every little detail.</span>
-                    </h2>
-
-                    <p>
-                        From the first layer to the final finish,
-                        we bring the right solutions together for your space.
-                    </p>
-
-                </div>
-
-                <div className="sv-services-list">
-
-                    {services.map((service, index) => (
-                        <Link
-                            to={service.link}
-                            className="sv-service-row home-reveal"
-                            key={service.number}
-                            style={{ "--reveal-delay": `${index * 45}ms` }}
-                        >
-
-                            <span className="sv-service-number">
-                                {service.number}
-                            </span>
-
-                            <span className="sv-service-name">
-                                {service.title}
-                            </span>
-
-                            <span className="sv-service-detail">
-                                {service.detail}
-                            </span>
-
-                            <span className="sv-service-arrow">
-                                ↗
-                            </span>
-
-                        </Link>
-                    ))}
-
-                </div>
-
-                <div className="sv-services-footer">
-                    <span>MADE TO FIT YOUR SPACE</span>
-
-                    <Link to="/Services" className="sv-text-link">
-                        <span>View all services</span>
-                        <span>↗</span>
-                    </Link>
-                </div>
-
-            </section>
-
-
-            {/* ================= SIGNATURE BANNER ================= */}
-
-            <section className="sv-signature">
-
+function Homepage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeReview, setActiveReview] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 6000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const previousSlide = () => {
+    setActiveSlide(
+      (current) => (current - 1 + slides.length) % slides.length
+    );
+  };
+
+  const nextSlide = () => {
+    setActiveSlide((current) => (current + 1) % slides.length);
+  };
+
+  return (
+    <main className="sv-homepage">
+
+      {/* HERO CAROUSEL */}
+      <section
+        className="sv-hero"
+        aria-label="Featured interior collections"
+      >
+        <div className="sv-hero-image-wrap">
+          {slides.map((slide, index) => (
+            <div
+              className={`sv-hero-slide ${
+                activeSlide === index ? "is-active" : ""
+              }`}
+              key={slide.title}
+              style={{
+                backgroundImage: `url("${slide.image}")`,
+              }}
+              aria-hidden={activeSlide !== index}
+            />
+          ))}
+        </div>
+
+        <div className="sv-hero-overlay" />
+
+        <div className="sv-hero-content">
+          <div className="sv-eyebrow sv-hero-eyebrow">
+            <span className="sv-eyebrow-line" />
+            {slides[activeSlide].eyebrow}
+          </div>
+
+          <h1 className="sv-hero-title">
+            {slides[activeSlide].title
+              .split("\n")
+              .map((line) => (
+                <span className="sv-hero-title-line" key={line}>
+                  {line}
+                </span>
+              ))}
+          </h1>
+
+          <p className="sv-hero-description">
+            {slides[activeSlide].description}
+          </p>
+
+          <div className="sv-hero-actions">
+            <Link
+              className="sv-button sv-button-light"
+              to={slides[activeSlide].path}
+            >
+              {slides[activeSlide].action}
+              <span className="sv-button-arrow">↗</span>
+            </Link>
+
+            <Link
+              className="sv-text-link sv-hero-secondary"
+              to="/contact"
+            >
+              Talk to our team <span>↗</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="sv-hero-bottom">
+          <div className="sv-hero-caption">
+            <span className="sv-hero-caption-number">
+              0{activeSlide + 1}
+            </span>
+            <span className="sv-hero-caption-divider" />
+            <span>CREATIVE SPACES, HAPPY FACES.</span>
+          </div>
+
+          <div className="sv-carousel-controls">
+            <button
+              className="sv-carousel-arrow"
+              type="button"
+              onClick={previousSlide}
+              aria-label="Previous slide"
+            >
+              ←
+            </button>
+
+            <div className="sv-carousel-dots">
+              {slides.map((slide, index) => (
+                <button
+                  className={`sv-carousel-dot ${
+                    activeSlide === index ? "is-active" : ""
+                  }`}
+                  type="button"
+                  key={slide.title}
+                  onClick={() => setActiveSlide(index)}
+                  aria-label={`Show slide ${index + 1}`}
+                  aria-current={
+                    activeSlide === index ? "true" : undefined
+                  }
+                />
+              ))}
+            </div>
+
+            <button
+              className="sv-carousel-arrow"
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div className="sv-hero-side-label">
+          INTERIORS • DECORS • LIVING
+        </div>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section className="sv-intro-section">
+        <div className="sv-section-kicker">
+          <span className="sv-kicker-number">01</span>
+          <span className="sv-kicker-rule" />
+          <span>WELCOME TO SIVENTHRA</span>
+        </div>
+
+        <div className="sv-intro-grid">
+          <h2 className="sv-intro-title">
+            Your space deserves
+            <span> a thoughtful touch.</span>
+          </h2>
+
+          <div className="sv-intro-copy">
+            <p>
+              At Siventhra Interior & Decors, we believe the
+              right details can transform the way a space looks
+              and feels. Explore considered designs, practical
+              solutions and finishes for every style.
+            </p>
+
+            <Link className="sv-underlined-link" to="/about">
+              Discover our story <span>↗</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="sv-stat-strip">
+          <div className="sv-stat-item">
+            <strong className="sv-stat-value">
+              500<span>+</span>
+            </strong>
+            <span className="sv-stat-label">Happy clients</span>
+          </div>
+
+          <div className="sv-stat-item">
+            <strong className="sv-stat-value">
+              30<span>+</span>
+            </strong>
+            <span className="sv-stat-label">Design solutions</span>
+          </div>
+
+          <div className="sv-stat-item">
+            <strong className="sv-stat-value">
+              24<span>/7</span>
+            </strong>
+            <span className="sv-stat-label">Customer support</span>
+          </div>
+
+          <div className="sv-stat-item">
+            <strong className="sv-stat-value">
+              5<span>+</span>
+            </strong>
+            <span className="sv-stat-label">Years of experience</span>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCT COLLECTIONS */}
+      <section className="sv-collections-section">
+        <div className="sv-section-heading">
+          <div className="sv-section-kicker">
+            <span className="sv-kicker-number">02</span>
+            <span className="sv-kicker-rule" />
+            <span>EXPLORE OUR WORLD</span>
+          </div>
+
+          <div className="sv-heading-row">
+            <h2 className="sv-section-title">
+              Made to complement
+              <span> the way you live.</span>
+            </h2>
+
+            <p className="sv-section-description">
+              Find the right balance of beauty, function and
+              comfort with our curated interior collections.
+            </p>
+          </div>
+        </div>
+
+        <div className="sv-collection-grid">
+          {collections.map((item) => (
+            <article
+              className="sv-collection-card"
+              key={item.number}
+            >
+              <Link
+                className="sv-collection-image-link"
+                to={item.path}
+                aria-label={`Explore ${item.title}`}
+              >
                 <img
-                    className="sv-signature-image"
-                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90"
-                    alt="Beautifully styled contemporary home interior"
+                  className="sv-collection-image"
+                  src={item.image}
+                  alt={item.title}
                 />
 
-                <div className="sv-signature-shade"></div>
-
-                <div className="sv-signature-content home-reveal">
-
-                    <span className="sv-signature-eyebrow">
-                        SIVENTHRA INTERIOR & DECORS
-                    </span>
-
-                    <h2>
-                        Not just a space.
-                        <br />
-                        <span>A place to belong.</span>
-                    </h2>
-
-                    <p>
-                        Good design isn't just seen.
-                        It's experienced every single day.
-                    </p>
-
-                    <Link to="/About" className="sv-signature-button">
-                        <span>Discover our story</span>
-                        <span>↗</span>
-                    </Link>
-
-                </div>
-
-                <span className="sv-signature-caption">
-                    MADE WITH INTENTION / MADE FOR LIVING
+                <span className="sv-collection-number">
+                  {item.number}
                 </span>
 
-            </section>
+                <span className="sv-collection-image-arrow">
+                  ↗
+                </span>
+              </Link>
 
-
-            {/* ================= TESTIMONIALS ================= */}
-
-            <section className="sv-testimonials">
-
-                <div className="sv-testimonials-heading home-reveal">
-
-                    <span className="sv-section-number">04 — WORDS THAT MATTER</span>
-
-                    <h2>
-                        Loved by the people
-                        <br />
-                        <span>who live in it.</span>
-                    </h2>
-
-                </div>
-
-                <div className="sv-review-layout home-reveal">
-
-                    <div className="sv-review-side">
-                        <span className="sv-review-quote-mark">“</span>
-                        <span>REAL EXPERIENCES.</span>
-                        <span>REAL SPACES.</span>
-                    </div>
-
-                    <div className="sv-review-main" key={reviewIndex}>
-
-                        <div className="sv-review-stars">
-                            ★★★★★
-                        </div>
-
-                        <p className="sv-review-text">
-                            {activeReview.review}
-                        </p>
-
-                        <div className="sv-review-person">
-
-                            <img
-                                src={activeReview.image}
-                                alt={activeReview.name}
-                            />
-
-                            <div>
-                                <strong>{activeReview.name}</strong>
-                                <span>{activeReview.location}</span>
-                            </div>
-
-                        </div>
-
-                        <div className="sv-review-controls">
-
-                            <span className="sv-review-count">
-                                {String(reviewIndex + 1).padStart(2, "0")}
-                                <span> / </span>
-                                {String(testimonials.length).padStart(2, "0")}
-                            </span>
-
-                            <button onClick={prevReview} aria-label="Previous testimonial">
-                                ←
-                            </button>
-
-                            <button onClick={nextReview} aria-label="Next testimonial">
-                                →
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            {/* ================= FINAL CTA ================= */}
-
-            <section className="sv-home-contact home-reveal">
-
-                <span className="sv-section-number">
-                    05 — LET'S MAKE IT BEAUTIFUL
+              <div className="sv-collection-content">
+                <span className="sv-card-category">
+                  {item.category}
                 </span>
 
-                <h2>
-                    Your space.
-                    <br />
-                    <span>Your story.</span>
-                    <br />
-                    Let's begin.
-                </h2>
+                <h3 className="sv-collection-title">
+                  {item.title}
+                </h3>
 
-                <Link to="/Contact" className="sv-home-contact-button">
-                    <span>Start your project</span>
-                    <span>↗</span>
+                <p className="sv-collection-description">
+                  {item.description}
+                </p>
+
+                <Link className="sv-card-link" to={item.path}>
+                  {item.link} <span>↗</span>
                 </Link>
+              </div>
+            </article>
+          ))}
+        </div>
 
-                <div className="sv-home-contact-bottom">
-                    <span>SIVENTHRA INTERIOR & DECORS</span>
-                    <span>DESIGN WITH FEELING.</span>
-                </div>
+        <div className="sv-collections-footer">
+          <span>DESIGN THAT FEELS LIKE YOU</span>
 
-            </section>
+          <Link className="sv-underlined-link" to="/orderrequest">
+            Request a consultation <span>↗</span>
+          </Link>
+        </div>
+      </section>
 
-        </main>
-    );
-};
+      {/* SERVICES */}
+      <section className="sv-services-section">
+        <div className="sv-services-visual">
+          <img
+            className="sv-services-image"
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+            alt="Warm contemporary living room interior"
+          />
+
+          <div className="sv-image-note">
+            <span className="sv-image-note-mark">S.</span>
+            <span className="sv-image-note-text">
+              Details make
+              <br />
+              the difference.
+            </span>
+          </div>
+        </div>
+
+        <div className="sv-services-content">
+          <div className="sv-section-kicker sv-section-kicker-light">
+            <span className="sv-kicker-number">03</span>
+            <span className="sv-kicker-rule" />
+            <span>WHAT WE DO</span>
+          </div>
+
+          <h2 className="sv-services-title">
+            The finishing
+            <span>touch your home needs.</span>
+          </h2>
+
+          <p className="sv-services-intro">
+            From a single window to a complete room refresh,
+            we help bring your ideas together with carefully
+            chosen products and solutions.
+          </p>
+
+          <div className="sv-service-list">
+            {services.map((service) => (
+              <Link
+                className="sv-service-row"
+                to={service.path}
+                key={service.title}
+              >
+                <span className="sv-service-icon">
+                  {service.icon}
+                </span>
+
+                <span className="sv-service-copy">
+                  <strong className="sv-service-title">
+                    {service.title}
+                  </strong>
+
+                  <span className="sv-service-text">
+                    {service.text}
+                  </span>
+                </span>
+
+                <span className="sv-service-arrow">↗</span>
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            className="sv-button sv-button-outline-light"
+            to="/orderrequest"
+          >
+            Start your project
+            <span className="sv-button-arrow">↗</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* BRAND PROMISE */}
+      <section className="sv-quote-section">
+        <div className="sv-section-kicker">
+          <span className="sv-kicker-number">04</span>
+          <span className="sv-kicker-rule" />
+          <span>THE SIVENTHRA PROMISE</span>
+        </div>
+
+        <div className="sv-quote-layout">
+          <div className="sv-quote-heading">
+            <span className="sv-quote-mark">“</span>
+
+            <h2 className="sv-quote-title">
+              Good design is not just seen.
+              <span> It is felt every day.</span>
+            </h2>
+          </div>
+
+          <div className="sv-quote-copy">
+            <p>
+              We bring together style, comfort and thoughtful
+              service to help you create spaces that feel
+              personal, welcoming and truly yours.
+            </p>
+
+            <Link className="sv-underlined-link" to="/about">
+              Why choose Siventhra <span>↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="sv-testimonials-section">
+        <div className="sv-testimonial-top">
+          <div>
+            <div className="sv-section-kicker">
+              <span className="sv-kicker-number">05</span>
+              <span className="sv-kicker-rule" />
+              <span>KIND WORDS</span>
+            </div>
+
+            <h2 className="sv-testimonial-heading">
+              Experiences that
+              <span> speak for themselves.</span>
+            </h2>
+          </div>
+
+          <div className="sv-review-controls">
+            <button
+              className="sv-review-arrow"
+              type="button"
+              aria-label="Previous testimonial"
+              onClick={() =>
+                setActiveReview(
+                  (current) =>
+                    (current - 1 + testimonials.length) %
+                    testimonials.length
+                )
+              }
+            >
+              ←
+            </button>
+
+            <button
+              className="sv-review-arrow"
+              type="button"
+              aria-label="Next testimonial"
+              onClick={() =>
+                setActiveReview(
+                  (current) =>
+                    (current + 1) % testimonials.length
+                )
+              }
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div className="sv-testimonial-card">
+          <div
+            className="sv-testimonial-stars"
+            aria-label="Five out of five stars"
+          >
+            ★★★★★
+          </div>
+
+          <blockquote className="sv-testimonial-quote">
+            “{testimonials[activeReview].quote}”
+          </blockquote>
+
+          <div className="sv-testimonial-author">
+            <span className="sv-author-avatar">S</span>
+
+            <span className="sv-author-details">
+              <strong className="sv-author-name">
+                {testimonials[activeReview].name}
+              </strong>
+
+              <span className="sv-author-place">
+                {testimonials[activeReview].place}
+              </span>
+            </span>
+
+            <span className="sv-testimonial-count">
+              0{activeReview + 1} / 0{testimonials.length}
+            </span>
+          </div>
+        </div>
+
+        <Link
+          className="sv-underlined-link sv-feedback-link"
+          to="/Feedback"
+        >
+          Share your experience <span>↗</span>
+        </Link>
+      </section>
+
+      {/* CONTACT CTA */}
+      <section className="sv-contact-section">
+        <div className="sv-contact-background" />
+
+        <div className="sv-contact-content">
+          <div className="sv-section-kicker sv-section-kicker-light">
+            <span className="sv-kicker-number">06</span>
+            <span className="sv-kicker-rule" />
+            <span>LET'S CREATE SOMETHING BEAUTIFUL</span>
+          </div>
+
+          <h2 className="sv-contact-title">
+            Your dream space
+            <span>starts with a conversation.</span>
+          </h2>
+
+          <p className="sv-contact-description">
+            Tell us what you have in mind. We’ll help you
+            explore the right products and possibilities
+            for your space.
+          </p>
+
+          <div className="sv-contact-actions">
+            <Link
+              className="sv-button sv-button-light"
+              to="/orderrequest"
+            >
+              Send an enquiry
+              <span className="sv-button-arrow">↗</span>
+            </Link>
+
+            <Link className="sv-contact-phone" to="/contact">
+              Contact Siventhra <span>↗</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="sv-contact-brand">SIVENTHRA</div>
+      </section>
+    </main>
+  );
+}
 
 export default Homepage;

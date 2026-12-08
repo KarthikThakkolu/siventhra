@@ -1,153 +1,333 @@
+
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
+
 import {
   FaPhoneAlt,
   FaEnvelope,
   FaInstagram,
+  FaFacebookF,
+  FaYoutube,
   FaWhatsapp,
+  FaArrowRight,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
 
-// import logo from "./assets/logo.png";
-
 function Footer() {
+
+  // UPDATE THESE WITH YOUR OFFICIAL SOCIAL MEDIA PAGE LINKS
+
+  const socialLinks = {
+    instagram: "https://www.instagram.com/SSID_2025/",
+    facebook: "https://www.facebook.com/your-page-name",
+    youtube: "https://www.youtube.com/@your-channel",
+  };
+
   return (
-    <>
-      {/* CTA SECTION */}
+    <footer className="sv-footer">
 
-      {/* <section className="footer-top">
-        <h2>Ready to Transform Your Space?</h2>
+      {/* MAIN FOOTER */}
 
-        <p>
-          Get a free consultation and quote. We'll make your dream interior a
-          reality!
-        </p>
+      <div className="sv-footer-container">
 
-        <a
-          href="https://wa.me/916383431936"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="quote-btn"
-        >
-          <FaWhatsapp />
-          Get Free Quote on WhatsApp
-        </a>
-      </section> */}
+        {/* BRAND SECTION */}
 
-      {/* FOOTER */}
+        <div className="sv-footer-brand">
 
-      <footer className="footer">
+          <Link to="/" className="sv-footer-brand-name">
+            SIVENTHRA<span className="sv-footer-brand-dot">.</span>
+          </Link>
 
-        <div className="footer-container">
+          <div className="sv-footer-brand-subtitle">
+            INTERIOR & DECORS
+          </div>
 
-          {/* LEFT */}
+          <p className="sv-footer-description">
+            Transforming ordinary spaces into extraordinary experiences.
+            Discover premium curtains, blinds, wallpapers, home decor,
+            automation and innovative interior solutions with Siventhra.
+          </p>
 
-          <div className="footer-col about">
+          <div className="sv-footer-tagline">
+            Creative Spaces, Happy Faces.
+          </div>
 
-            {/* <img src={logo} alt="logo" className="footer-logo" /> */}
+          {/* SOCIAL MEDIA */}
 
-            <p>
-              Siventhra — Your one-stop destination for all interior design,
-              home decor, automation & maintenance services in Nellore,
-              Andhra Pradesh.
-            </p>
+          <div className="sv-footer-social-heading">
+            FOLLOW OUR JOURNEY
+          </div>
 
-            <h4>Creative Spaces, Happy Faces</h4>
+          <div className="sv-footer-socials">
+
+            <a
+              href={socialLinks.instagram}
+              target="https://www.instagram.com/siventhra_2025?cnvx=eG11M21naGlmOXQ5"
+              rel="noopener noreferrer"
+              className="sv-footer-social-icon"
+              aria-label="Instagram"
+            >
+              <FaInstagram className="sv-footer-social-svg" />
+            </a>
+
+            <a
+              href={socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sv-footer-social-icon"
+              aria-label="Facebook"
+            >
+              <FaFacebookF className="sv-footer-social-svg" />
+            </a>
+
+            <a
+              href={socialLinks.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sv-footer-social-icon"
+              aria-label="YouTube"
+            >
+              <FaYoutube className="sv-footer-social-svg" />
+            </a>
+
+            <a
+              href="https://wa.me/916383431936"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sv-footer-social-icon"
+              aria-label="WhatsApp"
+            >
+              <FaWhatsapp className="sv-footer-social-svg" />
+            </a>
 
           </div>
 
-          {/* QUICK LINKS */}
+        </div>
 
-          <div className="footer-col">
+        {/* QUICK LINKS */}
 
-            <h3>Quick Links</h3>
+        <div className="sv-footer-column">
 
-            <ul>
+          <h3 className="sv-footer-heading">
+            Explore
+          </h3>
 
-              <li><a href="/">Home</a></li>
+          <div className="sv-footer-heading-line"></div>
 
-              <li><a href="/about">About</a></li>
+          <ul className="sv-footer-list">
 
-              <li><a href="/services">Services</a></li>
+            <li className="sv-footer-list-item">
+              <Link to="/" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Home
+              </Link>
+            </li>
 
-              <li><a href="/expertise">Expertise</a></li>
+            <li className="sv-footer-list-item">
+              <Link to="/about" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                About Us
+              </Link>
+            </li>
 
-              <li><a href="/process">Process</a></li>
+            <li className="sv-footer-list-item">
+              <Link to="/contact" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Contact
+              </Link>
+            </li>
 
-              <li><a href="/reviews">Reviews</a></li>
+            <li className="sv-footer-list-item">
+              <Link to="/Feedback" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Customer Reviews
+              </Link>
+            </li>
 
-              <li><a href="/contact">Contact</a></li>
+            <li className="sv-footer-list-item">
+              <Link to="/orderrequest" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Request a Quote
+              </Link>
+            </li>
 
-            </ul>
+          </ul>
 
-          </div>
+        </div>
 
-          {/* SERVICES */}
+        {/* SERVICES */}
 
-          <div className="footer-col">
+        <div className="sv-footer-column">
 
-            <h3>Top Services</h3>
+          <h3 className="sv-footer-heading">
+            Our Services
+          </h3>
 
-            <ul>
+          <div className="sv-footer-heading-line"></div>
 
-              <li>Drapes & Blinds</li>
+          <ul className="sv-footer-list">
 
-              <li>Wallpaper & Wall Panels</li>
+            <li className="sv-footer-list-item">
+              <Link to="/Pages/Curtains" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Curtains & Drapes
+              </Link>
+            </li>
 
-              <li>False Ceiling</li>
+            <li className="sv-footer-list-item">
+              <Link to="/Pages/BlindsPage" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Window Blinds
+              </Link>
+            </li>
 
-              <li>Modular Kitchen</li>
+            <li className="sv-footer-list-item">
+              <Link to="/Pages/Wallpapers" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Wallpapers
+              </Link>
+            </li>
 
-              <li>Home Automation</li>
+            <li className="sv-footer-list-item">
+              <Link to="/Pages/CeilingHangers" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Ceiling Hangers
+              </Link>
+            </li>
 
-              <li>Flooring Solutions</li>
+            <li className="sv-footer-list-item">
+              <Link to="/Pages/BlindsSection" className="sv-footer-link">
+                <FaArrowRight className="sv-footer-link-icon" />
+                Blinds Collection
+              </Link>
+            </li>
 
-              <li>Pest Control</li>
+          </ul>
 
-            </ul>
+        </div>
 
-          </div>
+        {/* CONTACT */}
 
-          {/* CONTACT */}
+        <div className="sv-footer-column sv-footer-contact">
 
-          <div className="footer-col">
+          <h3 className="sv-footer-heading">
+            Get In Touch
+          </h3>
 
-            <h3>Contact</h3>
+          <div className="sv-footer-heading-line"></div>
 
-            <ul>
+          {/* PHONE */}
 
-              <li>
-                <FaPhoneAlt />
+          <div className="sv-footer-contact-item">
+
+            <div className="sv-footer-contact-icon">
+              <FaPhoneAlt className="sv-footer-contact-svg" />
+            </div>
+
+            <div className="sv-footer-contact-info">
+
+              <span className="sv-footer-contact-label">
+                CALL US
+              </span>
+
+              <a
+                href="tel:+916383431936"
+                className="sv-footer-contact-link"
+              >
                 +91 63834 31936
-              </li>
+              </a>
 
-              <li>
-                <FaEnvelope />
-                siventhra5@gmail.com
-              </li>
-
-              <li>
-                <FaInstagram />
-                @SSID_2025
-              </li>
-
-              <li>
-                <FaWhatsapp />
-                WhatsApp Us
-              </li>
-
-            </ul>
+            </div>
 
           </div>
 
+          {/* EMAIL */}
+
+          <div className="sv-footer-contact-item">
+
+            <div className="sv-footer-contact-icon">
+              <FaEnvelope className="sv-footer-contact-svg" />
+            </div>
+
+            <div className="sv-footer-contact-info">
+
+              <span className="sv-footer-contact-label">
+                EMAIL US
+              </span>
+
+              <a
+                href="mailto:siventhra5@gmail.com"
+                className="sv-footer-contact-link"
+              >
+                siventhra5@gmail.com
+              </a>
+
+            </div>
+
+          </div>
+
+          {/* LOCATION */}
+
+          <div className="sv-footer-contact-item">
+
+            <div className="sv-footer-contact-icon">
+              <FaMapMarkerAlt className="sv-footer-contact-svg" />
+            </div>
+
+            <div className="sv-footer-contact-info">
+
+              <span className="sv-footer-contact-label">
+                OUR LOCATION
+              </span>
+
+              <span className="sv-footer-location">
+                Nellore, Andhra Pradesh, India
+              </span>
+
+            </div>
+
+          </div>
+
+          {/* WHATSAPP BUTTON */}
+
+          <a
+            href="https://wa.me/916383431936"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sv-footer-whatsapp-button"
+          >
+            <FaWhatsapp className="sv-footer-whatsapp-icon" />
+            Chat on WhatsApp
+            <FaArrowRight className="sv-footer-whatsapp-arrow" />
+          </a>
+
         </div>
 
-        <div className="footer-bottom">
-          © 2026 Siventhra Interior & Decors. All rights reserved. | Made with
-          ❤️ in Nellore
+      </div>
+
+      {/* FOOTER BOTTOM */}
+
+      <div className="sv-footer-bottom">
+
+        <div className="sv-footer-bottom-inner">
+
+          <p className="sv-footer-copyright">
+            © {new Date().getFullYear()} Siventhra Interior & Decors.
+            All Rights Reserved.
+          </p>
+
+          <p className="sv-footer-made">
+            Crafted with
+            <span className="sv-footer-heart"> ♥ </span>
+            in Nellore, India
+          </p>
+
         </div>
 
-      </footer>
-    </>
+      </div>
+
+    </footer>
   );
 }
 
