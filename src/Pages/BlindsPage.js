@@ -1,470 +1,594 @@
 
 import React, { useState } from "react";
+// import { useNavigate } from "react-router-dom";
 import "./BlindsPage.css";
 
-const blindModels = [
+const products = [
   {
-    id: 1,
-    name: "Roller Blinds",
-    subtitle: "Simplicity in every fold",
-    category: "Roller",
-    number: "01",
+    name: "Wooden Blinds",
+    description: "Bring natural warmth, elegance and timeless beauty to your windows.",
     image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
-    tag: "BEST SELLER",
-    description:
-      "Clean lines, beautiful fabrics and effortless light control for modern living."
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85",
+    tag: "Natural Elegance",
   },
   {
-    id: 2,
     name: "Zebra Blinds",
-    subtitle: "Light, layered differently",
-    category: "Zebra",
-    number: "02",
+    description: "Control light and privacy with stylish alternating fabric layers.",
     image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85",
-    tag: "MOST LOVED",
-    description:
-      "Alternating sheer and opaque bands create a beautiful balance of light and privacy."
+      "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=900&q=85",
+    tag: "Modern Living",
   },
   {
-    id: 3,
+    name: "Roller Blinds",
+    description: "Simple, practical and elegant window solutions for every room.",
+    image:
+      "https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=900&q=85",
+    tag: "Minimal Style",
+  },
+  {
     name: "Roman Blinds",
-    subtitle: "Softness meets sophistication",
-    category: "Fabric",
-    number: "03",
+    description: "Soft fabric folds that add a luxurious touch to your interiors.",
     image:
-      "https://images.unsplash.com/photo-1615874694520-4748227b86b8?auto=format&fit=crop&w=1000&q=85",
-    tag: "FABRIC COLLECTION",
-    description:
-      "Elegant fabric folds that bring warmth, softness and timeless character."
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85",
+    tag: "Soft Luxury",
   },
   {
-    id: 4,
-    name: "Vertical Blinds",
-    subtitle: "Designed for wider views",
-    category: "Vertical",
-    number: "04",
+    name: "Venetian Blinds",
+    description: "Adjustable slats for precise light control and everyday comfort.",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+    tag: "Smart Control",
+  },
+  {
+    name: "Honeycomb Blinds",
+    description: "A beautiful insulating solution for comfortable indoor spaces.",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
+    tag: "Everyday Comfort",
+  },
+];
+
+const showcases = [
+  {
+    name: "Living Room",
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
-    tag: "WIDE WINDOWS",
-    description:
-      "A refined solution for large windows, balcony doors and expansive spaces."
   },
   {
-    id: 5,
-    name: "Venetian Blinds",
-    subtitle: "Every angle of daylight",
-    category: "Venetian",
-    number: "05",
+    name: "Bedroom",
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
-    tag: "TIMELESS DESIGN",
-    description:
-      "Adjustable slats let you guide sunlight while maintaining the privacy you need."
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    id: 6,
-    name: "Wooden Blinds",
-    subtitle: "A touch of natural warmth",
-    category: "Wood",
-    number: "06",
+    name: "Office Space",
     image:
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85",
-    tag: "PREMIUM",
-    description:
-      "Natural wood tones and beautiful slat details for elevated interiors."
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
   },
-  {
-    id: 7,
-    name: "Blackout Blinds",
-    subtitle: "Make room for restful moments",
-    category: "Roller",
-    number: "07",
-    image:
-      "https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1000&q=85",
-    tag: "REST & RELAX",
-    description:
-      "Designed to reduce incoming light and create a more comfortable private space."
-  },
-  {
-    id: 8,
-    name: "Motorized Blinds",
-    subtitle: "Comfort at your command",
-    category: "Motorized",
-    number: "08",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
-    tag: "SMART LIVING",
-    description:
-      "Enjoy effortless operation with motorized window coverings for modern homes."
-  }
 ];
 
-const categories = [
-  "All Collections",
-  "Roller",
-  "Zebra",
-  "Fabric",
-  "Vertical",
-  "Venetian",
-  "Wood",
-  "Motorized"
+const reviews = [
+  {
+    name: "Priya Sharma",
+    role: "Homeowner",
+    initial: "P",
+    review:
+      "Beautiful blinds and excellent finishing. The team helped us select the perfect design for our living room.",
+  },
+  {
+    name: "Arjun Reddy",
+    role: "Business Owner",
+    initial: "A",
+    review:
+      "Great collection, professional installation and excellent guidance. The entire experience was smooth.",
+  },
+  {
+    name: "Sneha Kumar",
+    role: "Homeowner",
+    initial: "S",
+    review:
+      "The quality and appearance exceeded our expectations. Our windows look completely transformed.",
+  },
 ];
 
-export default function BlindsPage({ onModelSelect }) {
-  const [activeCategory, setActiveCategory] = useState("All Collections");
-  const [selectedModel, setSelectedModel] = useState(null);
+function BlindsPage() {
+  // const navigate = useNavigate();
 
-  const filteredModels =
-    activeCategory === "All Collections"
-      ? blindModels
-      : blindModels.filter(
-          (model) => model.category === activeCategory
-        );
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    product: "",
+  });
 
-  const handleModelClick = (model) => {
-  setSelectedModel(model);
-};
+  const [formMessage, setFormMessage] = useState("");
 
-  const closePreview = () => setSelectedModel(null);
+  const updateField = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleEnquiry = (e) => {
+    e.preventDefault();
+
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.product) {
+      setFormMessage("Please complete all fields.");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(formData.phone)) {
+      setFormMessage("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
+    const message = `Hello Siventhra!
+
+I would like to enquire about blinds.
+
+Name: ${formData.name}
+Phone: ${formData.phone}
+Product: ${formData.product}
+
+Please contact me regarding designs and pricing.`;
+
+    const whatsappURL = `https://wa.me/6383431936?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    setFormMessage("Your WhatsApp enquiry is ready.");
+
+    setFormData({
+      name: "",
+      phone: "",
+      product: "",
+    });
+  };
+
+  const scrollToContact = () => {
+    document.getElementById("blinds-contact")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const scrollToProducts = () => {
+    document.getElementById("blinds-products")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const previousReview = () => {
+    setReviewIndex((prev) =>
+      prev === 0 ? reviews.length - 1 : prev - 1
+    );
+  };
+
+  const nextReview = () => {
+    setReviewIndex((prev) =>
+      prev === reviews.length - 1 ? 0 : prev + 1
+    );
+  };
 
   return (
     <div className="blinds-page">
-      {/* HERO */}
-      <section className="blinds-hero">
-        <div className="blinds-hero-image">
-          <img
-            className="blinds-hero-photo"
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90"
-            alt="Beautiful contemporary interior with window treatments"
-          />
-          <div className="blinds-hero-shade" />
 
-          <div className="blinds-hero-content">
-            <div className="blinds-hero-eyebrow">
-              <span className="blinds-hero-line" />
-              WINDOW COLLECTION — 2026
-            </div>
+      {/* HERO SECTION */}
 
-            <div className="blinds-hero-title">
-              <div>Windows,</div>
-              <div className="blinds-hero-title-italic">
-                dressed in
-              </div>
-              <div>beautiful light.</div>
-            </div>
+      <div className="blinds-hero">
+        <div className="blinds-hero-overlay"></div>
 
-            <div className="blinds-hero-bottom">
-              <div className="blinds-hero-description">
-                More than a window covering.
-                <br />
-                A feeling that transforms your space.
-              </div>
-
-              <div
-                className="blinds-hero-explore"
-                role="button"
-                tabIndex={0}
-                onClick={() =>
-                  document
-                    .getElementById("blinds-collection")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    document
-                      .getElementById("blinds-collection")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-              >
-                <div className="blinds-explore-circle">
-                  <span>↓</span>
-                </div>
-                <div className="blinds-explore-text">
-                  <span>EXPLORE</span>
-                  <span>THE COLLECTION</span>
-                </div>
-              </div>
-            </div>
+        <div className="blinds-hero-content">
+          <div className="blinds-eyebrow">
+            ELEGANCE FOR EVERY WINDOW
           </div>
 
-          <div className="blinds-hero-side-label">
-            MADE FOR YOUR WINDOWS · MADE FOR YOUR LIFE
+          <div className="blinds-hero-title">
+            Transform Your Windows
+            <br />
+            with Beautiful Blinds.
           </div>
 
-          <div className="blinds-hero-counter">
-            <span>01</span>
-            <span className="blinds-counter-divider" />
-            <span>08</span>
-          </div>
-        </div>
-      </section>
-
-      {/* COLLECTION INTRO */}
-      <section className="blinds-collection-section" id="blinds-collection">
-        <div className="blinds-collection-heading">
-          <div className="blinds-section-label">
-            <span className="blinds-section-dot" />
-            OUR WINDOW COLLECTION
+          <div className="blinds-hero-description">
+            Discover thoughtfully designed blinds that bring
+            beauty, privacy and perfect light control to your space.
           </div>
 
-          <div className="blinds-heading-row">
-            <div className="blinds-collection-title">
-              <div>Find the blind</div>
-              <div className="blinds-title-second">
-                that feels <span>like you.</span>
-              </div>
-            </div>
-
-            <div className="blinds-collection-intro">
-              From soft morning light to complete privacy,
-              find the perfect balance for every room,
-              every window, every moment.
-            </div>
-          </div>
-        </div>
-
-        {/* CATEGORY FILTERS */}
-        <div className="blinds-filter-area">
-          <div className="blinds-filter-list">
-            {categories.map((category) => (
-              <div
-                key={category}
-                className={`blinds-filter-item ${
-                  activeCategory === category
-                    ? "blinds-filter-active"
-                    : ""
-                }`}
-                role="button"
-                tabIndex={0}
-                onClick={() => setActiveCategory(category)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    setActiveCategory(category);
-                  }
-                }}
-              >
-                {category}
-              </div>
-            ))}
-          </div>
-
-          <div className="blinds-filter-count">
-            {filteredModels.length.toString().padStart(2, "0")} MODELS
-          </div>
-        </div>
-
-        {/* PRODUCT GRID */}
-        <div className="blinds-model-grid">
-          {filteredModels.map((model, index) => (
+          <div className="blinds-hero-actions">
             <div
-              key={model.id}
-              className={`blinds-model-card ${
-                index % 3 === 1
-                  ? "blinds-model-card-offset"
-                  : ""
-              }`}
+              className="blinds-primary-btn"
+              onClick={scrollToProducts}
               role="button"
               tabIndex={0}
-              onClick={() => handleModelClick(model)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  handleModelClick(model);
-                }
-              }}
+              onKeyDown={(e) =>
+                e.key === "Enter" && scrollToProducts()
+              }
             >
-              <div className="blinds-model-image-wrap">
-                <img
-                  className="blinds-model-image"
-                  src={model.image}
-                  alt={model.name}
-                  loading="lazy"
-                />
+              Explore Collections <span>↗</span>
+            </div>
 
-                <div className="blinds-model-image-overlay" />
+            <div
+              className="blinds-secondary-btn"
+              onClick={scrollToContact}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) =>
+                e.key === "Enter" && scrollToContact()
+              }
+            >
+              Book a Free Consultation
+            </div>
+          </div>
+        </div>
 
-                <div className="blinds-model-top">
-                  <span className="blinds-model-tag">{model.tag}</span>
-                  <span className="blinds-model-number">
-                    {model.number}
-                  </span>
-                </div>
+        <div className="blinds-hero-bottom">
+          <div className="blinds-hero-bottom-item">
+            <span>01</span> Premium Designs
+          </div>
+          <div className="blinds-hero-bottom-item">
+            <span>02</span> Custom Measurements
+          </div>
+          <div className="blinds-hero-bottom-item">
+            <span>03</span> Expert Installation
+          </div>
+        </div>
+      </div>
 
-                <div className="blinds-model-discover">
-                  <span>DISCOVER MODEL</span>
-                  <span className="blinds-model-arrow">↗</span>
+      {/* PRODUCT COLLECTIONS */}
+
+      <section className="blinds-section blinds-products" id="blinds-products">
+        <div className="blinds-section-heading">
+          <div className="blinds-label">OUR BLINDS COLLECTION</div>
+          <div className="blinds-section-title">
+            Explore Our Collections
+          </div>
+          <div className="blinds-section-subtitle">
+            Discover the perfect window treatment for every room,
+            style and lifestyle.
+          </div>
+        </div>
+
+        <div className="blinds-product-grid">
+          {products.map((product, index) => (
+            <div className="blinds-product-card" key={product.name}>
+              <div
+                className="blinds-product-image"
+                style={{ backgroundImage: `url("${product.image}")` }}
+              >
+                <div className="blinds-product-tag">{product.tag}</div>
+                <div className="blinds-product-number">
+                  0{index + 1}
                 </div>
               </div>
 
-              <div className="blinds-model-info">
-                <div className="blinds-model-name-row">
-                  <div className="blinds-model-name">{model.name}</div>
-                  <div className="blinds-model-small-arrow">↗</div>
+              <div className="blinds-product-info">
+                <div className="blinds-product-name">
+                  {product.name}
                 </div>
-                <div className="blinds-model-subtitle">{model.subtitle}</div>
+
+                <div className="blinds-product-description">
+                  {product.description}
+                </div>
+
+                <div
+                  className="blinds-product-link"
+                  onClick={scrollToContact}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) =>
+                    e.key === "Enter" && scrollToContact()
+                  }
+                >
+                  Explore Collection <span>→</span>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* DESIGN PROMISE */}
-      <section className="blinds-design-section">
-        <div className="blinds-design-image-wrap">
-          <img
-            className="blinds-design-image"
-            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=85"
-            alt="Sunlight in a warm modern interior"
-            loading="lazy"
-          />
-          <div className="blinds-design-image-caption">
-            A LITTLE MORE BEAUTY IN EVERYDAY LIVING
-          </div>
-        </div>
+      {/* HOW IT WORKS */}
 
-        <div className="blinds-design-content">
-          <div className="blinds-section-label">
-            <span className="blinds-section-dot" />
-            THE WAY WE SEE IT
-          </div>
-
-          <div className="blinds-design-title">
-            <div>Light is not</div>
-            <div>just light.</div>
-            <div className="blinds-design-title-italic">
-              It changes everything.
-            </div>
-          </div>
-
-          <div className="blinds-design-description">
-            It shapes your mornings, softens your afternoons,
-            and makes your home feel like your own.
-            Our blinds are designed to make every moment
-            a little more beautiful.
-          </div>
-
-          <div className="blinds-design-features">
-            <div className="blinds-design-feature">
-              <span className="blinds-feature-number">01</span>
-              <span>Thoughtful design</span>
-            </div>
-            <div className="blinds-design-feature">
-              <span className="blinds-feature-number">02</span>
-              <span>Made to measure</span>
-            </div>
-            <div className="blinds-design-feature">
-              <span className="blinds-feature-number">03</span>
-              <span>Beautiful materials</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BOTTOM CTA */}
-      <section className="blinds-bottom-cta">
-        <div className="blinds-cta-decoration">V</div>
-
-        <div className="blinds-cta-content">
-          <div className="blinds-section-label blinds-cta-label">
-            YOUR WINDOWS. YOUR WAY.
-          </div>
-
-          <div className="blinds-cta-title">
-            A beautiful space
+      <section className="blinds-process">
+        <div className="blinds-process-heading">
+          <div className="blinds-label">HOW IT WORKS</div>
+          <div className="blinds-process-title">
+            Beautiful Windows,
             <br />
-            <span>starts here.</span>
+            Made Simple
+          </div>
+          <div className="blinds-process-description">
+            From selecting your favourite design to final installation,
+            we make the entire process effortless.
+          </div>
+        </div>
+
+        <div className="blinds-process-steps">
+          <div className="blinds-process-step">
+            <div className="blinds-process-icon">▧</div>
+            <div className="blinds-step-name">Choose Your Design</div>
+            <div className="blinds-step-description">
+              Explore our collections and select your perfect style.
+            </div>
           </div>
 
-          <div className="blinds-cta-description">
-            Let's find the right blinds for your space.
-            Made to measure, made for you.
+          <div className="blinds-process-arrow">→</div>
+
+          <div className="blinds-process-step">
+            <div className="blinds-process-icon">⌗</div>
+            <div className="blinds-step-name">Get Your Measurements</div>
+            <div className="blinds-step-description">
+              Our team takes accurate measurements for a perfect fit.
+            </div>
           </div>
 
-          <div
-            className="blinds-cta-button"
-            role="button"
-            tabIndex={0}
-            onClick={() => {
-              if (onModelSelect) {
-                onModelSelect({
-                  name: "Custom Blinds Enquiry",
-                  category: "All Collections"
-                });
-              } else {
-                document
-                  .getElementById("blinds-collection")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-          >
-            <span>LET'S DESIGN YOUR WINDOWS</span>
-            <span className="blinds-cta-arrow">↗</span>
+          <div className="blinds-process-arrow">→</div>
+
+          <div className="blinds-process-step">
+            <div className="blinds-process-icon">♙</div>
+            <div className="blinds-step-name">Professional Installation</div>
+            <div className="blinds-step-description">
+              Sit back while our experts transform your windows.
+            </div>
           </div>
         </div>
       </section>
 
-      {/* MODEL PREVIEW */}
-      {selectedModel && (
-        <div
-          className="blinds-preview-backdrop"
-          onClick={closePreview}
-        >
-          <div
-            className="blinds-preview-panel"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="blinds-preview-image-wrap">
-              <img
-                className="blinds-preview-image"
-                src={selectedModel.image}
-                alt={selectedModel.name}
-              />
+      {/* FEATURES STRIP */}
+
+      <section className="blinds-features">
+        <div className="blinds-feature">
+          <div className="blinds-feature-icon">◇</div>
+          <div className="blinds-feature-title">Quality Materials</div>
+          <div className="blinds-feature-text">
+            Durable, long-lasting and beautiful.
+          </div>
+        </div>
+
+        <div className="blinds-feature">
+          <div className="blinds-feature-icon">▤</div>
+          <div className="blinds-feature-title">Custom Sizes</div>
+          <div className="blinds-feature-text">
+            Perfect fit for every space and style.
+          </div>
+        </div>
+
+        <div className="blinds-feature">
+          <div className="blinds-feature-icon">♙</div>
+          <div className="blinds-feature-title">Expert Guidance</div>
+          <div className="blinds-feature-text">
+            Thoughtful advice for your unique needs.
+          </div>
+        </div>
+
+        <div className="blinds-feature">
+          <div className="blinds-feature-icon">⚙</div>
+          <div className="blinds-feature-title">Expert Installation</div>
+          <div className="blinds-feature-text">
+            Flawless finish, every time.
+          </div>
+        </div>
+      </section>
+
+      {/* SHOWCASE */}
+
+      <section className="blinds-section blinds-showcase">
+        <div className="blinds-section-heading">
+          <div className="blinds-label">OUR SHOWCASE</div>
+          <div className="blinds-section-title">
+            Spaces We've Transformed
+          </div>
+          <div className="blinds-section-subtitle">
+            A little inspiration for your next beautiful space.
+          </div>
+        </div>
+
+        <div className="blinds-showcase-grid">
+          {showcases.map((item, index) => (
+            <div className="blinds-showcase-card" key={item.name}>
+              <div
+                className="blinds-showcase-image"
+                style={{ backgroundImage: `url("${item.image}")` }}
+              ></div>
+
+              <div className="blinds-showcase-overlay"></div>
+
+              <div className="blinds-showcase-caption">
+                {item.name}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+
+      <section className="blinds-section blinds-reviews">
+        <div className="blinds-section-heading">
+          <div className="blinds-label">WHAT OUR CLIENTS SAY</div>
+          <div className="blinds-section-title">
+            Customer Experiences
+          </div>
+        </div>
+
+        <div className="blinds-review-carousel">
+          <div className="blinds-review-grid">
+            {[0, 1].map((offset) => {
+              const review =
+                reviews[(reviewIndex + offset) % reviews.length];
+
+              return (
+                <div className="blinds-review-card" key={review.name}>
+                  <div className="blinds-review-header">
+                    <div className="blinds-review-avatar">
+                      {review.initial}
+                    </div>
+
+                    <div className="blinds-review-person">
+                      <div className="blinds-review-name">
+                        {review.name}
+                      </div>
+                      <div className="blinds-review-role">
+                        {review.role}
+                      </div>
+                    </div>
+
+                    <div className="blinds-review-stars">★★★★★</div>
+                  </div>
+
+                  <div className="blinds-review-text">
+                    "{review.review}"
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="blinds-review-controls">
+            <div
+              className="blinds-review-arrow"
+              onClick={previousReview}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) =>
+                e.key === "Enter" && previousReview()
+              }
+            >
+              ←
             </div>
 
-            <div className="blinds-preview-content">
-              <div className="blinds-preview-close-row">
-                <span>MODEL {selectedModel.number || ""}</span>
+            <div className="blinds-review-indicators">
+              {reviews.map((review, index) => (
                 <div
-                  className="blinds-preview-close"
+                  key={review.name}
+                  className={`blinds-review-dot ${
+                    reviewIndex === index ? "active" : ""
+                  }`}
+                  onClick={() => setReviewIndex(index)}
                   role="button"
                   tabIndex={0}
-                  onClick={closePreview}
-                >
-                  ×
-                </div>
-              </div>
+                  aria-label={`Show review ${index + 1}`}
+                ></div>
+              ))}
+            </div>
 
-              <div className="blinds-preview-title">
-                {selectedModel.name}
-              </div>
-
-              <div className="blinds-preview-subtitle">
-                {selectedModel.subtitle || "Designed for your space"}
-              </div>
-
-              <div className="blinds-preview-description">
-                {selectedModel.description ||
-                  "Discover beautiful window solutions designed around your space."}
-              </div>
-
-              <div
-                className="blinds-preview-cta"
-                role="button"
-                tabIndex={0}
-                onClick={() => {
-                  if (onModelSelect) onModelSelect(selectedModel);
-                  closePreview();
-                }}
-              >
-                <span>EXPLORE THIS MODEL</span>
-                <span>↗</span>
-              </div>
+            <div
+              className="blinds-review-arrow"
+              onClick={nextReview}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) =>
+                e.key === "Enter" && nextReview()
+              }
+            >
+              →
             </div>
           </div>
         </div>
-      )}
+      </section>
+
+      {/* CONTACT SECTION */}
+
+      <section className="blinds-contact" id="blinds-contact">
+        <div className="blinds-contact-left">
+          <div className="blinds-contact-decoration">❧</div>
+
+          <div className="blinds-label blinds-contact-label">
+            LET'S CREATE SOMETHING BEAUTIFUL
+          </div>
+
+          <div className="blinds-contact-title">
+            Let's Make Your Space
+            <br />
+            Feel Like Home
+          </div>
+
+          <div className="blinds-contact-description">
+            Book a free design consultation and discover the
+            perfect blinds for your home.
+          </div>
+
+          <div className="blinds-contact-note">
+            Creative Spaces, Happy Faces.
+          </div>
+        </div>
+
+        <div className="blinds-contact-right">
+          <div className="blinds-form-heading">
+            Request a Free Consultation
+          </div>
+
+          <div className="blinds-form-description">
+            Share your details. Our team will get in touch with you.
+          </div>
+
+          <form className="blinds-form" onSubmit={handleEnquiry}>
+            <div className="blinds-form-row">
+              <div className="blinds-form-field">
+                <label className="blinds-form-label">Name</label>
+                <input
+                  className="blinds-form-input"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={updateField}
+                  required
+                />
+              </div>
+
+              <div className="blinds-form-field">
+                <label className="blinds-form-label">Phone Number</label>
+                <input
+                  className="blinds-form-input"
+                  type="tel"
+                  name="phone"
+                  placeholder="10-digit phone number"
+                  value={formData.phone}
+                  onChange={updateField}
+                  maxLength="10"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="blinds-form-field">
+              <label className="blinds-form-label">
+                Product of Interest
+              </label>
+
+              <select
+                className="blinds-form-input blinds-form-select"
+                name="product"
+                value={formData.product}
+                onChange={updateField}
+                required
+              >
+                <option value="">Select product</option>
+                {products.map((product) => (
+                  <option key={product.name} value={product.name}>
+                    {product.name}
+                  </option>
+                ))}
+                <option value="Other Blinds">Other Blinds</option>
+              </select>
+            </div>
+
+            {formMessage && (
+              <div className="blinds-form-message">
+                {formMessage}
+              </div>
+            )}
+
+            <button className="blinds-submit-btn" type="submit">
+              Request a Call Back <span>→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
     </div>
   );
 }
+
+export default BlindsPage;

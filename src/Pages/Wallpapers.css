@@ -1,9 +1,9 @@
-
+/* /* 
 /* ==============================
    WALLPAPER PAGE
 ============================== */
 
-.wallpaper-page {
+/* .wallpaper-page {
   width: 100%;
   background: #faf7f2;
   color: #27231e;
@@ -13,12 +13,12 @@
 
 .wallpaper-page * {
   box-sizing: border-box;
-}
+} */
 
 /* ==============================
    HERO
 ============================== */
-
+/* 
 .wallpaper-hero {
   position: relative;
   display: flex;
@@ -93,7 +93,7 @@
 /* ==============================
    SECTION
 ============================== */
-
+/* 
 .wallpaper-section {
   padding: 24px 4%;
 }
@@ -121,12 +121,12 @@
   font-family: Georgia, serif;
   font-size: 23px;
   font-weight: 600;
-}
+} */
 
 /* ==============================
    STYLE GRID
 ============================== */
-
+/* 
 .wallpaper-style-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -165,13 +165,13 @@
   margin-top: 9px;
   text-align: center;
   font-weight: 500;
-}
+} */
 
 /* ==============================
    ROOM GRID
 ============================== */
 
-.wallpaper-room-grid {
+/* .wallpaper-room-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
@@ -221,12 +221,12 @@
 .wallpaper-room-explore {
   font-size: 13px;
   margin-top: 5px;
-}
+} */
 
 /* ==============================
    BEST SELLING
 ============================== */
-
+/* 
 .wallpaper-best-heading {
   position: relative;
 }
@@ -283,12 +283,12 @@
 
 .wallpaper-best-card:hover .wallpaper-best-name {
   opacity: 1;
-}
+} */
 
 /* ==============================
    BENEFITS
 ============================== */
-
+/* 
 .wallpaper-benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -325,12 +325,12 @@
 .wallpaper-benefit-subtitle {
   font-size: 13px;
   margin-top: 4px;
-}
+} */
 
 /* ==============================
    CTA
 ============================== */
-
+/* 
 .wallpaper-bottom-cta {
   display: flex;
   justify-content: space-between;
@@ -387,13 +387,13 @@
 .wallpaper-cta-whatsapp:hover {
   background: #c08b24;
   transform: translateY(-2px);
-}
+} */
 
 /* ==============================
    TABLET
 ============================== */
 
-@media (max-width: 1024px) {
+/* @media (max-width: 1024px) {
   .wallpaper-hero {
     min-height: 310px;
     padding: 45px 5%;
@@ -423,13 +423,13 @@
   .wallpaper-best-card {
     height: 180px;
   }
-}
+} */
 
 /* ==============================
    MOBILE
 ============================== */
 
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
   .wallpaper-hero {
     min-height: 300px;
     padding: 30px 6%;
@@ -585,12 +585,12 @@
     padding: 12px 18px;
     font-size: 13px;
   }
-}
+} */
 
 /* ==============================
    EXTRA SMALL DEVICES
 ============================== */
-
+/* 
 @media (max-width: 380px) {
   .wallpaper-hero-title {
     font-size: 34px;
@@ -614,5 +614,1359 @@
 
   .wallpaper-best-card {
     height: 125px;
+  }
+}    */
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* MAIN PAGE */
+
+.wallpapers-page {
+  --wp-green: #193f32;
+  --wp-dark: #102e24;
+  --wp-cream: #faf9f4;
+  --wp-beige: #e9e5d8;
+  --wp-text: #35473b;
+  --wp-muted: #777b70;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--wp-text);
+  background: var(--wp-cream);
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+.wallpapers-page .wallpapers-label {
+  margin-bottom: 11px;
+  color: #788574;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+}
+
+.wallpapers-page .wallpapers-section-title {
+  color: var(--wp-green);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.wallpapers-page .wallpapers-section-description {
+  margin-top: 9px;
+  color: var(--wp-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wallpapers-page .wallpapers-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 27px;
+}
+
+/* HERO */
+
+.wallpapers-page .wallpapers-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 510px;
+  width: 100%;
+  isolation: isolate;
+  background-image: url("https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=2000&q=90");
+  background-size: cover;
+  background-position: center 53%;
+}
+
+.wallpapers-page .wallpapers-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 30, 22, 0.86) 0%,
+    rgba(12, 30, 22, 0.68) 37%,
+    rgba(12, 30, 22, 0.12) 100%
+  );
+}
+
+.wallpapers-page .wallpapers-hero-content {
+  width: 650px;
+  max-width: 88%;
+  margin-left: 6.3%;
+  padding: 75px 0 90px;
+  animation: wpHeroReveal 0.9s ease both;
+}
+
+.wallpapers-page .wallpapers-eyebrow {
+  margin-bottom: 18px;
+  color: #d7cfad;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+}
+
+.wallpapers-page .wallpapers-hero-title {
+  color: #fffdf6;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 5.7vw, 67px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+}
+
+.wallpapers-page .wallpapers-hero-description {
+  max-width: 450px;
+  margin-top: 21px;
+  color: rgba(255, 255, 255, 0.91);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.wallpapers-page .wallpapers-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+.wallpapers-page .wallpapers-primary-button,
+.wallpapers-page .wallpapers-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 45px;
+  padding: 0 23px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-primary-button {
+  color: white;
+  background: #225d44;
+  border: 1px solid #62826c;
+}
+
+.wallpapers-page .wallpapers-primary-button:hover {
+  color: #183c30;
+  background: #f1eee3;
+  transform: translateY(-3px);
+}
+
+.wallpapers-page .wallpapers-outline-button {
+  color: #1c4032;
+  background: #f6f4eb;
+}
+
+.wallpapers-page .wallpapers-outline-button:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+.wallpapers-page .wallpapers-hero-note {
+  margin-top: 42px;
+  color: #d6d5c4;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.wallpapers-page .wallpapers-hero-index {
+  position: absolute;
+  right: 6.3%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #ffffff;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-hero-index-line {
+  width: 65px;
+  height: 1px;
+  background: #e2d5b1;
+}
+
+/* INTRODUCTION */
+
+.wallpapers-page .wallpapers-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  padding: 65px 9%;
+  background: #f8f7f1;
+}
+
+.wallpapers-page .wallpapers-intro-title {
+  color: var(--wp-green);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(31px, 3.5vw, 43px);
+  line-height: 1.25;
+}
+
+.wallpapers-page .wallpapers-intro-right {
+  max-width: 490px;
+  color: #74786d;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* COLLECTIONS */
+
+.wallpapers-page .wallpapers-collections {
+  padding: 65px 6.3%;
+  background: #fbfaf5;
+}
+
+.wallpapers-page .wallpapers-collection-count {
+  padding-bottom: 6px;
+  color: #829080;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.wallpapers-page .wallpapers-category-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 17px;
+  color: #536256;
+  background: #f1f0e8;
+  border: 1px solid #e5e5da;
+  border-radius: 25px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-category-pill:hover,
+.wallpapers-page .wallpapers-category-pill.active {
+  color: #ffffff;
+  background: #1b4937;
+  border-color: #1b4937;
+}
+
+.wallpapers-page .wallpapers-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wallpapers-page .wallpapers-collection-card {
+  overflow: hidden;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e8e6dc;
+  border-radius: 6px;
+  animation: wpCardReveal 0.55s ease both;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.wallpapers-page .wallpapers-collection-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px rgba(32, 59, 42, 0.12);
+}
+
+.wallpapers-page .wallpapers-collection-image {
+  position: relative;
+  overflow: hidden;
+  height: 225px;
+  background-size: cover;
+  background-position: center;
+}
+
+.wallpapers-page .wallpapers-collection-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  background: linear-gradient(transparent, rgba(13, 35, 24, 0.45));
+  pointer-events: none;
+}
+
+.wallpapers-page .wallpapers-collection-tag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 7px 11px;
+  color: white;
+  background: rgba(25, 63, 50, 0.88);
+  border-radius: 3px;
+  font-size: 9px;
+}
+
+.wallpapers-page .wallpapers-collection-index {
+  position: absolute;
+  z-index: 1;
+  right: 15px;
+  bottom: 12px;
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.wallpapers-page .wallpapers-collection-image-action {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 13px;
+  padding: 9px 13px;
+  color: #ffffff;
+  background: #1b4937;
+  border-radius: 3px;
+  font-size: 9px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-collection-card:hover .wallpapers-collection-image-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wallpapers-page .wallpapers-collection-info {
+  padding: 19px 17px 20px;
+}
+
+.wallpapers-page .wallpapers-collection-name {
+  color: #1d4434;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.wallpapers-page .wallpapers-collection-description {
+  min-height: 43px;
+  margin-top: 8px;
+  color: #777a70;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.wallpapers-page .wallpapers-collection-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #28583e;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-collection-link:hover {
+  color: #a37d45;
+}
+
+/* STYLE SECTION */
+
+.wallpapers-page .wallpapers-style-section {
+  padding: 65px 6.3%;
+  background: #eeeee5;
+}
+
+.wallpapers-page .wallpapers-style-heading {
+  margin-bottom: 28px;
+}
+
+.wallpapers-page .wallpapers-style-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wallpapers-page .wallpapers-style-card {
+  position: relative;
+  overflow: hidden;
+  height: 310px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.wallpapers-page .wallpapers-style-image {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.65s ease;
+}
+
+.wallpapers-page .wallpapers-style-card:hover .wallpapers-style-image {
+  transform: scale(1.09);
+}
+
+.wallpapers-page .wallpapers-style-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 20, 14, 0.02) 20%,
+    rgba(10, 28, 18, 0.78) 100%
+  );
+}
+
+.wallpapers-page .wallpapers-style-content {
+  position: absolute;
+  right: 17px;
+  bottom: 20px;
+  left: 17px;
+  color: #ffffff;
+}
+
+.wallpapers-page .wallpapers-style-number {
+  margin-bottom: 10px;
+  color: #d6c9a8;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-style-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.wallpapers-page .wallpapers-style-detail {
+  margin-top: 7px;
+  color: #e5e5db;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* SHOP BY ROOM */
+
+.wallpapers-page .wallpapers-room-section {
+  padding: 65px 6.3%;
+  background: #faf9f4;
+}
+
+.wallpapers-page .wallpapers-room-description {
+  max-width: 270px;
+  color: #777b70;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.wallpapers-page .wallpapers-room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.wallpapers-page .wallpapers-room-card {
+  position: relative;
+  overflow: hidden;
+  height: 285px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.wallpapers-page .wallpapers-room-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.wallpapers-page .wallpapers-room-card:hover .wallpapers-room-image {
+  transform: scale(1.07);
+}
+
+.wallpapers-page .wallpapers-room-overlay {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, rgba(11, 31, 21, 0.76));
+}
+
+.wallpapers-page .wallpapers-room-content {
+  position: absolute;
+  bottom: 19px;
+  left: 20px;
+  color: #ffffff;
+}
+
+.wallpapers-page .wallpapers-room-number {
+  margin-bottom: 8px;
+  color: #d5c8a4;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-room-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.wallpapers-page .wallpapers-room-link {
+  margin-top: 10px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* MATERIAL SECTION */
+
+.wallpapers-page .wallpapers-material {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e9e9df;
+}
+
+.wallpapers-page .wallpapers-material-image {
+  min-height: 560px;
+  background-image: url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1100&q=90");
+  background-size: cover;
+  background-position: center;
+}
+
+.wallpapers-page .wallpapers-material-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 11%;
+}
+
+.wallpapers-page .wallpapers-material-title {
+  color: #1b4635;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(33px, 3.5vw, 44px);
+  line-height: 1.2;
+}
+
+.wallpapers-page .wallpapers-material-description {
+  max-width: 430px;
+  margin-top: 16px;
+  color: #74786e;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.wallpapers-page .wallpapers-material-list {
+  margin-top: 22px;
+}
+
+.wallpapers-page .wallpapers-material-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #cfd2c5;
+}
+
+.wallpapers-page .wallpapers-material-item-name {
+  color: #254b38;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.wallpapers-page .wallpapers-material-item-text {
+  margin-top: 5px;
+  color: #777b70;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.wallpapers-page .wallpapers-material-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 42px;
+  margin-top: 24px;
+  padding: 0 22px;
+  color: #ffffff;
+  background: #1b4937;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-material-button:hover {
+  background: #102e24;
+  transform: translateY(-3px);
+}
+
+/* PROCESS */
+
+.wallpapers-page .wallpapers-process {
+  display: grid;
+  grid-template-columns: 0.8fr 1.7fr;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 6.3%;
+  background: #f4f3eb;
+}
+
+.wallpapers-page .wallpapers-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.wallpapers-page .wallpapers-process-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 17px;
+  color: #28533c;
+  border: 1px solid #a2ad99;
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-process-step:hover .wallpapers-process-icon {
+  color: #ffffff;
+  background: #1b4937;
+  transform: rotate(10deg);
+}
+
+.wallpapers-page .wallpapers-process-name {
+  color: #264633;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wallpapers-page .wallpapers-process-text {
+  margin-top: 8px;
+  color: #777b70;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* BENEFITS */
+
+.wallpapers-page .wallpapers-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 35px 5%;
+  background: #193f32;
+}
+
+.wallpapers-page .wallpapers-benefit {
+  padding: 5px 17px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-benefit:last-child {
+  border-right: none;
+}
+
+.wallpapers-page .wallpapers-benefit:hover {
+  transform: translateY(-5px);
+}
+
+.wallpapers-page .wallpapers-benefit-icon {
+  color: #e4e2cf;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+}
+
+.wallpapers-page .wallpapers-benefit-title {
+  margin-top: 8px;
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+
+.wallpapers-page .wallpapers-benefit-text {
+  max-width: 190px;
+  margin: 8px auto 0;
+  color: #d0d8cf;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* GALLERY */
+
+.wallpapers-page .wallpapers-gallery-section {
+  padding: 65px 6.3%;
+  background: #faf9f4;
+}
+
+.wallpapers-page .wallpapers-gallery-caption {
+  color: #899183;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.wallpapers-page .wallpapers-gallery-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e9e7df;
+  border-radius: 5px;
+}
+
+.wallpapers-page .wallpapers-gallery-image {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.wallpapers-page .wallpapers-gallery-card:hover .wallpapers-gallery-image {
+  transform: scale(1.05);
+}
+
+.wallpapers-page .wallpapers-gallery-info {
+  padding: 15px;
+}
+
+.wallpapers-page .wallpapers-gallery-category {
+  color: #849080;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.wallpapers-page .wallpapers-gallery-name {
+  margin-top: 5px;
+  color: #244634;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+/* REVIEWS */
+
+.wallpapers-page .wallpapers-reviews {
+  padding: 10px 6.3% 55px;
+  background: #faf9f4;
+}
+
+.wallpapers-page .wallpapers-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.wallpapers-page .wallpapers-review-card {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e7e5db;
+  border-radius: 6px;
+  animation: wpCardReveal 0.4s ease both;
+}
+
+.wallpapers-page .wallpapers-review-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.wallpapers-page .wallpapers-review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: #315a43;
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+.wallpapers-page .wallpapers-review-person {
+  flex: 1;
+}
+
+.wallpapers-page .wallpapers-review-name {
+  color: #284535;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wallpapers-page .wallpapers-review-role {
+  margin-top: 4px;
+  color: #888b80;
+  font-size: 9px;
+}
+
+.wallpapers-page .wallpapers-review-stars {
+  color: #b28e45;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.wallpapers-page .wallpapers-review-text {
+  margin: 16px 0 0 49px;
+  color: #73766d;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wallpapers-page .wallpapers-review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 24px;
+}
+
+.wallpapers-page .wallpapers-review-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: #214a37;
+  border: 1px solid #b7c0b1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-review-arrow:hover {
+  color: white;
+  background: #214a37;
+}
+
+.wallpapers-page .wallpapers-review-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.wallpapers-page .wallpapers-review-dot {
+  width: 7px;
+  height: 7px;
+  background: #c8ccbf;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-review-dot.active {
+  width: 22px;
+  background: #214a37;
+}
+
+/* ENQUIRY */
+
+.wallpapers-page .wallpapers-enquiry {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: #ffffff;
+  border-top: 1px solid #e9e7dd;
+}
+
+.wallpapers-page .wallpapers-enquiry-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 350px;
+  padding: 50px 10%;
+  background: #193f32;
+}
+
+.wallpapers-page .wallpapers-enquiry-label {
+  color: #c7d0c0;
+}
+
+.wallpapers-page .wallpapers-enquiry-title {
+  color: #fffdf4;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4vw, 47px);
+  line-height: 1.17;
+}
+
+.wallpapers-page .wallpapers-enquiry-description {
+  max-width: 360px;
+  margin-top: 16px;
+  color: #d9e0d6;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.wallpapers-page .wallpapers-enquiry-tagline {
+  margin-top: 25px;
+  color: #c6d0c1;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.wallpapers-page .wallpapers-enquiry-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px 8%;
+}
+
+.wallpapers-page .wallpapers-form-title {
+  color: #234333;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.wallpapers-page .wallpapers-form-subtitle {
+  margin-top: 8px;
+  margin-bottom: 22px;
+  color: #818379;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.wallpapers-page .wallpapers-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wallpapers-page .wallpapers-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.wallpapers-page .wallpapers-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.wallpapers-page .wallpapers-form-label {
+  color: #435648;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.wallpapers-page .wallpapers-form-input {
+  width: 100%;
+  min-height: 41px;
+  padding: 10px 12px;
+  color: #35473b;
+  background: #ffffff;
+  border: 1px solid #e3e3da;
+  border-radius: 4px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-form-input:focus {
+  border-color: #315c45;
+  box-shadow: 0 0 0 3px rgba(49, 92, 69, 0.08);
+}
+
+.wallpapers-page .wallpapers-form-input::placeholder {
+  color: #a2a499;
+}
+
+.wallpapers-page .wallpapers-form-message {
+  color: #285b40;
+  font-size: 11px;
+}
+
+.wallpapers-page .wallpapers-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 2px;
+  color: #ffffff;
+  background: #1b4937;
+  border: none;
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallpapers-page .wallpapers-submit-button:hover {
+  background: #102e24;
+  transform: translateY(-2px);
+}
+
+/* ANIMATIONS */
+
+@keyframes wpHeroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wpCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .wallpapers-page .wallpapers-hero {
+    min-height: 460px;
+  }
+
+  .wallpapers-page .wallpapers-collections,
+  .wallpapers-page .wallpapers-style-section,
+  .wallpapers-page .wallpapers-room-section,
+  .wallpapers-page .wallpapers-gallery-section {
+    padding: 48px 5%;
+  }
+
+  .wallpapers-page .wallpapers-collection-grid {
+    gap: 15px;
+  }
+
+  .wallpapers-page .wallpapers-collection-image {
+    height: 185px;
+  }
+
+  .wallpapers-page .wallpapers-style-card {
+    height: 260px;
+  }
+
+  .wallpapers-page .wallpapers-process {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .wallpapers-page .wallpapers-process-grid {
+    gap: 20px;
+  }
+
+  .wallpapers-page .wallpapers-material-content {
+    padding: 45px 8%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .wallpapers-page .wallpapers-hero {
+    min-height: 460px;
+    background-position: 58% center;
+  }
+
+  .wallpapers-page .wallpapers-hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(12, 30, 22, 0.87),
+      rgba(12, 30, 22, 0.50)
+    );
+  }
+
+  .wallpapers-page .wallpapers-hero-content {
+    width: 100%;
+    max-width: 90%;
+    margin-left: 5%;
+    padding: 55px 0 75px;
+  }
+
+  .wallpapers-page .wallpapers-hero-title {
+    font-size: clamp(37px, 10vw, 47px);
+    letter-spacing: -1px;
+  }
+
+  .wallpapers-page .wallpapers-hero-description {
+    max-width: 330px;
+    font-size: 11px;
+  }
+
+  .wallpapers-page .wallpapers-primary-button,
+  .wallpapers-page .wallpapers-outline-button {
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 9px;
+  }
+
+  .wallpapers-page .wallpapers-hero-index {
+    right: 5%;
+    bottom: 18px;
+    font-size: 8px;
+  }
+
+  .wallpapers-page .wallpapers-intro {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 42px 6%;
+  }
+
+  .wallpapers-page .wallpapers-intro-title {
+    font-size: 33px;
+  }
+
+  .wallpapers-page .wallpapers-intro-right {
+    font-size: 11px;
+  }
+
+  .wallpapers-page .wallpapers-collections,
+  .wallpapers-page .wallpapers-style-section,
+  .wallpapers-page .wallpapers-room-section,
+  .wallpapers-page .wallpapers-gallery-section {
+    padding: 40px 5%;
+  }
+
+  .wallpapers-page .wallpapers-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wallpapers-page .wallpapers-section-title {
+    font-size: 28px;
+  }
+
+  .wallpapers-page .wallpapers-section-description {
+    font-size: 11px;
+  }
+
+  .wallpapers-page .wallpapers-category-list {
+    gap: 7px;
+  }
+
+  .wallpapers-page .wallpapers-category-pill {
+    min-height: 31px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .wallpapers-page .wallpapers-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wallpapers-page .wallpapers-collection-image {
+    height: 145px;
+  }
+
+  .wallpapers-page .wallpapers-collection-info {
+    padding: 12px 10px;
+  }
+
+  .wallpapers-page .wallpapers-collection-name {
+    font-size: 16px;
+  }
+
+  .wallpapers-page .wallpapers-collection-description {
+    min-height: 67px;
+    font-size: 9px;
+  }
+
+  .wallpapers-page .wallpapers-collection-link {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .wallpapers-page .wallpapers-collection-image-action {
+    display: none;
+  }
+
+  .wallpapers-page .wallpapers-style-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .wallpapers-page .wallpapers-style-card {
+    height: 220px;
+  }
+
+  .wallpapers-page .wallpapers-style-name {
+    font-size: 20px;
+  }
+
+  .wallpapers-page .wallpapers-style-detail {
+    font-size: 9px;
+  }
+
+  .wallpapers-page .wallpapers-room-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .wallpapers-page .wallpapers-room-card {
+    height: 225px;
+  }
+
+  .wallpapers-page .wallpapers-material {
+    grid-template-columns: 1fr;
+  }
+
+  .wallpapers-page .wallpapers-material-image {
+    min-height: 280px;
+  }
+
+  .wallpapers-page .wallpapers-material-content {
+    padding: 38px 7%;
+  }
+
+  .wallpapers-page .wallpapers-material-title {
+    font-size: 34px;
+  }
+
+  .wallpapers-page .wallpapers-process {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 42px 6%;
+  }
+
+  .wallpapers-page .wallpapers-process-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wallpapers-page .wallpapers-process-step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    column-gap: 14px;
+  }
+
+  .wallpapers-page .wallpapers-process-icon {
+    grid-row: span 2;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .wallpapers-page .wallpapers-process-name {
+    font-size: 15px;
+  }
+
+  .wallpapers-page .wallpapers-process-text {
+    margin-top: 4px;
+  }
+
+  .wallpapers-page .wallpapers-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 23px;
+    padding: 28px 3%;
+  }
+
+  .wallpapers-page .wallpapers-benefit {
+    padding: 5px 8px;
+  }
+
+  .wallpapers-page .wallpapers-benefit:nth-child(2) {
+    border-right: none;
+  }
+
+  .wallpapers-page .wallpapers-benefit-title {
+    font-size: 14px;
+  }
+
+  .wallpapers-page .wallpapers-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .wallpapers-page .wallpapers-gallery-image {
+    height: 220px;
+  }
+
+  .wallpapers-page .wallpapers-reviews {
+    padding: 10px 5% 40px;
+  }
+
+  .wallpapers-page .wallpapers-review-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wallpapers-page .wallpapers-review-card {
+    padding: 15px;
+  }
+
+  .wallpapers-page .wallpapers-review-text {
+    margin-left: 0;
+    font-size: 11px;
+  }
+
+  .wallpapers-page .wallpapers-enquiry {
+    grid-template-columns: 1fr;
+  }
+
+  .wallpapers-page .wallpapers-enquiry-left {
+    min-height: 265px;
+    padding: 38px 7%;
+  }
+
+  .wallpapers-page .wallpapers-enquiry-title {
+    font-size: 38px;
+  }
+
+  .wallpapers-page .wallpapers-enquiry-right {
+    padding: 32px 6%;
+  }
+
+  .wallpapers-page .wallpapers-form-title {
+    font-size: 22px;
+  }
+
+  .wallpapers-page .wallpapers-form-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpapers-page .wallpapers-hero-content,
+  .wallpapers-page .wallpapers-collection-card,
+  .wallpapers-page .wallpapers-review-card {
+    animation: none;
+  }
+
+  .wallpapers-page .wallpapers-primary-button,
+  .wallpapers-page .wallpapers-outline-button,
+  .wallpapers-page .wallpapers-collection-card,
+  .wallpapers-page .wallpapers-style-image,
+  .wallpapers-page .wallpapers-room-image {
+    transition: none;
   }
 }

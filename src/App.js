@@ -22,6 +22,9 @@ import CeilingHangers from "./Pages/CeilingHangers";
 import BlindsPage from "./Pages/BlindsPage";
 import BlindDetailsPage from "./Pages/BlindDetailsPage";
 import BlindsSection from "./Pages/BlindsSection";
+import Flooring from "./Pages/Flooring";
+import MosquitoMesh from "./Pages/MosquitoMesh";
+import Partition from "./Pages/Partition";
 
 function App() {
   return (
@@ -45,6 +48,9 @@ function App() {
         <Route path="/Pages/BlindsPage" element={<BlindsPage/>}/>
         <Route path="/BlindDetailsPage" element={<BlindDetailsPage/>}/>
         <Route path="/Pages/BlindsSection" element={<BlindsSection />} />
+        <Route path="/Pages/Flooring" element={<Flooring />} />
+        <Route path="/Pages/MosquitoMesh" element={<MosquitoMesh />} />
+        <Route path="/Pages/Partition" element={<Partition />} />
       </Routes>
 
       <Footer />

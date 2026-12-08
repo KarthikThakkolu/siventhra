@@ -61,15 +61,17 @@ function Footer() {
 
           <div className="sv-footer-socials">
 
+
             <a
-              href={socialLinks.instagram}
-              target="https://www.instagram.com/siventhra_2025?cnvx=eG11M21naGlmOXQ5"
+              href="https://www.instagram.com/siventhra_2025/"
+              target="_blank"
               rel="noopener noreferrer"
               className="sv-footer-social-icon"
               aria-label="Instagram"
             >
               <FaInstagram className="sv-footer-social-svg" />
             </a>
+
 
             <a
               href={socialLinks.facebook}
