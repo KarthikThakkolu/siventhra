@@ -1,0 +1,1177 @@
+
+/* =========================================================
+   SIVENTHRA - VENETIAN BLINDS
+   Premium | Responsive | Class Selectors Only
+========================================================= */
+
+.venetian-page {
+    width: 100%;
+    background: #f8f8f6;
+    color: #252b2b;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.venetian-page * {
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.venetian-hero {
+    width: 100%;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f0eee8;
+}
+
+.venetian-hero-content {
+    padding: 95px 8% 75px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    animation: venetianFadeUp 0.8s ease;
+}
+
+.venetian-hero-label,
+.venetian-eyebrow {
+    color: #aa8553;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 17px;
+}
+
+.venetian-hero-title {
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.1;
+    font-weight: 750;
+    letter-spacing: -2.5px;
+    color: #263332;
+}
+
+.venetian-title-accent {
+    color: #b18b57;
+}
+
+.venetian-hero-description {
+    max-width: 490px;
+    color: #68716e;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 24px;
+}
+
+.venetian-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.venetian-primary-button,
+.venetian-secondary-button,
+.venetian-cta-button {
+    min-height: 48px;
+    padding: 0 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+    transition: 0.3s ease;
+}
+
+.venetian-primary-button {
+    background: #263b37;
+    color: #ffffff;
+    border: 1px solid #263b37;
+}
+
+.venetian-primary-button:hover {
+    background: #ad8855;
+    border-color: #ad8855;
+    transform: translateY(-3px);
+}
+
+.venetian-secondary-button {
+    background: transparent;
+    color: #263b37;
+    border: 1px solid #a9aaa3;
+}
+
+.venetian-secondary-button:hover {
+    background: #263b37;
+    color: #ffffff;
+}
+
+.venetian-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 42px;
+}
+
+.venetian-hero-point {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #606b66;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.venetian-point-icon {
+    color: #ad8855;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.venetian-hero-image {
+    min-height: 560px;
+    background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.venetian-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(20, 31, 28, 0.65),
+        transparent 55%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: 45px;
+}
+
+.venetian-image-caption {
+    color: #ffffff;
+}
+
+.venetian-image-caption span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #e1c69e;
+}
+
+.venetian-image-caption div {
+    font-size: 25px;
+    font-weight: 650;
+    margin-top: 10px;
+}
+
+/* COMMON SECTION */
+
+.venetian-intro,
+.venetian-material-section,
+.venetian-calculator-section,
+.venetian-process-section {
+    width: 100%;
+    padding: 85px 7%;
+}
+
+.venetian-section-heading {
+    max-width: 720px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.venetian-section-title {
+    font-size: clamp(27px, 3vw, 39px);
+    line-height: 1.25;
+    font-weight: 750;
+    color: #263633;
+    letter-spacing: -1px;
+}
+
+.venetian-section-description {
+    color: #78817c;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+/* BENEFITS */
+
+.venetian-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.venetian-benefit-card {
+    background: #ffffff;
+    border: 1px solid #ecebe6;
+    padding: 30px 23px;
+    border-radius: 8px;
+    transition: 0.35s ease;
+}
+
+.venetian-benefit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(35, 52, 44, 0.09);
+    border-color: #c4a77e;
+}
+
+.venetian-benefit-icon {
+    width: 48px;
+    height: 48px;
+    background: #f1eee7;
+    color: #aa8553;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.venetian-benefit-title {
+    font-size: 16px;
+    font-weight: 750;
+    color: #293b36;
+    margin-bottom: 10px;
+}
+
+.venetian-benefit-description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #7c8580;
+}
+
+/* MATERIALS */
+
+.venetian-material-section {
+    background: #eeeee9;
+}
+
+.venetian-material-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.venetian-material-card {
+    background: #ffffff;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: 0.35s ease;
+}
+
+.venetian-material-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(35, 50, 44, 0.12);
+}
+
+.venetian-material-image {
+    height: 245px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+}
+
+.venetian-material-card:hover .venetian-material-image {
+    background-size: 110%;
+}
+
+.venetian-aluminium-image {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85");
+}
+
+.venetian-fauxwood-image {
+    background-image: url("https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=900&q=85");
+}
+
+.venetian-naturalwood-image {
+    background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85");
+}
+
+.venetian-material-content {
+    padding: 26px;
+}
+
+.venetian-material-tag {
+    color: #aa8553;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    font-weight: 850;
+    margin-bottom: 12px;
+}
+
+.venetian-material-title {
+    color: #263b35;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.venetian-material-description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #77817c;
+    margin-top: 12px;
+    min-height: 65px;
+}
+
+.venetian-material-price {
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #eeeee9;
+    font-size: 18px;
+    font-weight: 800;
+    color: #a57e4c;
+}
+
+.venetian-material-price span {
+    font-size: 11px;
+    color: #858b86;
+    font-weight: 500;
+}
+
+/* CALCULATOR */
+
+.venetian-calculator-section {
+    background: #f8f8f6;
+}
+
+.venetian-calculator-layout {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 28px;
+}
+
+.venetian-calculator-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.venetian-config-card {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #eaeae4;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px rgba(34, 48, 42, 0.025);
+}
+
+.venetian-config-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #eeeeea;
+    margin-bottom: 25px;
+}
+
+.venetian-step-number {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    background: #263b35;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.venetian-config-title {
+    font-size: 17px;
+    font-weight: 750;
+    color: #263b35;
+}
+
+.venetian-config-subtitle {
+    font-size: 11px;
+    color: #8b928d;
+    margin-top: 5px;
+}
+
+.venetian-field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 750;
+    color: #46544e;
+    margin-bottom: 12px;
+}
+
+.venetian-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 27px;
+}
+
+.venetian-option-card {
+    position: relative;
+    text-align: left;
+    padding: 20px 15px;
+    background: #fafaf8;
+    border: 1px solid #e7e8e2;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.25s ease;
+}
+
+.venetian-option-card:hover,
+.venetian-option-active {
+    border-color: #a9824f;
+    background: #f8f4ec;
+    box-shadow: 0 5px 16px rgba(169, 132, 79, 0.09);
+}
+
+.venetian-option-tag {
+    color: #a9824f;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 850;
+}
+
+.venetian-option-name {
+    color: #293b35;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.venetian-option-description {
+    color: #818983;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.venetian-option-rate {
+    color: #a9824f;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.venetian-select-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.venetian-select-option {
+    min-height: 41px;
+    padding: 0 18px;
+    border: 1px solid #e4e5df;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #59645e;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 650;
+    transition: 0.25s ease;
+}
+
+.venetian-select-option:hover,
+.venetian-select-active {
+    background: #293e37;
+    color: #ffffff;
+    border-color: #293e37;
+}
+
+.venetian-input {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+    background: #fafaf8;
+    border: 1px solid #e1e3dc;
+    border-radius: 5px;
+    outline: none;
+    color: #34423b;
+    font-size: 12px;
+    font-family: inherit;
+    transition: 0.25s ease;
+}
+
+.venetian-input:focus {
+    border-color: #a9824f;
+    box-shadow: 0 0 0 3px rgba(169, 130, 79, 0.09);
+}
+
+.venetian-input-group {
+    min-width: 0;
+}
+
+.venetian-input-group .venetian-field-label {
+    margin-bottom: 9px;
+}
+
+.venetian-finish-grid,
+.venetian-operation-grid {
+    margin-bottom: 0;
+}
+
+/* MEASUREMENTS */
+
+.venetian-window-card {
+    background: #fafaf8;
+    padding: 20px;
+    border: 1px solid #e8e9e3;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.venetian-window-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+}
+
+.venetian-window-title {
+    color: #293b35;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.venetian-remove-button {
+    border: none;
+    background: transparent;
+    color: #bb625a;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.venetian-measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.venetian-window-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid #e9e9e3;
+    color: #818a83;
+    font-size: 11px;
+}
+
+.venetian-window-area span {
+    color: #a47e4c;
+    font-weight: 800;
+}
+
+.venetian-add-window-button {
+    width: 100%;
+    min-height: 43px;
+    background: #f6f2ea;
+    border: 1px dashed #b29369;
+    color: #967246;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 750;
+    transition: 0.25s ease;
+}
+
+.venetian-add-window-button:hover {
+    background: #293e37;
+    color: #ffffff;
+    border-color: #293e37;
+}
+
+/* ADDONS */
+
+.venetian-addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.venetian-addon-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #fafaf8;
+    border: 1px solid #e8e9e3;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.venetian-addon-card:hover {
+    border-color: #b29369;
+    background: #f8f5ef;
+}
+
+.venetian-addon-card input {
+    width: 17px;
+    height: 17px;
+    accent-color: #293e37;
+    cursor: pointer;
+}
+
+.venetian-addon-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.venetian-addon-title {
+    color: #35453e;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.venetian-addon-description {
+    color: #879088;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.venetian-addon-price {
+    color: #a9824f;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* CONTACT */
+
+.venetian-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.venetian-full-width {
+    grid-column: 1 / -1;
+}
+
+.venetian-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* SUMMARY */
+
+.venetian-summary-card {
+    position: sticky;
+    top: 90px;
+    background: #ffffff;
+    border: 1px solid #e7e7e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(32, 48, 40, 0.07);
+}
+
+.venetian-summary-top {
+    padding: 27px 25px;
+    background: #293e37;
+    color: #ffffff;
+}
+
+.venetian-summary-eyebrow {
+    color: #d8bd94;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.venetian-summary-title {
+    font-size: 24px;
+    font-weight: 750;
+    margin-top: 10px;
+}
+
+.venetian-summary-subtitle {
+    color: #c0cbc3;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.venetian-summary-material {
+    margin: 20px 22px 0;
+    padding: 17px;
+    background: #f7f5ef;
+    border-radius: 5px;
+}
+
+.venetian-summary-material-name {
+    font-size: 13px;
+    font-weight: 750;
+    color: #34463e;
+}
+
+.venetian-summary-quality {
+    color: #9a805b;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.venetian-summary-details {
+    padding: 20px 23px;
+}
+
+.venetian-summary-row,
+.venetian-summary-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 10px;
+}
+
+.venetian-summary-row span:first-child,
+.venetian-summary-price-row span:first-child {
+    color: #838d85;
+}
+
+.venetian-summary-row span:last-child,
+.venetian-summary-price-row span:last-child {
+    color: #394a42;
+    text-align: right;
+    font-weight: 750;
+    max-width: 60%;
+}
+
+.venetian-summary-divider {
+    border-top: 1px dashed #dedfd8;
+    margin: 0 22px 20px;
+}
+
+.venetian-summary-price-row {
+    padding: 0 23px;
+}
+
+.venetian-summary-total {
+    margin: 20px 22px;
+    padding: 20px;
+    background: #f2f0e9;
+    border-radius: 5px;
+}
+
+.venetian-total-label {
+    color: #68756d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.venetian-total-price {
+    color: #293e37;
+    font-size: 30px;
+    font-weight: 850;
+    margin-top: 8px;
+}
+
+.venetian-total-note {
+    color: #858c84;
+    font-size: 9px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.venetian-whatsapp-button {
+    display: block;
+    width: calc(100% - 44px);
+    min-height: 49px;
+    margin: 0 22px;
+    background: #267c50;
+    border: 1px solid #267c50;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.venetian-whatsapp-button:hover {
+    background: #1e623f;
+    transform: translateY(-2px);
+}
+
+.venetian-reset-button {
+    display: block;
+    width: calc(100% - 44px);
+    min-height: 43px;
+    margin: 10px 22px;
+    border: 1px solid #e0e1dc;
+    background: #ffffff;
+    color: #66736b;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.venetian-reset-button:hover {
+    border-color: #293e37;
+    color: #293e37;
+}
+
+.venetian-summary-support {
+    padding: 20px;
+    text-align: center;
+    color: #818b83;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.venetian-summary-support span {
+    color: #b18b57;
+    margin-right: 5px;
+}
+
+.venetian-summary-support div {
+    color: #34463e;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+/* PROCESS */
+
+.venetian-process-section {
+    background: #eeeee9;
+}
+
+.venetian-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.venetian-process-card {
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 28px 23px;
+    transition: 0.3s ease;
+}
+
+.venetian-process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(30, 48, 39, 0.08);
+}
+
+.venetian-process-number {
+    color: #b08b59;
+    font-size: 30px;
+    font-weight: 850;
+    margin-bottom: 22px;
+}
+
+.venetian-process-title {
+    color: #30433a;
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.venetian-process-description {
+    color: #818a82;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.venetian-cta-section {
+    background: #293e37;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.venetian-cta-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.venetian-cta-eyebrow {
+    color: #d6ba91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.venetian-cta-title {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.venetian-cta-description {
+    color: #c2cec5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px auto 28px;
+    max-width: 590px;
+}
+
+.venetian-cta-button {
+    background: #b18b57;
+    color: #ffffff;
+    border: 1px solid #b18b57;
+}
+
+.venetian-cta-button:hover {
+    background: #ffffff;
+    color: #293e37;
+}
+
+/* ANIMATIONS */
+
+@keyframes venetianFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .venetian-hero-content {
+        padding-left: 7%;
+        padding-right: 6%;
+    }
+
+    .venetian-calculator-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+    }
+
+    .venetian-intro,
+    .venetian-material-section,
+    .venetian-calculator-section,
+    .venetian-process-section {
+        padding: 65px 4%;
+    }
+
+    .venetian-benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .venetian-option-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .venetian-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .venetian-hero-content {
+        padding: 65px 7% 45px;
+    }
+
+    .venetian-hero-image {
+        min-height: 330px;
+    }
+
+    .venetian-hero-title {
+        font-size: 43px;
+    }
+
+    .venetian-hero-description {
+        font-size: 13px;
+    }
+
+    .venetian-hero-points {
+        gap: 12px;
+        margin-top: 27px;
+    }
+
+    .venetian-hero-point {
+        font-size: 10px;
+    }
+
+    .venetian-image-overlay {
+        padding: 25px;
+    }
+
+    .venetian-intro,
+    .venetian-material-section,
+    .venetian-calculator-section,
+    .venetian-process-section {
+        padding: 55px 5%;
+    }
+
+    .venetian-section-heading {
+        margin-bottom: 30px;
+    }
+
+    .venetian-section-title {
+        font-size: 27px;
+    }
+
+    .venetian-section-description {
+        font-size: 12px;
+    }
+
+    .venetian-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .venetian-benefit-card {
+        padding: 20px 15px;
+    }
+
+    .venetian-benefit-title {
+        font-size: 13px;
+    }
+
+    .venetian-benefit-description {
+        font-size: 10px;
+    }
+
+    .venetian-material-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .venetian-material-image {
+        height: 230px;
+    }
+
+    .venetian-calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .venetian-calculator-main {
+        gap: 15px;
+    }
+
+    .venetian-config-card {
+        padding: 21px 17px;
+    }
+
+    .venetian-option-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .venetian-measurement-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .venetian-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .venetian-full-width {
+        grid-column: auto;
+    }
+
+    .venetian-select-option {
+        min-height: 39px;
+        padding: 0 13px;
+        font-size: 10px;
+    }
+
+    .venetian-summary-card {
+        position: static;
+        width: 100%;
+    }
+
+    .venetian-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .venetian-process-card {
+        padding: 20px 15px;
+    }
+
+    .venetian-process-number {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .venetian-process-title {
+        font-size: 13px;
+    }
+
+    .venetian-process-description {
+        font-size: 10px;
+    }
+
+    .venetian-cta-section {
+        padding: 60px 6%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+    .venetian-hero-title {
+        font-size: 37px;
+    }
+
+    .venetian-primary-button,
+    .venetian-secondary-button {
+        padding: 0 15px;
+        font-size: 10px;
+    }
+
+    .venetian-benefits-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .venetian-benefit-card {
+        padding: 17px 12px;
+    }
+
+    .venetian-process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .venetian-addon-card {
+        gap: 9px;
+        padding: 13px 10px;
+    }
+
+    .venetian-addon-description {
+        font-size: 9px;
+    }
+
+    .venetian-addon-price {
+        font-size: 10px;
+    }
+
+    .venetian-total-price {
+        font-size: 27px;
+    }
+}

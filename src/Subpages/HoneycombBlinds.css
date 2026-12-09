@@ -1,0 +1,1695 @@
+
+/* =========================================================
+   SIVENTHRA INTERIOR & DECORS
+   HONEYCOMB BLINDS - COMPLETE RESPONSIVE CSS
+   Premium MNC Design
+   CLASS SELECTORS ONLY
+========================================================= */
+
+.honeycomb-page {
+    width: 100%;
+    background: #f8f8f6;
+    color: #263832;
+    overflow-x: hidden;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    box-sizing: border-box;
+}
+
+.honeycomb-page,
+.honeycomb-page * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.honeycomb-hero {
+    width: 100%;
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #efeee8;
+}
+
+.honeycomb-hero-content {
+    padding: 85px 8% 75px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    animation: honeycombFadeUp 0.8s ease;
+}
+
+.honeycomb-eyebrow {
+    color: #ad8754;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.5px;
+    margin-bottom: 17px;
+}
+
+.honeycomb-hero-title {
+    color: #293b35;
+    font-size: clamp(40px, 5vw, 67px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+}
+
+.honeycomb-title-dot {
+    color: #b08b59;
+}
+
+.honeycomb-hero-description {
+    max-width: 490px;
+    color: #737e76;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 23px;
+}
+
+.honeycomb-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.honeycomb-primary-button,
+.honeycomb-outline-button,
+.honeycomb-cta-button {
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.honeycomb-primary-button {
+    color: #ffffff;
+    background: #293e37;
+    border: 1px solid #293e37;
+}
+
+.honeycomb-primary-button:hover {
+    background: #ad8754;
+    border-color: #ad8754;
+    transform: translateY(-3px);
+}
+
+.honeycomb-outline-button {
+    color: #293e37;
+    background: transparent;
+    border: 1px solid #a9aaa2;
+}
+
+.honeycomb-outline-button:hover {
+    background: #293e37;
+    color: #ffffff;
+    border-color: #293e37;
+    transform: translateY(-3px);
+}
+
+.honeycomb-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 39px;
+}
+
+.honeycomb-hero-feature {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #69746d;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.honeycomb-feature-mark {
+    color: #ad8754;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.honeycomb-hero-image {
+    min-height: 570px;
+    background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85");
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+
+.honeycomb-hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 43px;
+    background: linear-gradient(
+        0deg,
+        rgba(25, 38, 32, 0.68),
+        transparent 60%
+    );
+}
+
+.honeycomb-image-caption {
+    color: #ffffff;
+}
+
+.honeycomb-image-caption-label {
+    color: #dfc59e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.honeycomb-image-caption-title {
+    font-size: 25px;
+    font-weight: 750;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   COMMON SECTION STYLES
+========================================================= */
+
+.honeycomb-intro-section,
+.honeycomb-structure-section,
+.honeycomb-fabric-section,
+.honeycomb-applications-section,
+.honeycomb-calculator-section,
+.honeycomb-process-section {
+    width: 100%;
+    padding: 82px 7%;
+}
+
+.honeycomb-section-heading {
+    max-width: 740px;
+    text-align: center;
+    margin: 0 auto 44px;
+}
+
+.honeycomb-section-title {
+    color: #293e37;
+    font-size: clamp(27px, 3vw, 39px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -1px;
+}
+
+.honeycomb-section-description {
+    color: #78827b;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.honeycomb-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.honeycomb-benefit-card {
+    padding: 29px 22px;
+    background: #ffffff;
+    border: 1px solid #eaeae3;
+    border-radius: 7px;
+    transition: 0.35s ease;
+}
+
+.honeycomb-benefit-card:hover {
+    transform: translateY(-7px);
+    border-color: #c2a17a;
+    box-shadow: 0 15px 35px rgba(39, 57, 47, 0.09);
+}
+
+.honeycomb-benefit-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #f2efe7;
+    color: #ad8754;
+    font-size: 23px;
+    margin-bottom: 19px;
+}
+
+.honeycomb-benefit-title {
+    color: #304239;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.honeycomb-benefit-description {
+    color: #7c867e;
+    font-size: 11px;
+    line-height: 1.85;
+}
+
+/* =========================================================
+   CELL STRUCTURE
+========================================================= */
+
+.honeycomb-structure-section {
+    background: #eeeee8;
+}
+
+.honeycomb-structure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.honeycomb-structure-card {
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 8px;
+    transition: 0.35s ease;
+}
+
+.honeycomb-structure-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 17px 35px rgba(36, 54, 43, 0.1);
+}
+
+.honeycomb-structure-image {
+    width: 100%;
+    height: 270px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.5s ease;
+}
+
+.honeycomb-structure-card:hover .honeycomb-structure-image {
+    background-size: 108%;
+}
+
+.honeycomb-single-image {
+    background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85");
+}
+
+.honeycomb-double-image {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85");
+}
+
+.honeycomb-structure-content {
+    padding: 26px;
+}
+
+.honeycomb-structure-label {
+    color: #a98250;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+    margin-bottom: 11px;
+}
+
+.honeycomb-structure-title {
+    color: #293e37;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.honeycomb-structure-description {
+    color: #79837c;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.honeycomb-structure-footer {
+    border-top: 1px solid #ecece6;
+    margin-top: 19px;
+    padding-top: 15px;
+    color: #a47f4d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FABRIC COLLECTION
+========================================================= */
+
+.honeycomb-fabric-section {
+    background: #f8f8f6;
+}
+
+.honeycomb-fabric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.honeycomb-fabric-card {
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 8px;
+    transition: 0.35s ease;
+}
+
+.honeycomb-fabric-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 34px rgba(37, 53, 44, 0.1);
+}
+
+.honeycomb-fabric-image {
+    height: 245px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.5s ease;
+}
+
+.honeycomb-fabric-card:hover .honeycomb-fabric-image {
+    background-size: 110%;
+}
+
+.honeycomb-light-image {
+    background-image: url("https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=900&q=85");
+}
+
+.honeycomb-semi-image {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85");
+}
+
+.honeycomb-blackout-image {
+    background-image: url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85");
+}
+
+.honeycomb-fabric-content {
+    padding: 25px;
+}
+
+.honeycomb-fabric-tag {
+    color: #a98250;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+.honeycomb-fabric-title {
+    color: #293e37;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.honeycomb-fabric-description {
+    min-height: 64px;
+    color: #79837c;
+    font-size: 11px;
+    line-height: 1.85;
+    margin-top: 11px;
+}
+
+.honeycomb-fabric-price {
+    padding-top: 17px;
+    margin-top: 18px;
+    border-top: 1px solid #ecece6;
+    color: #a98250;
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.honeycomb-price-unit {
+    color: #858d85;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   APPLICATIONS
+========================================================= */
+
+.honeycomb-applications-section {
+    background: #eeeee8;
+}
+
+.honeycomb-application-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.honeycomb-application-card {
+    position: relative;
+    min-height: 310px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+
+.honeycomb-application-card:hover {
+    transform: translateY(-6px);
+}
+
+.honeycomb-bedroom {
+    background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=85");
+}
+
+.honeycomb-living {
+    background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85");
+}
+
+.honeycomb-office {
+    background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=85");
+}
+
+.honeycomb-study {
+    background-image: url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=85");
+}
+
+.honeycomb-application-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 23px;
+    color: #ffffff;
+    background: linear-gradient(
+        0deg,
+        rgba(20, 34, 28, 0.85),
+        rgba(20, 34, 28, 0.02)
+    );
+}
+
+.honeycomb-application-label {
+    color: #dfc59e;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.honeycomb-application-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+.honeycomb-calculator-section {
+    background: #f8f8f6;
+}
+
+.honeycomb-calculator-layout {
+    width: 100%;
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 25px;
+}
+
+.honeycomb-calculator-main {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.honeycomb-config-card {
+    padding: 29px;
+    background: #ffffff;
+    border: 1px solid #e9eae3;
+    border-radius: 8px;
+    box-shadow: 0 4px 17px rgba(37, 54, 45, 0.025);
+}
+
+.honeycomb-config-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #ecece7;
+    margin-bottom: 24px;
+}
+
+.honeycomb-step-number {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #293e37;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.honeycomb-config-title {
+    color: #293e37;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.honeycomb-config-subtitle {
+    color: #899189;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.honeycomb-field-label {
+    display: block;
+    color: #46554c;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 11px;
+}
+
+/* OPTION CARDS */
+
+.honeycomb-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 25px;
+}
+
+.honeycomb-option-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 155px;
+    padding: 17px;
+    text-align: left;
+    background: #fafaf8;
+    border: 1px solid #e5e6df;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.honeycomb-option-card:hover,
+.honeycomb-option-active {
+    background: #f7f3eb;
+    border-color: #ad8957;
+    box-shadow: 0 5px 16px rgba(169, 132, 79, 0.08);
+}
+
+.honeycomb-option-tag {
+    color: #a98250;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.honeycomb-option-title {
+    color: #304239;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.honeycomb-option-description {
+    color: #828b83;
+    font-size: 10px;
+    line-height: 1.65;
+}
+
+.honeycomb-option-price {
+    color: #a98250;
+    font-size: 12px;
+    font-weight: 850;
+    margin-top: auto;
+}
+
+.honeycomb-select-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.honeycomb-select-option {
+    min-height: 41px;
+    padding: 0 17px;
+    border: 1px solid #e2e4dd;
+    background: #ffffff;
+    color: #657068;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.honeycomb-select-option:hover,
+.honeycomb-select-active {
+    background: #293e37;
+    color: #ffffff;
+    border-color: #293e37;
+}
+
+/* COLOUR OPTIONS */
+
+.honeycomb-colour-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.honeycomb-colour-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 6px;
+    background: #fafaf8;
+    border: 1px solid #e7e8e1;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.honeycomb-colour-option:hover,
+.honeycomb-colour-active {
+    border-color: #ad8957;
+    background: #f8f5ee;
+}
+
+.honeycomb-colour-swatch {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(60, 60, 50, 0.13);
+    border-radius: 50%;
+}
+
+.honeycomb-colour-name {
+    color: #667068;
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* MEASUREMENTS */
+
+.honeycomb-window-card {
+    padding: 20px;
+    margin-bottom: 14px;
+    background: #fafaf8;
+    border: 1px solid #e6e7e0;
+    border-radius: 6px;
+}
+
+.honeycomb-window-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.honeycomb-window-title {
+    color: #304239;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.honeycomb-remove-button {
+    color: #b45e57;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.honeycomb-remove-button:hover {
+    color: #8f3833;
+}
+
+.honeycomb-measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.honeycomb-input-group {
+    min-width: 0;
+}
+
+.honeycomb-input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #e0e3dc;
+    border-radius: 5px;
+    background: #fafaf8;
+    color: #35443c;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    transition: 0.25s ease;
+}
+
+.honeycomb-input:focus {
+    border-color: #ad8957;
+    box-shadow: 0 0 0 3px rgba(173, 137, 87, 0.09);
+}
+
+.honeycomb-window-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid #e7e8e2;
+    color: #7e887f;
+    font-size: 10px;
+}
+
+.honeycomb-window-area-value {
+    color: #a98250;
+    font-weight: 850;
+}
+
+.honeycomb-add-window-button {
+    width: 100%;
+    min-height: 43px;
+    border: 1px dashed #ad8957;
+    border-radius: 5px;
+    background: #f7f3eb;
+    color: #98764c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.honeycomb-add-window-button:hover {
+    background: #293e37;
+    color: #ffffff;
+    border-color: #293e37;
+}
+
+/* ADDITIONAL SERVICES */
+
+.honeycomb-addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.honeycomb-addon-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: #fafaf8;
+    border: 1px solid #e7e8e1;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.honeycomb-addon-card:hover {
+    border-color: #b39369;
+    background: #f8f5ee;
+}
+
+.honeycomb-addon-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #293e37;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.honeycomb-addon-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.honeycomb-addon-title {
+    color: #35463d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.honeycomb-addon-description {
+    color: #879087;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.honeycomb-addon-price {
+    color: #a98250;
+    font-size: 11px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* CONTACT FORM */
+
+.honeycomb-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.honeycomb-full-width {
+    grid-column: 1 / -1;
+}
+
+.honeycomb-textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+/* =========================================================
+   PRICE SUMMARY
+========================================================= */
+
+.honeycomb-summary-card {
+    position: sticky;
+    top: 90px;
+    background: #ffffff;
+    border: 1px solid #e6e7e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(34, 50, 41, 0.07);
+}
+
+.honeycomb-summary-header {
+    padding: 27px 24px;
+    background: #293e37;
+    color: #ffffff;
+}
+
+.honeycomb-summary-eyebrow {
+    color: #dfc59e;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.honeycomb-summary-title {
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.honeycomb-summary-subtitle {
+    color: #c1cdc4;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.honeycomb-summary-product {
+    margin: 20px 21px 0;
+    padding: 16px;
+    background: #f5f3ed;
+    border-radius: 5px;
+}
+
+.honeycomb-summary-product-name {
+    color: #304239;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.honeycomb-summary-product-type {
+    color: #9a7d55;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.honeycomb-summary-details {
+    padding: 20px 22px;
+}
+
+.honeycomb-summary-row,
+.honeycomb-summary-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 10px;
+}
+
+.honeycomb-summary-label {
+    color: #818b82;
+}
+
+.honeycomb-summary-value {
+    color: #394a40;
+    font-weight: 800;
+    text-align: right;
+    max-width: 62%;
+}
+
+.honeycomb-summary-divider {
+    border-top: 1px dashed #dedfd8;
+    margin: 0 22px 19px;
+}
+
+.honeycomb-summary-price-row {
+    padding: 0 22px;
+}
+
+.honeycomb-total-box {
+    margin: 20px 21px;
+    padding: 19px;
+    background: #f2f0e9;
+    border-radius: 5px;
+}
+
+.honeycomb-total-label {
+    color: #69756c;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.honeycomb-total-price {
+    color: #293e37;
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 8px;
+}
+
+.honeycomb-total-note {
+    color: #858e85;
+    font-size: 9px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.honeycomb-whatsapp-button {
+    display: block;
+    width: calc(100% - 42px);
+    min-height: 48px;
+    margin: 0 21px;
+    background: #267b50;
+    border: 1px solid #267b50;
+    color: #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 850;
+    transition: 0.25s ease;
+}
+
+.honeycomb-whatsapp-button:hover {
+    background: #1c613e;
+    transform: translateY(-2px);
+}
+
+.honeycomb-reset-button {
+    display: block;
+    width: calc(100% - 42px);
+    min-height: 42px;
+    margin: 10px 21px;
+    background: #ffffff;
+    color: #66736a;
+    border: 1px solid #e0e2db;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 750;
+    transition: 0.25s ease;
+}
+
+.honeycomb-reset-button:hover {
+    border-color: #293e37;
+    color: #293e37;
+}
+
+.honeycomb-support {
+    padding: 19px;
+    text-align: center;
+    color: #828b82;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.honeycomb-support-number {
+    color: #304239;
+    font-size: 15px;
+    font-weight: 850;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   PROCESS SECTION
+========================================================= */
+
+.honeycomb-process-section {
+    background: #eeeee8;
+}
+
+.honeycomb-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.honeycomb-process-card {
+    padding: 26px 22px;
+    background: #ffffff;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.honeycomb-process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 13px 27px rgba(36, 54, 44, 0.08);
+}
+
+.honeycomb-process-number {
+    color: #b08a58;
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.honeycomb-process-title {
+    color: #304239;
+    font-size: 14px;
+    font-weight: 850;
+    margin-bottom: 10px;
+}
+
+.honeycomb-process-description {
+    color: #808a82;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   CTA SECTION
+========================================================= */
+
+.honeycomb-cta-section {
+    padding: 80px 7%;
+    text-align: center;
+    background: #293e37;
+}
+
+.honeycomb-cta-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.honeycomb-cta-eyebrow {
+    color: #dfc59e;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 19px;
+}
+
+.honeycomb-cta-title {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 850;
+    line-height: 1.3;
+}
+
+.honeycomb-cta-description {
+    max-width: 590px;
+    margin: 19px auto 27px;
+    color: #c4d0c7;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.honeycomb-cta-button {
+    color: #ffffff;
+    background: #b08a58;
+    border: 1px solid #b08a58;
+}
+
+.honeycomb-cta-button:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #293e37;
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes honeycombFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes honeycombFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.honeycomb-benefit-card,
+.honeycomb-structure-card,
+.honeycomb-fabric-card,
+.honeycomb-process-card {
+    animation: honeycombFadeUp 0.7s ease both;
+}
+
+/* =========================================================
+   LAPTOP RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+    .honeycomb-hero {
+        min-height: 510px;
+    }
+
+    .honeycomb-hero-image {
+        min-height: 510px;
+    }
+
+    .honeycomb-hero-content {
+        padding-left: 7%;
+        padding-right: 5%;
+    }
+
+    .honeycomb-calculator-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+    }
+
+    .honeycomb-config-card {
+        padding: 23px;
+    }
+
+    .honeycomb-benefit-grid {
+        gap: 13px;
+    }
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .honeycomb-intro-section,
+    .honeycomb-structure-section,
+    .honeycomb-fabric-section,
+    .honeycomb-applications-section,
+    .honeycomb-calculator-section,
+    .honeycomb-process-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .honeycomb-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .honeycomb-application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .honeycomb-calculator-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 17px;
+    }
+
+    .honeycomb-option-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .honeycomb-hero {
+        grid-template-columns: 1fr 0.9fr;
+        min-height: 460px;
+    }
+
+    .honeycomb-hero-image {
+        min-height: 460px;
+    }
+
+    .honeycomb-hero-content {
+        padding: 55px 6%;
+    }
+
+    .honeycomb-hero-title {
+        font-size: clamp(35px, 5vw, 49px);
+    }
+
+    .honeycomb-calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .honeycomb-summary-card {
+        position: static;
+        max-width: 100%;
+    }
+
+    .honeycomb-option-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .honeycomb-option-card {
+        min-height: 165px;
+    }
+
+    .honeycomb-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 760px) {
+    .honeycomb-hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .honeycomb-hero-content {
+        width: 100%;
+        padding: 52px 6% 40px;
+    }
+
+    .honeycomb-hero-title {
+        font-size: clamp(35px, 9vw, 46px);
+        letter-spacing: -1.5px;
+    }
+
+    .honeycomb-hero-description {
+        font-size: 12px;
+    }
+
+    .honeycomb-hero-image {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    .honeycomb-hero-image-overlay {
+        padding: 24px;
+    }
+
+    .honeycomb-image-caption-title {
+        font-size: 21px;
+    }
+
+    .honeycomb-hero-actions {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .honeycomb-primary-button,
+    .honeycomb-outline-button {
+        flex: 1;
+        min-width: 0;
+        padding: 0 12px;
+    }
+
+    .honeycomb-hero-features {
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .honeycomb-hero-feature {
+        font-size: 9px;
+    }
+
+    .honeycomb-intro-section,
+    .honeycomb-structure-section,
+    .honeycomb-fabric-section,
+    .honeycomb-applications-section,
+    .honeycomb-calculator-section,
+    .honeycomb-process-section {
+        padding: 55px 5%;
+    }
+
+    .honeycomb-section-heading {
+        margin-bottom: 30px;
+    }
+
+    .honeycomb-section-title {
+        font-size: 27px;
+    }
+
+    .honeycomb-section-description {
+        font-size: 11px;
+    }
+
+    .honeycomb-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .honeycomb-benefit-card {
+        padding: 19px 14px;
+    }
+
+    .honeycomb-benefit-title {
+        font-size: 12px;
+    }
+
+    .honeycomb-benefit-description {
+        font-size: 9px;
+    }
+
+    .honeycomb-structure-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .honeycomb-structure-image {
+        height: 225px;
+    }
+
+    .honeycomb-fabric-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .honeycomb-fabric-image {
+        height: 225px;
+    }
+
+    .honeycomb-fabric-description {
+        min-height: auto;
+    }
+
+    .honeycomb-application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .honeycomb-application-card {
+        min-height: 220px;
+    }
+
+    .honeycomb-application-overlay {
+        padding: 15px;
+    }
+
+    .honeycomb-application-title {
+        font-size: 15px;
+    }
+
+    .honeycomb-calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .honeycomb-config-card {
+        padding: 21px 16px;
+    }
+
+    .honeycomb-option-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .honeycomb-option-card {
+        min-height: 130px;
+    }
+
+    .honeycomb-colour-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .honeycomb-colour-option {
+        padding: 10px 3px;
+    }
+
+    .honeycomb-colour-name {
+        font-size: 8px;
+    }
+
+    .honeycomb-measurement-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .honeycomb-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .honeycomb-full-width {
+        grid-column: auto;
+    }
+
+    .honeycomb-summary-card {
+        position: static;
+        width: 100%;
+    }
+
+    .honeycomb-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .honeycomb-process-card {
+        padding: 19px 14px;
+    }
+
+    .honeycomb-process-number {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+
+    .honeycomb-process-title {
+        font-size: 12px;
+    }
+
+    .honeycomb-process-description {
+        font-size: 9px;
+    }
+
+    .honeycomb-cta-section {
+        padding: 58px 6%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+    .honeycomb-hero-content {
+        padding: 43px 5% 32px;
+    }
+
+    .honeycomb-hero-title {
+        font-size: 35px;
+    }
+
+    .honeycomb-hero-features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 8px;
+    }
+
+    .honeycomb-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .honeycomb-benefit-card {
+        padding: 16px 11px;
+    }
+
+    .honeycomb-benefit-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .honeycomb-application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .honeycomb-application-card {
+        min-height: 190px;
+    }
+
+    .honeycomb-application-overlay {
+        padding: 12px;
+    }
+
+    .honeycomb-application-label {
+        font-size: 8px;
+    }
+
+    .honeycomb-application-title {
+        font-size: 13px;
+    }
+
+    .honeycomb-measurement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .honeycomb-colour-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .honeycomb-colour-option {
+        padding: 10px 3px;
+    }
+
+    .honeycomb-colour-swatch {
+        width: 29px;
+        height: 29px;
+    }
+
+    .honeycomb-select-option {
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .honeycomb-window-card {
+        padding: 15px;
+    }
+
+    .honeycomb-window-heading {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .honeycomb-addon-card {
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .honeycomb-addon-description {
+        font-size: 8px;
+    }
+
+    .honeycomb-addon-price {
+        font-size: 9px;
+    }
+
+    .honeycomb-summary-header {
+        padding: 22px 18px;
+    }
+
+    .honeycomb-summary-details {
+        padding: 18px;
+    }
+
+    .honeycomb-total-price {
+        font-size: 27px;
+    }
+
+    .honeycomb-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .honeycomb-process-card {
+        padding: 16px 12px;
+    }
+
+    .honeycomb-cta-title {
+        font-size: 27px;
+    }
+
+    .honeycomb-primary-button,
+    .honeycomb-outline-button {
+        padding: 0 10px;
+        font-size: 9px;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+    .honeycomb-hero-title {
+        font-size: 31px;
+    }
+
+    .honeycomb-hero-actions {
+        flex-direction: column;
+    }
+
+    .honeycomb-primary-button,
+    .honeycomb-outline-button {
+        width: 100%;
+        flex: auto;
+    }
+
+    .honeycomb-benefit-grid,
+    .honeycomb-application-grid,
+    .honeycomb-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .honeycomb-application-card {
+        min-height: 210px;
+    }
+
+    .honeycomb-colour-name {
+        font-size: 7px;
+    }
+
+    .honeycomb-addon-card {
+        flex-wrap: wrap;
+    }
+
+    .honeycomb-total-price {
+        font-size: 25px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY - REDUCED MOTION
+   CLASS SELECTORS ONLY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .honeycomb-hero-content,
+    .honeycomb-benefit-card,
+    .honeycomb-structure-card,
+    .honeycomb-fabric-card,
+    .honeycomb-process-card,
+    .honeycomb-primary-button,
+    .honeycomb-outline-button,
+    .honeycomb-cta-button,
+    .honeycomb-application-card {
+        animation: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,982 @@
+
+/* =========================================
+   SIVENTHRA ROMAN BLINDS PAGE
+   PREMIUM RESPONSIVE DESIGN
+   CLASS SELECTORS ONLY
+========================================= */
+
+.roman-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f8f7f4;
+    color: #292820;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+.roman-page * {
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.roman-hero {
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #292a24;
+    color: #fff;
+}
+
+.roman-hero-content {
+    padding: 75px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.roman-eyebrow,
+.roman-overline {
+    color: #b99b69;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.roman-hero-title {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 66px);
+    font-weight: 500;
+    margin: 17px 0;
+    line-height: 1.1;
+}
+
+.roman-hero-description {
+    max-width: 450px;
+    color: #d6d3c9;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.roman-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 24px;
+}
+
+.roman-hero-tags span {
+    border: 1px solid #77766a;
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-size: 10px;
+    color: #e7e0d1;
+}
+
+.roman-hero-image {
+    min-height: 390px;
+    background:
+        linear-gradient(0deg, rgba(22, 22, 17, .65), transparent 65%),
+        url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85");
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+
+.roman-image-label {
+    position: absolute;
+    bottom: 35px;
+    left: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff;
+}
+
+.roman-image-label span {
+    color: #d7bd8e;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.roman-image-label strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+/* INTRO */
+
+.roman-intro {
+    padding: 65px 20px 35px;
+    text-align: center;
+}
+
+.roman-section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.roman-section-heading p {
+    font-size: 13px;
+    color: #77756d;
+    line-height: 1.8;
+}
+
+/* CALCULATOR LAYOUT */
+
+.roman-calculator-layout {
+    width: min(1180px, 92%);
+    margin: 0 auto 75px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(290px, .85fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.roman-form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.roman-card {
+    background: #fff;
+    padding: 27px;
+    border: 1px solid #eeece5;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .035);
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.roman-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .065);
+    transform: translateY(-2px);
+}
+
+.roman-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.roman-step {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #f2eee5;
+    color: #a48653;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.roman-card-heading h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.roman-card-heading p {
+    margin: 0;
+    color: #89877e;
+    font-size: 11px;
+}
+
+/* STYLE SELECTION */
+
+.roman-style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.roman-style-option {
+    cursor: pointer;
+    border: 1px solid #e9e6df;
+    border-radius: 10px;
+    padding: 9px;
+    transition: .3s ease;
+}
+
+.roman-style-option:hover,
+.roman-style-option.active {
+    border-color: #a98b59;
+    background: #fbf9f4;
+    transform: translateY(-3px);
+}
+
+.roman-style-visual {
+    height: 105px;
+    border-radius: 7px;
+    background: #e8dfd0;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.roman-style-fabric {
+    width: 75%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #c8b99f;
+    padding: 5px;
+}
+
+.roman-style-fabric div {
+    height: 25%;
+    border-bottom: 3px solid rgba(90, 75, 55, .25);
+    border-radius: 0 0 45% 45%;
+}
+
+.roman-style-2 .roman-style-fabric {
+    background: #ded2bd;
+    border-radius: 0 0 30px 30px;
+}
+
+.roman-style-3 .roman-style-fabric {
+    background: #b8aa95;
+    border-radius: 0 0 45% 45%;
+}
+
+.roman-style-4 .roman-style-fabric {
+    background: #77766e;
+}
+
+.roman-style-name {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 11px;
+}
+
+.roman-style-check {
+    color: #a48653;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* MEASUREMENTS */
+
+.roman-measurement-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.roman-measurement-box {
+    background: #faf9f6;
+    border: 1px solid #eeece5;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.roman-measurement-box label,
+.roman-quantity label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.roman-measurement-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.roman-measurement-inputs div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.roman-measurement-inputs input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    border: 1px solid #dedbd3;
+    border-radius: 7px;
+    padding: 8px;
+    background: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+.roman-measurement-inputs input:focus {
+    border-color: #a48653;
+    box-shadow: 0 0 0 3px rgba(164, 134, 83, .1);
+}
+
+.roman-measurement-inputs span {
+    font-size: 10px;
+    color: #89877e;
+}
+
+.roman-area-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f1e8;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin-top: 17px;
+}
+
+.roman-area-result div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.roman-area-result span {
+    font-size: 11px;
+    color: #777267;
+}
+
+.roman-area-result strong {
+    font-size: 27px;
+    color: #a48653;
+}
+
+.roman-area-result small {
+    font-size: 12px;
+}
+
+.roman-area-icon {
+    font-size: 32px;
+    color: #a48653;
+}
+
+.roman-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 19px;
+}
+
+.roman-quantity label {
+    margin: 0;
+}
+
+.roman-quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.roman-quantity-control button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #ddd8cd;
+    background: #fff;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #8f7142;
+    transition: .2s;
+}
+
+.roman-quantity-control button:hover {
+    background: #a48653;
+    color: #fff;
+}
+
+.roman-quantity-control strong {
+    font-size: 15px;
+}
+
+/* FABRICS */
+
+.roman-fabric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.roman-fabric-option {
+    cursor: pointer;
+    padding: 11px;
+    border: 1px solid #e9e6df;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: .3s ease;
+}
+
+.roman-fabric-option:hover,
+.roman-fabric-option.active {
+    border-color: #a48653;
+    background: #fbf9f4;
+    transform: translateY(-3px);
+}
+
+.roman-fabric-swatch {
+    height: 75px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.roman-swatch-budget {
+    background: repeating-linear-gradient(90deg, #c5b9a5 0 3px, #d7cdbd 3px 6px);
+}
+
+.roman-swatch-premium {
+    background: repeating-linear-gradient(90deg, #a69a86 0 3px, #c8bdac 3px 6px);
+}
+
+.roman-swatch-luxury {
+    background: repeating-linear-gradient(90deg, #7f7467 0 3px, #a99b89 3px 6px);
+}
+
+.roman-fabric-option strong {
+    font-size: 13px;
+}
+
+.roman-fabric-option span {
+    font-size: 10px;
+    color: #88857d;
+}
+
+.roman-fabric-option b {
+    font-size: 12px;
+    color: #a48653;
+}
+
+.roman-fabric-selected {
+    font-size: 10px;
+    color: #a48653;
+}
+
+/* ADD-ONS */
+
+.roman-addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.roman-addon-option,
+.roman-install-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #eeece5;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.roman-addon-option:hover,
+.roman-install-option:hover {
+    border-color: #b59a6b;
+    background: #fcfaf6;
+}
+
+.roman-addon-option div,
+.roman-install-option div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.roman-addon-option strong,
+.roman-install-option strong {
+    font-size: 12px;
+}
+
+.roman-addon-option span,
+.roman-install-option span {
+    color: #89877e;
+    font-size: 10px;
+}
+
+.roman-addon-option small,
+.roman-install-option small {
+    font-size: 10px;
+    color: #a48653;
+    font-weight: 600;
+}
+
+.roman-addon-option input,
+.roman-install-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #a48653;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.roman-addon-option input:disabled {
+    cursor: not-allowed;
+    opacity: .4;
+}
+
+.roman-mounting {
+    margin-top: 23px;
+}
+
+.roman-mounting > strong {
+    font-size: 12px;
+}
+
+.roman-mounting-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.roman-mount-option {
+    padding: 13px;
+    text-align: center;
+    font-size: 11px;
+    border: 1px solid #e6e2d9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.roman-mount-option.active {
+    border-color: #a48653;
+    background: #f6f1e7;
+    color: #987844;
+    font-weight: 600;
+}
+
+/* INSTALLATION & DISTRICT */
+
+.roman-install-option {
+    margin-bottom: 20px;
+}
+
+.roman-district-select {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.roman-district-select label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.roman-district-select select {
+    width: 100%;
+    height: 47px;
+    padding: 0 13px;
+    border: 1px solid #e1ded5;
+    border-radius: 8px;
+    background: #faf9f6;
+    color: #38372f;
+    font-size: 12px;
+    outline: none;
+}
+
+.roman-district-select select:focus {
+    border-color: #a48653;
+}
+
+.roman-transport-note {
+    color: #a48653;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* SUMMARY */
+
+.roman-summary-column {
+    position: sticky;
+    top: 25px;
+}
+
+.roman-summary-card {
+    background: #fff;
+    border: 1px solid #e9e5dc;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .06);
+}
+
+.roman-summary-header {
+    background: #292a24;
+    color: #fff;
+    padding: 25px;
+}
+
+.roman-summary-header span {
+    color: #c3a779;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.roman-summary-header h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 10px 0 7px;
+}
+
+.roman-summary-header p {
+    color: #d0cec5;
+    font-size: 11px;
+    margin: 0;
+}
+
+.roman-summary-details,
+.roman-summary-breakdown {
+    padding: 18px 21px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.roman-summary-details {
+    border-bottom: 1px solid #eeeae2;
+}
+
+.roman-summary-breakdown {
+    gap: 14px;
+}
+
+.roman-summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.roman-summary-line span {
+    font-size: 11px;
+    color: #77746c;
+}
+
+.roman-summary-line strong {
+    text-align: right;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.roman-grand-total {
+    margin: 0 20px;
+    padding: 20px;
+    background: #f5f0e6;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.roman-grand-total span {
+    font-size: 11px;
+    color: #6f685c;
+}
+
+.roman-grand-total strong {
+    color: #987744;
+    font-size: 34px;
+    font-family: Georgia, serif;
+    font-weight: 600;
+}
+
+.roman-grand-total small {
+    color: #8c8476;
+    font-size: 9px;
+}
+
+.roman-whatsapp-button {
+    width: calc(100% - 40px);
+    margin: 20px 20px 0;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #a48653;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.roman-whatsapp-button:hover {
+    background: #887044;
+    transform: translateY(-2px);
+}
+
+.roman-whatsapp-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.roman-reset-button {
+    display: block;
+    margin: 13px auto 0;
+    border: none;
+    background: transparent;
+    color: #77746c;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 8px 15px;
+}
+
+.roman-reset-button:hover {
+    color: #a48653;
+}
+
+.roman-summary-footer {
+    padding: 21px;
+    margin-top: 12px;
+    text-align: center;
+    border-top: 1px solid #eeeae2;
+}
+
+.roman-summary-footer span {
+    color: #b39666;
+    font-size: 20px;
+}
+
+.roman-summary-footer p {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.roman-summary-footer small {
+    font-size: 9px;
+    color: #8d897f;
+}
+
+/* BOTTOM BANNER */
+
+.roman-bottom-banner {
+    background: #292a24;
+    padding: 48px 9%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.roman-bottom-banner span {
+    color: #c4a779;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.roman-bottom-banner h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.roman-bottom-banner p {
+    color: #cbc8bd;
+    font-size: 12px;
+}
+
+.roman-bottom-banner a {
+    padding: 14px 23px;
+    color: #fff;
+    text-decoration: none;
+    background: #a48653;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.roman-bottom-banner a:hover {
+    background: #c0a477;
+    transform: translateY(-3px);
+}
+
+/* ANIMATIONS */
+
+@keyframes romanFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.roman-card,
+.roman-summary-card {
+    animation: romanFadeUp .65s ease both;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .roman-calculator-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .roman-summary-column {
+        position: static;
+    }
+
+    .roman-summary-card {
+        max-width: 100%;
+    }
+
+    .roman-hero {
+        min-height: 340px;
+    }
+
+    .roman-hero-content {
+        padding: 45px 7%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .roman-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .roman-hero-content {
+        padding: 45px 7%;
+    }
+
+    .roman-hero-title {
+        font-size: 43px;
+    }
+
+    .roman-hero-image {
+        min-height: 230px;
+    }
+
+    .roman-intro {
+        padding: 45px 15px 25px;
+    }
+
+    .roman-calculator-layout {
+        width: 94%;
+        gap: 16px;
+        margin-bottom: 45px;
+    }
+
+    .roman-card {
+        padding: 17px;
+        border-radius: 11px;
+    }
+
+    .roman-card-heading {
+        gap: 11px;
+    }
+
+    .roman-card-heading h3 {
+        font-size: 15px;
+    }
+
+    .roman-card-heading p {
+        font-size: 10px;
+    }
+
+    .roman-style-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roman-style-visual {
+        height: 100px;
+    }
+
+    .roman-measurement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roman-fabric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roman-fabric-option {
+        display: grid;
+        grid-template-columns: 75px 1fr;
+        align-items: center;
+        gap: 5px 12px;
+    }
+
+    .roman-fabric-swatch {
+        height: 65px;
+        grid-row: span 4;
+        margin: 0;
+    }
+
+    .roman-fabric-option strong,
+    .roman-fabric-option span,
+    .roman-fabric-option b,
+    .roman-fabric-selected {
+        grid-column: 2;
+    }
+
+    .roman-mounting-options {
+        grid-template-columns: 1fr;
+    }
+
+    .roman-bottom-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 7%;
+    }
+
+    .roman-bottom-banner a {
+        display: inline-block;
+    }
+
+    .roman-summary-header {
+        padding: 21px;
+    }
+
+    .roman-summary-details,
+    .roman-summary-breakdown {
+        padding: 17px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .roman-card {
+        padding: 13px;
+    }
+
+    .roman-measurement-box {
+        padding: 10px;
+    }
+
+    .roman-hero-title {
+        font-size: 36px;
+    }
+
+    .roman-summary-line span,
+    .roman-summary-line strong {
+        font-size: 10px;
+    }
+
+    .roman-grand-total strong {
+        font-size: 29px;
+    }
+}

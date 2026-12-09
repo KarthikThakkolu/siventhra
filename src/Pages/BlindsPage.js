@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./BlindsPage.css";
 
 const products = [
@@ -91,9 +91,10 @@ const reviews = [
 ];
 
 function BlindsPage() {
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const [reviewIndex, setReviewIndex] = useState(0);
+
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -101,6 +102,24 @@ function BlindsPage() {
   });
 
   const [formMessage, setFormMessage] = useState("");
+
+  // PRODUCT PAGE NAVIGATION
+const handleProductClick = (product) => {
+  if (product.name === "Roman Blinds") {
+    navigate("/Pages/RomanBlinds");
+  } else if (product.name === "Roller Blinds") {
+    navigate("/Subpages/RollerBlinds");
+  } else if (product.name === "Zebra Blinds") {
+    navigate("/Subpages/ZebraBlinds");
+  } else if (product.name === "Wooden Blinds") {
+    navigate("/Subpages/WoodenBlinds");
+  } else  if (product.name === "Venetian Blinds") {
+    navigate("/Subpages/VenetianBlinds");
+  } else  if (product.name === "Honeycomb Blinds") {
+    navigate("/Subpages/HoneycombBlinds");
+  }
+};
+
 
   const updateField = (e) => {
     setFormData({
@@ -112,7 +131,11 @@ function BlindsPage() {
   const handleEnquiry = (e) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.product) {
+    if (
+      !formData.name.trim() ||
+      !formData.phone.trim() ||
+      !formData.product
+    ) {
       setFormMessage("Please complete all fields.");
       return;
     }
@@ -137,6 +160,7 @@ Please contact me regarding designs and pricing.`;
     )}`;
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
     setFormMessage("Your WhatsApp enquiry is ready.");
 
     setFormData({
@@ -225,9 +249,11 @@ Please contact me regarding designs and pricing.`;
           <div className="blinds-hero-bottom-item">
             <span>01</span> Premium Designs
           </div>
+
           <div className="blinds-hero-bottom-item">
             <span>02</span> Custom Measurements
           </div>
+
           <div className="blinds-hero-bottom-item">
             <span>03</span> Expert Installation
           </div>
@@ -236,12 +262,19 @@ Please contact me regarding designs and pricing.`;
 
       {/* PRODUCT COLLECTIONS */}
 
-      <section className="blinds-section blinds-products" id="blinds-products">
+      <section
+        className="blinds-section blinds-products"
+        id="blinds-products"
+      >
         <div className="blinds-section-heading">
-          <div className="blinds-label">OUR BLINDS COLLECTION</div>
+          <div className="blinds-label">
+            OUR BLINDS COLLECTION
+          </div>
+
           <div className="blinds-section-title">
             Explore Our Collections
           </div>
+
           <div className="blinds-section-subtitle">
             Discover the perfect window treatment for every room,
             style and lifestyle.
@@ -250,12 +283,20 @@ Please contact me regarding designs and pricing.`;
 
         <div className="blinds-product-grid">
           {products.map((product, index) => (
-            <div className="blinds-product-card" key={product.name}>
+            <div
+              className="blinds-product-card"
+              key={product.name}
+            >
               <div
                 className="blinds-product-image"
-                style={{ backgroundImage: `url("${product.image}")` }}
+                style={{
+                  backgroundImage: `url("${product.image}")`,
+                }}
               >
-                <div className="blinds-product-tag">{product.tag}</div>
+                <div className="blinds-product-tag">
+                  {product.tag}
+                </div>
+
                 <div className="blinds-product-number">
                   0{index + 1}
                 </div>
@@ -272,12 +313,15 @@ Please contact me regarding designs and pricing.`;
 
                 <div
                   className="blinds-product-link"
-                  onClick={scrollToContact}
+                  onClick={() => handleProductClick(product)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) =>
-                    e.key === "Enter" && scrollToContact()
-                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleProductClick(product);
+                    }
+                  }}
                 >
                   Explore Collection <span>→</span>
                 </div>
@@ -292,11 +336,13 @@ Please contact me regarding designs and pricing.`;
       <section className="blinds-process">
         <div className="blinds-process-heading">
           <div className="blinds-label">HOW IT WORKS</div>
+
           <div className="blinds-process-title">
             Beautiful Windows,
             <br />
             Made Simple
           </div>
+
           <div className="blinds-process-description">
             From selecting your favourite design to final installation,
             we make the entire process effortless.
@@ -306,7 +352,9 @@ Please contact me regarding designs and pricing.`;
         <div className="blinds-process-steps">
           <div className="blinds-process-step">
             <div className="blinds-process-icon">▧</div>
-            <div className="blinds-step-name">Choose Your Design</div>
+            <div className="blinds-step-name">
+              Choose Your Design
+            </div>
             <div className="blinds-step-description">
               Explore our collections and select your perfect style.
             </div>
@@ -316,7 +364,9 @@ Please contact me regarding designs and pricing.`;
 
           <div className="blinds-process-step">
             <div className="blinds-process-icon">⌗</div>
-            <div className="blinds-step-name">Get Your Measurements</div>
+            <div className="blinds-step-name">
+              Get Your Measurements
+            </div>
             <div className="blinds-step-description">
               Our team takes accurate measurements for a perfect fit.
             </div>
@@ -326,7 +376,9 @@ Please contact me regarding designs and pricing.`;
 
           <div className="blinds-process-step">
             <div className="blinds-process-icon">♙</div>
-            <div className="blinds-step-name">Professional Installation</div>
+            <div className="blinds-step-name">
+              Professional Installation
+            </div>
             <div className="blinds-step-description">
               Sit back while our experts transform your windows.
             </div>
@@ -339,7 +391,9 @@ Please contact me regarding designs and pricing.`;
       <section className="blinds-features">
         <div className="blinds-feature">
           <div className="blinds-feature-icon">◇</div>
-          <div className="blinds-feature-title">Quality Materials</div>
+          <div className="blinds-feature-title">
+            Quality Materials
+          </div>
           <div className="blinds-feature-text">
             Durable, long-lasting and beautiful.
           </div>
@@ -347,7 +401,9 @@ Please contact me regarding designs and pricing.`;
 
         <div className="blinds-feature">
           <div className="blinds-feature-icon">▤</div>
-          <div className="blinds-feature-title">Custom Sizes</div>
+          <div className="blinds-feature-title">
+            Custom Sizes
+          </div>
           <div className="blinds-feature-text">
             Perfect fit for every space and style.
           </div>
@@ -355,7 +411,9 @@ Please contact me regarding designs and pricing.`;
 
         <div className="blinds-feature">
           <div className="blinds-feature-icon">♙</div>
-          <div className="blinds-feature-title">Expert Guidance</div>
+          <div className="blinds-feature-title">
+            Expert Guidance
+          </div>
           <div className="blinds-feature-text">
             Thoughtful advice for your unique needs.
           </div>
@@ -363,7 +421,9 @@ Please contact me regarding designs and pricing.`;
 
         <div className="blinds-feature">
           <div className="blinds-feature-icon">⚙</div>
-          <div className="blinds-feature-title">Expert Installation</div>
+          <div className="blinds-feature-title">
+            Expert Installation
+          </div>
           <div className="blinds-feature-text">
             Flawless finish, every time.
           </div>
@@ -375,20 +435,27 @@ Please contact me regarding designs and pricing.`;
       <section className="blinds-section blinds-showcase">
         <div className="blinds-section-heading">
           <div className="blinds-label">OUR SHOWCASE</div>
+
           <div className="blinds-section-title">
             Spaces We've Transformed
           </div>
+
           <div className="blinds-section-subtitle">
             A little inspiration for your next beautiful space.
           </div>
         </div>
 
         <div className="blinds-showcase-grid">
-          {showcases.map((item, index) => (
-            <div className="blinds-showcase-card" key={item.name}>
+          {showcases.map((item) => (
+            <div
+              className="blinds-showcase-card"
+              key={item.name}
+            >
               <div
                 className="blinds-showcase-image"
-                style={{ backgroundImage: `url("${item.image}")` }}
+                style={{
+                  backgroundImage: `url("${item.image}")`,
+                }}
               ></div>
 
               <div className="blinds-showcase-overlay"></div>
@@ -405,7 +472,10 @@ Please contact me regarding designs and pricing.`;
 
       <section className="blinds-section blinds-reviews">
         <div className="blinds-section-heading">
-          <div className="blinds-label">WHAT OUR CLIENTS SAY</div>
+          <div className="blinds-label">
+            WHAT OUR CLIENTS SAY
+          </div>
+
           <div className="blinds-section-title">
             Customer Experiences
           </div>
@@ -418,7 +488,10 @@ Please contact me regarding designs and pricing.`;
                 reviews[(reviewIndex + offset) % reviews.length];
 
               return (
-                <div className="blinds-review-card" key={review.name}>
+                <div
+                  className="blinds-review-card"
+                  key={review.name}
+                >
                   <div className="blinds-review-header">
                     <div className="blinds-review-avatar">
                       {review.initial}
@@ -428,12 +501,15 @@ Please contact me regarding designs and pricing.`;
                       <div className="blinds-review-name">
                         {review.name}
                       </div>
+
                       <div className="blinds-review-role">
                         {review.role}
                       </div>
                     </div>
 
-                    <div className="blinds-review-stars">★★★★★</div>
+                    <div className="blinds-review-stars">
+                      ★★★★★
+                    </div>
                   </div>
 
                   <div className="blinds-review-text">
@@ -468,6 +544,12 @@ Please contact me regarding designs and pricing.`;
                   role="button"
                   tabIndex={0}
                   aria-label={`Show review ${index + 1}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setReviewIndex(index);
+                    }
+                  }}
                 ></div>
               ))}
             </div>
@@ -489,7 +571,10 @@ Please contact me regarding designs and pricing.`;
 
       {/* CONTACT SECTION */}
 
-      <section className="blinds-contact" id="blinds-contact">
+      <section
+        className="blinds-contact"
+        id="blinds-contact"
+      >
         <div className="blinds-contact-left">
           <div className="blinds-contact-decoration">❧</div>
 
@@ -522,10 +607,16 @@ Please contact me regarding designs and pricing.`;
             Share your details. Our team will get in touch with you.
           </div>
 
-          <form className="blinds-form" onSubmit={handleEnquiry}>
+          <form
+            className="blinds-form"
+            onSubmit={handleEnquiry}
+          >
             <div className="blinds-form-row">
               <div className="blinds-form-field">
-                <label className="blinds-form-label">Name</label>
+                <label className="blinds-form-label">
+                  Name
+                </label>
+
                 <input
                   className="blinds-form-input"
                   type="text"
@@ -538,7 +629,10 @@ Please contact me regarding designs and pricing.`;
               </div>
 
               <div className="blinds-form-field">
-                <label className="blinds-form-label">Phone Number</label>
+                <label className="blinds-form-label">
+                  Phone Number
+                </label>
+
                 <input
                   className="blinds-form-input"
                   type="tel"
@@ -565,12 +659,19 @@ Please contact me regarding designs and pricing.`;
                 required
               >
                 <option value="">Select product</option>
+
                 {products.map((product) => (
-                  <option key={product.name} value={product.name}>
+                  <option
+                    key={product.name}
+                    value={product.name}
+                  >
                     {product.name}
                   </option>
                 ))}
-                <option value="Other Blinds">Other Blinds</option>
+
+                <option value="Other Blinds">
+                  Other Blinds
+                </option>
               </select>
             </div>
 
@@ -580,7 +681,10 @@ Please contact me regarding designs and pricing.`;
               </div>
             )}
 
-            <button className="blinds-submit-btn" type="submit">
+            <button
+              className="blinds-submit-btn"
+              type="submit"
+            >
               Request a Call Back <span>→</span>
             </button>
           </form>
