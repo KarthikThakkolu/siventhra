@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Partition.css";
 
 const products = [
@@ -107,21 +108,32 @@ const steps = [
   {
     number: "01",
     title: "Share Your Requirement",
-    description: "Tell us where you need a partition and which design you prefer.",
+    description:
+      "Tell us where you need a partition and which design you prefer.",
   },
   {
     number: "02",
     title: "Site Measurement",
-    description: "We assess the opening, available dimensions and installation requirements.",
+    description:
+      "We assess the opening, available dimensions and installation requirements.",
   },
   {
     number: "03",
     title: "Design & Installation",
-    description: "We help finalize your selection and arrange professional fitting.",
+    description:
+      "We help finalize your selection and arrange professional fitting.",
   },
 ];
 
+const filters = [
+  { label: "All Collections", value: "all" },
+  { label: "PVC Folding", value: "pvc-folding" },
+  { label: "Acrylic Folding", value: "acrylic" },
+  { label: "Fixed PVC", value: "fixed-pvc" },
+];
+
 const Partition = () => {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("all");
 
   const [formData, setFormData] = useState({
@@ -134,17 +146,23 @@ const Partition = () => {
     message: "",
   });
 
-  const filters = [
-    { label: "All Collections", value: "all" },
-    { label: "PVC Folding", value: "pvc-folding" },
-    { label: "Acrylic Folding", value: "acrylic" },
-    { label: "Fixed PVC", value: "fixed-pvc" },
-  ];
-
   const filteredProducts =
     activeFilter === "all"
       ? products
-      : products.filter((product) => product.category === activeFilter);
+      : products.filter(
+          (product) => product.category === activeFilter
+        );
+
+  // Every product opens its own calculator.
+  const openPartitionCalculator = (product) => {
+    navigate("/Subpages/PartitionCalculation", {
+      state: {
+        selectedProductId: product.id,
+        selectedCategory: product.category,
+        selectedProduct: product.name,
+      },
+    });
+  };
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -155,34 +173,22 @@ const Partition = () => {
     }));
   };
 
-  const selectProduct = (productName) => {
-    setFormData((previous) => ({
-      ...previous,
-      product: productName,
-    }));
-
-    document.getElementById("partition-enquiry")?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
-  };
-
   const scrollToProducts = () => {
-    document.getElementById("partition-collections")?.scrollIntoView({
-      behavior: "smooth",
-    });
+    document
+      .getElementById("partition-collections")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scrollToEnquiry = () => {
-    document.getElementById("partition-enquiry")?.scrollIntoView({
-      behavior: "smooth",
-    });
+    document
+      .getElementById("partition-enquiry")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const message = `
+    const enquiryMessage = `
 Hello Siventhra Interior & Decors,
 
 I am interested in your partition solutions.
@@ -191,25 +197,25 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Location: ${formData.location}
 Product: ${formData.product}
-Approximate Width: ${formData.width}
-Approximate Height: ${formData.height}
-Requirements: ${formData.message}
+Approximate Width: ${formData.width || "Not provided"}
+Approximate Height: ${formData.height || "Not provided"}
+Requirements: ${formData.message || "Not specified"}
 
 Please contact me with product details and quotation.
 
 Thank you.
 `;
 
-    const url = `https://wa.me/916383431936?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/916383431936?text=${encodeURIComponent(
+      enquiryMessage
+    )}`;
 
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
     <main className="partition-page">
-
       {/* HERO */}
-
       <section className="partition-hero">
         <div className="partition-hero-image"></div>
         <div className="partition-hero-shade"></div>
@@ -226,14 +232,14 @@ Thank you.
           </h1>
 
           <p className="partition-hero-description">
-            Discover elegant PVC and acrylic partition
-            solutions designed to transform your interiors.
-            Create functional spaces with style, flexibility
-            and thoughtful design.
+            Discover elegant PVC and acrylic partition solutions
+            designed to transform your interiors. Create functional
+            spaces with style, flexibility and thoughtful design.
           </p>
 
           <div className="partition-hero-actions">
             <button
+              type="button"
               className="partition-primary-button"
               onClick={scrollToProducts}
             >
@@ -241,6 +247,7 @@ Thank you.
             </button>
 
             <button
+              type="button"
               className="partition-outline-button"
               onClick={scrollToEnquiry}
             >
@@ -261,7 +268,6 @@ Thank you.
       </section>
 
       {/* INTRODUCTION */}
-
       <section className="partition-intro">
         <div className="partition-intro-left">
           <div className="partition-label">
@@ -279,17 +285,16 @@ Thank you.
 
         <div className="partition-intro-right">
           <p className="partition-intro-description">
-            Every space has its own purpose. Sometimes,
-            all it needs is a thoughtful partition to
-            make it more functional and comfortable.
+            Every space has its own purpose. Sometimes, all it needs
+            is a thoughtful partition to make it more functional
+            and comfortable.
           </p>
 
           <p className="partition-intro-description">
-            At Siventhra Interior & Decors, we bring
-            together practical PVC solutions and
-            contemporary acrylic folding designs to
-            create interiors that work beautifully
-            for your everyday life.
+            At Siventhra Interior & Decors, we bring together
+            practical PVC solutions and contemporary acrylic
+            folding designs to create interiors that work
+            beautifully for your everyday life.
           </p>
 
           <div className="partition-intro-signature">
@@ -300,7 +305,6 @@ Thank you.
       </section>
 
       {/* COLLECTIONS */}
-
       <section
         className="partition-collections"
         id="partition-collections"
@@ -316,8 +320,8 @@ Thank you.
             </h2>
 
             <p className="partition-section-description">
-              Three thoughtful approaches to creating
-              more functional and beautiful spaces.
+              Three thoughtful approaches to creating more
+              functional and beautiful spaces.
             </p>
           </div>
 
@@ -330,6 +334,7 @@ Thank you.
           {filters.map((filter) => (
             <button
               key={filter.value}
+              type="button"
               className={`partition-filter ${
                 activeFilter === filter.value ? "active" : ""
               }`}
@@ -340,6 +345,7 @@ Thank you.
           ))}
         </div>
 
+        {/* PRODUCT CARDS */}
         <div className="partition-product-grid">
           {filteredProducts.map((product) => (
             <article
@@ -389,11 +395,11 @@ Thank you.
                 </div>
 
                 <button
+                  type="button"
                   className="partition-product-action"
-                  onClick={() => selectProduct(product.name)}
+                  onClick={() => openPartitionCalculator(product)}
                 >
-                  Enquire About This Design
-                  <span>→</span>
+                  Calculate This Partition <span>→</span>
                 </button>
               </div>
             </article>
@@ -401,13 +407,12 @@ Thank you.
         </div>
       </section>
 
-      {/* FEATURE: PVC FOLDING */}
-
+      {/* PVC FOLDING FEATURE */}
       <section className="partition-feature">
         <div className="partition-feature-visual">
           <img
             className="partition-feature-image"
-            src="https://image.makewebeasy.net/makeweb/m_1200x600/YsGdiTiFJ/DefaultData/%E0%B8%89%E0%B8%B2%E0%B8%81%E0%B8%97%E0%B8%B6%E0%B8%9A_1.jpg"
+            src={products[0].image}
             alt="PVC accordion folding partition"
             loading="lazy"
           />
@@ -429,61 +434,44 @@ Thank you.
           </h2>
 
           <p className="partition-feature-description">
-            PVC folding partitions offer a convenient
-            way to divide suitable interior spaces.
-            Their folding arrangement allows the
-            opening to be accessed when required.
+            PVC folding partitions offer a convenient way to divide
+            suitable interior spaces. Their folding arrangement
+            allows the opening to be accessed when required.
           </p>
 
           <div className="partition-feature-list">
-            <div className="partition-feature-item">
-              <span className="partition-feature-number">01</span>
-              <div>
-                <h3 className="partition-feature-item-title">
-                  Folding Configuration
-                </h3>
-                <p className="partition-feature-item-text">
-                  Panels fold together to open up the space.
-                </p>
+            {[
+              ["01", "Folding Configuration", "Panels fold together to open up the space."],
+              ["02", "Custom Measurements", "Planned according to your opening dimensions."],
+              ["03", "Practical Design", "A useful solution for selected interior spaces."],
+            ].map(([number, title, description]) => (
+              <div className="partition-feature-item" key={number}>
+                <span className="partition-feature-number">
+                  {number}
+                </span>
+                <div>
+                  <h3 className="partition-feature-item-title">
+                    {title}
+                  </h3>
+                  <p className="partition-feature-item-text">
+                    {description}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="partition-feature-item">
-              <span className="partition-feature-number">02</span>
-              <div>
-                <h3 className="partition-feature-item-title">
-                  Custom Measurements
-                </h3>
-                <p className="partition-feature-item-text">
-                  Planned according to your opening dimensions.
-                </p>
-              </div>
-            </div>
-
-            <div className="partition-feature-item">
-              <span className="partition-feature-number">03</span>
-              <div>
-                <h3 className="partition-feature-item-title">
-                  Practical Design
-                </h3>
-                <p className="partition-feature-item-text">
-                  A useful solution for selected interior spaces.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <button
+            type="button"
             className="partition-primary-button partition-feature-button"
-            onClick={() => selectProduct("PVC Folding Partition")}
+            onClick={() => openPartitionCalculator(products[0])}
           >
-            Discover PVC Folding <span>→</span>
+            Calculate PVC Partition <span>→</span>
           </button>
         </div>
       </section>
 
       {/* ACRYLIC FEATURE */}
-
       <section className="partition-acrylic">
         <div className="partition-acrylic-content">
           <div className="partition-label">
@@ -497,41 +485,38 @@ Thank you.
           </h2>
 
           <p className="partition-acrylic-description">
-            Acrylic folding partitions add a decorative
-            dimension to interior space division. Their
-            contemporary appearance makes them an
-            interesting choice for modern interiors.
+            Acrylic folding partitions add a decorative dimension
+            to interior space division. Their contemporary
+            appearance makes them an interesting choice for
+            modern interiors.
           </p>
 
           <div className="partition-acrylic-points">
-            <div className="partition-acrylic-point">
-              <span>✧</span>
-              <p>Contemporary panel appearance</p>
-            </div>
-
-            <div className="partition-acrylic-point">
-              <span>✧</span>
-              <p>Decorative folding arrangement</p>
-            </div>
-
-            <div className="partition-acrylic-point">
-              <span>✧</span>
-              <p>Design options to suit your interiors</p>
-            </div>
+            {[
+              "Contemporary panel appearance",
+              "Decorative folding arrangement",
+              "Design options to suit your interiors",
+            ].map((point) => (
+              <div className="partition-acrylic-point" key={point}>
+                <span>✧</span>
+                <p>{point}</p>
+              </div>
+            ))}
           </div>
 
           <button
+            type="button"
             className="partition-primary-button"
-            onClick={() => selectProduct("Acrylic Folding Partition")}
+            onClick={() => openPartitionCalculator(products[1])}
           >
-            Explore Acrylic Designs <span>→</span>
+            Calculate Acrylic Partition <span>→</span>
           </button>
         </div>
 
         <div className="partition-acrylic-visual">
           <img
             className="partition-acrylic-image"
-            src="https://shop2.daumcdn.net/shophow/p/Z36083682309.jpg?opt=R500x500.q90&type=thumb&ut=20260413062016"
+            src={products[1].image}
             alt="Acrylic folding room partition"
             loading="lazy"
           />
@@ -543,7 +528,6 @@ Thank you.
       </section>
 
       {/* BENEFITS */}
-
       <section className="partition-benefits">
         <div className="partition-benefits-heading">
           <div className="partition-label">
@@ -580,7 +564,6 @@ Thank you.
       </section>
 
       {/* APPLICATIONS */}
-
       <section className="partition-applications">
         <div className="partition-section-heading">
           <div>
@@ -593,8 +576,8 @@ Thank you.
             </h2>
 
             <p className="partition-section-description">
-              Explore how partitions can help organize
-              different areas of your interior.
+              Explore how partitions can help organize different
+              areas of your interior.
             </p>
           </div>
         </div>
@@ -629,7 +612,6 @@ Thank you.
       </section>
 
       {/* PROCESS */}
-
       <section className="partition-process">
         <div className="partition-process-heading">
           <div className="partition-label">
@@ -645,7 +627,10 @@ Thank you.
 
         <div className="partition-process-grid">
           {steps.map((step) => (
-            <div className="partition-process-card" key={step.number}>
+            <div
+              className="partition-process-card"
+              key={step.number}
+            >
               <div className="partition-process-number">
                 {step.number}
               </div>
@@ -663,7 +648,6 @@ Thank you.
       </section>
 
       {/* FINAL CTA */}
-
       <section className="partition-cta">
         <div className="partition-cta-content">
           <div className="partition-label">
@@ -679,12 +663,12 @@ Thank you.
           </h2>
 
           <p className="partition-cta-description">
-            Tell us about your partition requirements.
-            Our team will help you find a suitable
-            solution for your interior.
+            Tell us about your partition requirements. Our team
+            will help you find a suitable solution for your interior.
           </p>
 
           <button
+            type="button"
             className="partition-cta-button"
             onClick={scrollToEnquiry}
           >
@@ -692,13 +676,10 @@ Thank you.
           </button>
         </div>
 
-        <div className="partition-cta-decoration">
-          S
-        </div>
+        <div className="partition-cta-decoration">S</div>
       </section>
 
       {/* ENQUIRY FORM */}
-
       <section
         className="partition-enquiry"
         id="partition-enquiry"
@@ -717,8 +698,8 @@ Thank you.
           </h2>
 
           <p className="partition-enquiry-description">
-            Share your requirements and let us help
-            you plan the right partition solution.
+            Share your requirements and let us help you plan
+            the right partition solution.
           </p>
 
           <div className="partition-enquiry-contact">
@@ -804,18 +785,12 @@ Thank you.
                 required
               >
                 <option value="">Select your partition</option>
-                <option value="PVC Folding Partition">
-                  PVC Folding Partition
-                </option>
-                <option value="Acrylic Folding Partition">
-                  Acrylic Folding Partition
-                </option>
-                <option value="Fixed PVC Partition">
-                  Fixed PVC Partition
-                </option>
-                <option value="Need Guidance">
-                  Need Guidance
-                </option>
+                {products.map((product) => (
+                  <option value={product.name} key={product.id}>
+                    {product.name}
+                  </option>
+                ))}
+                <option value="Need Guidance">Need Guidance</option>
               </select>
             </div>
 
@@ -874,7 +849,6 @@ Thank you.
           </form>
         </div>
       </section>
-
     </main>
   );
 };

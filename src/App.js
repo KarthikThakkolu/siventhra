@@ -33,6 +33,7 @@ import WoodenBlinds from "./Subpages/WoodenBlinds";
 import VenetianBlinds from "./Subpages/VenetianBlinds";
 import HoneycombBlinds from "./Subpages/HoneycombBlinds";
 import MosquitoMeshpage from "./Subpages/MosquitoMeshpage";
+import PartitionCalculation from "./Subpages/PartitionCalculation";
 
 function App() {
   return (
@@ -80,6 +81,7 @@ function App() {
         <Route path="/Subpages/WoodenBlinds" element={<WoodenBlinds />} />
         <Route path="/Subpages/VenetianBlinds" element={<VenetianBlinds />} />
         <Route path="/Subpages/HoneycombBlinds" element={<HoneycombBlinds />} />
+        <Route path="/Subpages/PartitionCalculation" element={<PartitionCalculation />} />
       </Routes>
 
       <Footer />
