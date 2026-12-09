@@ -445,7 +445,7 @@
 
 @media (min-width: 1201px) and (max-width: 1500px) {
   .navbar {
-    min-height: 82px;
+    min-height: 70px;
     padding-left: 3%;
     padding-right: 3%;
     gap: 18px;
@@ -967,7 +967,7 @@
 
 @media (min-width: 2400px) {
   .navbar {
-    min-height: 130px;
+    min-height: 120px;
     padding-left: 7%;
     padding-right: 7%;
     gap: 55px;
