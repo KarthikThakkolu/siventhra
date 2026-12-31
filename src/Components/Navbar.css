@@ -1094,3 +1094,55 @@
     animation: none;
   }
 }
+
+
+/* WALLPAPER NAVIGATION */
+
+.wallpaper-nav-item {
+  position: relative;
+}
+
+.wallpaper-dropdown {
+  min-width: 270px;
+}
+
+.dropdown-divider {
+  width: 100%;
+  height: 1px;
+  margin: 8px 0;
+  background: rgba(160, 160, 160, 0.25);
+}
+
+.wallpaper-admin-link {
+  color: #a77b35;
+}
+
+.wallpaper-admin-link:hover {
+  color: #ffffff;
+}
+
+/* Keep wallpaper dropdown icons aligned */
+.wallpaper-dropdown .dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallpaper-dropdown .dropdown-link span {
+  flex: 1;
+}
+
+/* MOBILE WALLPAPER DROPDOWN */
+
+@media (max-width: 991px) {
+  .wallpaper-dropdown {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wallpaper-nav-item .dropdown-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+  }
+}

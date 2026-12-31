@@ -14,7 +14,7 @@ const partitionProducts = {
     image:
       "https://image.makewebeasy.net/makeweb/m_1200x600/YsGdiTiFJ/DefaultData/%E0%B8%89%E0%B8%B2%E0%B8%81%E0%B8%97%E0%B8%B6%E0%B8%9A_1.jpg",
     description:
-      "Calculate the estimated cost of your PVC folding partition using your required width and height.",
+      "Calculate the estimated cost of your PVC folding partition and share your requirements with our team.",
     priceAvailable: true,
   },
   2: {
@@ -27,7 +27,7 @@ const partitionProducts = {
     image:
       "https://shop2.daumcdn.net/shophow/p/Z36083682309.jpg?opt=R500x500.q90&type=thumb&ut=20260413062016",
     description:
-      "Calculate the estimated cost of your acrylic folding partition using your required width and height.",
+      "Calculate the estimated cost of your acrylic folding partition and share your requirements with our team.",
     priceAvailable: true,
   },
   3: {
@@ -40,18 +40,58 @@ const partitionProducts = {
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRJjqZmD0hUFyG5WgVCfuXexescp06sNTuqSvIZl5h3A&s=10",
     description:
-      "Share your required dimensions to receive a quotation for your fixed PVC partition.",
+      "Enter your dimensions and contact details to receive a quotation for your fixed PVC partition.",
     priceAvailable: false,
   },
 };
+
+/* Andhra Pradesh locations + Hyderabad */
+const locationOptions = [
+  "Amalapuram",
+  "Anakapalli",
+  "Anantapur",
+  "Bapatla",
+  "Bhimavaram",
+  "Chittoor",
+  "Eluru",
+  "Guntur",
+  "Hyderabad",
+  "Kadapa",
+  "Kakinada",
+  "Machilipatnam",
+  "Nandyal",
+  "Narasaraopet",
+  "Nellore",
+  "Ongole",
+  "Parvathipuram",
+  "Paderu",
+  "Proddatur",
+  "Puttaparthi",
+  "Rajamahendravaram",
+  "Rayachoti",
+  "Srikakulam",
+  "Tirupati",
+  "Vijayawada",
+  "Visakhapatnam",
+  "Vizianagaram",
+  "Kurnool",
+];
+
+const additionalRequirementOptions = [
+  "Supply & Installation",
+  "Installation Only",
+  "Material Only",
+  "Site Measurement",
+  "Design Consultation",
+  "Custom Size / Custom Design",
+  "Repair / Replacement",
+];
 
 const PartitionCalculation = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
   const selectedProductId = location.state?.selectedProductId;
-
-  // Compatibility with the older navigation state.
   const selectedProductName = location.state?.selectedProduct;
 
   const product = useMemo(() => {
@@ -73,27 +113,24 @@ const PartitionCalculation = () => {
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [customerLocation, setCustomerLocation] = useState("");
-  const [message, setMessage] = useState("");
+  const [additionalRequirement, setAdditionalRequirement] = useState("");
+
+  // Optional customer message
+  const [additionalNotes, setAdditionalNotes] = useState("");
 
   const widthValue = Number(width);
   const heightValue = Number(height);
 
   const isValidDimensions =
-    width !== "" &&
-    height !== "" &&
+    width.trim() !== "" &&
+    height.trim() !== "" &&
     Number.isFinite(widthValue) &&
     Number.isFinite(heightValue) &&
     widthValue > 0 &&
     heightValue > 0;
 
-  const area = isValidDimensions
-    ? widthValue * heightValue
-    : 0;
-
-  const total = product?.priceAvailable
-    ? area * product.rate
-    : null;
-
+  const area = isValidDimensions ? widthValue * heightValue : 0;
+  const total = product?.priceAvailable ? area * product.rate : null;
   const formattedArea = area.toFixed(2);
 
   const formatCurrency = (amount) =>
@@ -109,55 +146,108 @@ const PartitionCalculation = () => {
     setCustomerName("");
     setPhone("");
     setCustomerLocation("");
-    setMessage("");
+    setAdditionalRequirement("");
+    setAdditionalNotes("");
   };
+
+  /* =====================================================
+     WHATSAPP QUOTATION SUBMISSION
+  ===================================================== */
 
   const handleWhatsAppEnquiry = (event) => {
     event.preventDefault();
 
-    if (!product) return;
+    const form = event.currentTarget;
 
-    if (!customerName.trim() || !/^[0-9]{10}$/.test(phone)) {
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    if (!product || !isValidDimensions) {
+      return;
+    }
+
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+      alert("Please enter a valid 10-digit mobile number.");
       return;
     }
 
     const enquiryMessage = `
-Hello Siventhra Interior & Decors,
+SIVENTHRA INTERIOR & DECORS
+NEW PARTITION QUOTATION REQUEST
 
-I would like to enquire about the following partition.
+--------------------------------
+PRODUCT DETAILS
+--------------------------------
 
 Product: ${product.name}
-Customer Name: ${customerName}
-Phone: ${phone}
-Location: ${customerLocation || "Not provided"}
 
-Width: ${width || "Not provided"} feet
-Height: ${height || "Not provided"} feet
-Area: ${isValidDimensions ? `${formattedArea} sq.ft.` : "Not provided"}
+--------------------------------
+DIMENSIONS
+--------------------------------
 
-Rate: ${product.priceAvailable ? `${formatCurrency(product.rate)} / sq.ft.` : "Price on request"}
+Width: ${width} feet
+Height: ${height} feet
+Total Area: ${formattedArea} sq.ft.
+
+--------------------------------
+PRICE DETAILS
+--------------------------------
+
+Rate: ${
+      product.priceAvailable
+        ? `${formatCurrency(product.rate)} / sq.ft.`
+        : "Price on request"
+    }
+
 Estimated Amount: ${
-      product.priceAvailable && isValidDimensions
+      product.priceAvailable
         ? formatCurrency(total)
         : "Quotation required"
     }
 
-Additional Requirements:
-${message || "Not specified"}
+--------------------------------
+CUSTOMER DETAILS
+--------------------------------
 
-Please contact me with further details.
+Customer Name: ${customerName.trim()}
+Mobile Number: ${phone}
+Location: ${customerLocation}
+
+--------------------------------
+ADDITIONAL REQUIREMENTS
+--------------------------------
+
+${additionalRequirement}
+
+--------------------------------
+ADDITIONAL MESSAGE
+--------------------------------
+
+${additionalNotes.trim() || "No additional message provided"}
+
+--------------------------------
+
+Please contact this customer and provide the final quotation.
 
 Thank you.
+
+Siventhra Interior & Decors
+Creative Spaces, Happy Faces.
 `;
 
-    const whatsappUrl = `https://wa.me/916383431936?text=${encodeURIComponent(
-      enquiryMessage
-    )}`;
+    const whatsappNumber = "916383431936";
 
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const whatsappUrl =
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      encodeURIComponent(enquiryMessage);
+
+    // Open WhatsApp in the current tab.
+    window.location.assign(whatsappUrl);
   };
 
-  // No selected product: do not display all calculators.
   if (!product) {
     return (
       <main className="pc-page">
@@ -173,8 +263,8 @@ Thank you.
           </h1>
 
           <p className="pc-empty-description">
-            Please return to the partition collection and select
-            the product you want to calculate.
+            Please return to the partition collection and select the product
+            you want to calculate.
           </p>
 
           <button
@@ -191,7 +281,9 @@ Thank you.
 
   return (
     <main className="pc-page">
-      {/* PRODUCT HERO */}
+
+      {/* HERO SECTION */}
+
       <section className="pc-hero">
         <div className="pc-hero-image-wrap">
           <img
@@ -199,7 +291,8 @@ Thank you.
             src={product.image}
             alt={product.name}
           />
-          <div className="pc-hero-overlay"></div>
+
+          <div className="pc-hero-overlay" />
         </div>
 
         <div className="pc-hero-content">
@@ -225,9 +318,7 @@ Thank you.
 
           <div className="pc-hero-rate">
             <span className="pc-hero-rate-label">
-              {product.priceAvailable
-                ? "CURRENT RATE"
-                : "PRICING"}
+              {product.priceAvailable ? "CURRENT RATE" : "PRICING"}
             </span>
 
             <strong className="pc-hero-rate-value">
@@ -239,7 +330,8 @@ Thank you.
         </div>
       </section>
 
-      {/* INTRO */}
+      {/* INTRO SECTION */}
+
       <section className="pc-intro">
         <div className="pc-intro-content">
           <div className="pc-eyebrow">
@@ -247,7 +339,7 @@ Thank you.
           </div>
 
           <h2 className="pc-section-title">
-            Calculate Your Partition Cost
+            Measure Your Space. Get Your Quote.
           </h2>
 
           <p className="pc-intro-description">
@@ -256,102 +348,109 @@ Thank you.
         </div>
 
         <div className="pc-product-indicator">
-          <span className="pc-indicator-dot"></span>
+          <span className="pc-indicator-dot" />
           <span>{product.name}</span>
         </div>
       </section>
 
-      {/* CALCULATOR */}
+      {/* CALCULATOR AND QUOTATION */}
+
       <section className="pc-calculator-section">
         <div className="pc-calculator-heading">
           <div className="pc-eyebrow">
-            DIMENSION & ESTIMATION
+            DIMENSIONS & QUOTATION
           </div>
 
           <h2 className="pc-section-title">
-            Your Space Measurements
+            Project Details
           </h2>
 
           <p className="pc-section-description">
-            Enter the width and height of your required partition
-            to calculate the area.
+            Enter your measurements, select your location and choose the
+            service you require. The additional message is optional.
           </p>
         </div>
 
-        <div className="pc-calculator-layout">
-          {/* DIMENSIONS */}
-          <div className="pc-calculator-card">
+        <form
+          className="pc-unified-card"
+          onSubmit={handleWhatsAppEnquiry}
+        >
+          <div className="pc-unified-main">
+
+            {/* DIMENSIONS */}
+
             <div className="pc-card-heading">
               <div className="pc-card-icon">⌂</div>
 
-              <div>
+              <div className="pc-card-heading-copy">
                 <h3 className="pc-card-title">
                   Enter Dimensions
                 </h3>
 
                 <p className="pc-card-subtitle">
-                  Measurements are in feet.
+                  Add the width and height of your partition in feet.
                 </p>
               </div>
             </div>
 
             <div className="pc-dimension-fields">
+
               <div className="pc-field">
-                <label className="pc-field-label">
-                  Width
+                <label className="pc-field-label" htmlFor="pc-width">
+                  Width <span className="pc-required-mark">*</span>
                 </label>
 
                 <div className="pc-input-wrap">
                   <input
+                    id="pc-width"
                     className="pc-input"
                     type="number"
-                    min="0"
+                    min="0.01"
                     step="0.01"
                     placeholder="Enter width"
                     value={width}
-                    onChange={(event) =>
-                      setWidth(event.target.value)
-                    }
+                    onChange={(event) => setWidth(event.target.value)}
+                    required
                   />
 
-                  <span className="pc-input-unit">
-                    FT
-                  </span>
+                  <span className="pc-input-unit">FT</span>
                 </div>
               </div>
 
               <div className="pc-field">
-                <label className="pc-field-label">
-                  Height
+                <label className="pc-field-label" htmlFor="pc-height">
+                  Height <span className="pc-required-mark">*</span>
                 </label>
 
                 <div className="pc-input-wrap">
                   <input
+                    id="pc-height"
                     className="pc-input"
                     type="number"
-                    min="0"
+                    min="0.01"
                     step="0.01"
                     placeholder="Enter height"
                     value={height}
-                    onChange={(event) =>
-                      setHeight(event.target.value)
-                    }
+                    onChange={(event) => setHeight(event.target.value)}
+                    required
                   />
 
-                  <span className="pc-input-unit">
-                    FT
-                  </span>
+                  <span className="pc-input-unit">FT</span>
                 </div>
               </div>
+
             </div>
 
             <div className="pc-measurement-note">
               <span className="pc-note-icon">ⓘ</span>
-              Please enter measurements in feet. For example,
-              8.5 feet or 7 feet.
+
+              <span>
+                Please enter measurements in feet. Example: 8.5 ft × 7 ft.
+              </span>
             </div>
 
-            {/* AREA */}
+            {/* AREA RESULT */}
+
             <div className="pc-area-result">
               <div className="pc-area-result-label">
                 TOTAL PARTITION AREA
@@ -359,7 +458,7 @@ Thank you.
 
               <div className="pc-area-result-value">
                 {formattedArea}
-                <span> sq.ft.</span>
+                <span className="pc-area-unit">sq.ft.</span>
               </div>
 
               <div className="pc-area-formula">
@@ -369,20 +468,170 @@ Thank you.
               </div>
             </div>
 
-            <button
-              type="button"
-              className="pc-reset-button"
-              onClick={resetCalculator}
-            >
-              ↻ Reset Measurements
-            </button>
+            {/* CUSTOMER DETAILS */}
+
+            <div className="pc-form-section-heading">
+              <span className="pc-form-step">02</span>
+
+              <div>
+                <h3 className="pc-form-section-title">
+                  Request a Quotation
+                </h3>
+
+                <p className="pc-form-section-subtitle">
+                  Complete the required customer and project details.
+                </p>
+              </div>
+            </div>
+
+            <div className="pc-customer-fields">
+
+              <div className="pc-field">
+                <label className="pc-field-label" htmlFor="pc-name">
+                  Your Name <span className="pc-required-mark">*</span>
+                </label>
+
+                <input
+                  id="pc-name"
+                  className="pc-input"
+                  type="text"
+                  placeholder="Enter your full name"
+                  value={customerName}
+                  onChange={(event) =>
+                    setCustomerName(event.target.value)
+                  }
+                  minLength={2}
+                  maxLength={60}
+                  required
+                />
+              </div>
+
+              <div className="pc-field">
+                <label className="pc-field-label" htmlFor="pc-phone">
+                  Phone Number <span className="pc-required-mark">*</span>
+                </label>
+
+                <input
+                  id="pc-phone"
+                  className="pc-input"
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="10-digit mobile number"
+                  pattern="[6-9][0-9]{9}"
+                  title="Enter a valid 10-digit Indian mobile number"
+                  maxLength="10"
+                  value={phone}
+                  onChange={(event) =>
+                    setPhone(
+                      event.target.value.replace(/\D/g, "").slice(0, 10)
+                    )
+                  }
+                  required
+                />
+              </div>
+
+              {/* LOCATION */}
+
+              <div className="pc-field pc-field-full">
+                <label className="pc-field-label" htmlFor="pc-location">
+                  Select Your Location{" "}
+                  <span className="pc-required-mark">*</span>
+                </label>
+
+                <select
+                  id="pc-location"
+                  className="pc-input pc-select"
+                  value={customerLocation}
+                  onChange={(event) =>
+                    setCustomerLocation(event.target.value)
+                  }
+                  required
+                >
+                  <option value="" disabled>
+                    Select your city / location
+                  </option>
+
+                  {locationOptions.map((place) => (
+                    <option key={place} value={place}>
+                      {place}
+                    </option>
+                  ))}
+                </select>
+
+                <span className="pc-field-hint">
+                  Service locations across Andhra Pradesh and Hyderabad.
+                </span>
+              </div>
+
+              {/* ADDITIONAL REQUIREMENTS */}
+
+              <div className="pc-field pc-field-full">
+                <label className="pc-field-label" htmlFor="pc-requirement">
+                  Additional Requirements{" "}
+                  <span className="pc-required-mark">*</span>
+                </label>
+
+                <select
+                  id="pc-requirement"
+                  className="pc-input pc-select"
+                  value={additionalRequirement}
+                  onChange={(event) =>
+                    setAdditionalRequirement(event.target.value)
+                  }
+                  required
+                >
+                  <option value="" disabled>
+                    Select your requirement
+                  </option>
+
+                  {additionalRequirementOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* OPTIONAL ADDITIONAL MESSAGE */}
+
+              <div className="pc-field pc-field-full">
+                <label
+                  className="pc-field-label"
+                  htmlFor="pc-additional-notes"
+                >
+                  Anything Else You'd Like to Tell Us?
+                  <span className="pc-optional-text"> (Optional)</span>
+                </label>
+
+                <textarea
+                  id="pc-additional-notes"
+                  className="pc-input pc-textarea"
+                  placeholder="Write your special requirements, design preferences or any other details..."
+                  rows="4"
+                  maxLength="1000"
+                  value={additionalNotes}
+                  onChange={(event) =>
+                    setAdditionalNotes(event.target.value)
+                  }
+                />
+              </div>
+
+            </div>
+
+            <p className="pc-required-info">
+              <span className="pc-required-mark">*</span> Fields marked with
+              an asterisk are compulsory. Additional message is optional.
+            </p>
+
           </div>
 
           {/* PRICE SUMMARY */}
-          <div className="pc-summary-card">
+
+          <aside className="pc-unified-summary">
+
             <div className="pc-summary-top">
               <div className="pc-eyebrow">
-                YOUR ESTIMATE
+                LIVE ESTIMATE
               </div>
 
               <h3 className="pc-summary-title">
@@ -394,63 +643,105 @@ Thank you.
               </p>
             </div>
 
-            <div className="pc-summary-divider"></div>
+            <div className="pc-summary-divider" />
 
             <div className="pc-summary-row">
-              <span>Product</span>
-              <strong>{product.name}</strong>
-            </div>
+              <span className="pc-summary-row-label">Product</span>
 
-            <div className="pc-summary-row">
-              <span>Area</span>
-              <strong>
-                {formattedArea} sq.ft.
+              <strong className="pc-summary-row-value">
+                {product.name}
               </strong>
             </div>
 
             <div className="pc-summary-row">
-              <span>Rate</span>
-              <strong>
+              <span className="pc-summary-row-label">Width</span>
+
+              <strong className="pc-summary-row-value">
+                {width ? `${width} ft` : "Not entered"}
+              </strong>
+            </div>
+
+            <div className="pc-summary-row">
+              <span className="pc-summary-row-label">Height</span>
+
+              <strong className="pc-summary-row-value">
+                {height ? `${height} ft` : "Not entered"}
+              </strong>
+            </div>
+
+            <div className="pc-summary-row">
+              <span className="pc-summary-row-label">Total Area</span>
+
+              <strong className="pc-summary-row-value">
+                {isValidDimensions ? `${formattedArea} sq.ft.` : "—"}
+              </strong>
+            </div>
+
+            <div className="pc-summary-row">
+              <span className="pc-summary-row-label">Rate</span>
+
+              <strong className="pc-summary-row-value">
                 {product.priceAvailable
                   ? `${formatCurrency(product.rate)} / sq.ft.`
                   : "Price on request"}
               </strong>
             </div>
 
-            <div className="pc-summary-divider"></div>
+            <div className="pc-summary-divider" />
 
             <div className="pc-total-label">
               ESTIMATED TOTAL
             </div>
 
             <div className="pc-total-value">
-              {product.priceAvailable
-                ? formatCurrency(total || 0)
+              {product.priceAvailable && isValidDimensions
+                ? formatCurrency(total)
+                : product.priceAvailable
+                ? "—"
                 : "Quotation required"}
             </div>
 
             <p className="pc-summary-note">
               {product.priceAvailable
-                ? "This is an approximate material estimate. Final pricing may vary based on measurements, design and installation requirements."
-                : "Share your measurements and our team will provide a quotation for this product."}
+                ? "Approximate estimate only. Final pricing may vary based on design, site measurements and installation requirements."
+                : "Our team will review your requirements and share the applicable price."}
             </p>
+
+            {/* WHATSAPP SUBMIT */}
+
+            <button
+              className="pc-submit-button"
+              type="submit"
+              disabled={
+                !isValidDimensions ||
+                !customerName.trim() ||
+                !/^[6-9][0-9]{9}$/.test(phone) ||
+                !customerLocation ||
+                !additionalRequirement
+              }
+            >
+              Request Quotation on WhatsApp →
+            </button>
 
             <button
               type="button"
-              className="pc-summary-button"
-              onClick={() =>
-                document
-                  .getElementById("pc-enquiry")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              className="pc-reset-button"
+              onClick={resetCalculator}
             >
-              Request Final Quotation →
+              ↻ Reset Details
             </button>
-          </div>
-        </div>
+
+            <p className="pc-form-footer">
+              Complete every required field. Your enquiry will open WhatsApp
+              with your project details ready to send.
+            </p>
+
+          </aside>
+        </form>
       </section>
 
-      {/* PRODUCT DETAILS */}
+      {/* DETAILS SECTION */}
+
       <section className="pc-details-section">
         <div className="pc-details-content">
           <div className="pc-eyebrow">
@@ -462,10 +753,9 @@ Thank you.
           </h2>
 
           <p className="pc-section-description">
-            Every partition project is different. Share your
-            measurements and requirements with Siventhra.
-            We will help you plan a suitable solution for your
-            interior.
+            Every partition project is different. Share your measurements and
+            requirements with Siventhra. We will help you plan a suitable
+            solution for your interior.
           </p>
         </div>
 
@@ -477,163 +767,14 @@ Thank you.
           </h3>
 
           <p className="pc-highlight-description">
-            Customized measurements • Design guidance •
-            Professional installation
+            Customized measurements • Design guidance • Professional
+            installation
           </p>
         </div>
       </section>
 
-      {/* CUSTOMER ENQUIRY */}
-      <section
-        className="pc-enquiry-section"
-        id="pc-enquiry"
-      >
-        <div className="pc-enquiry-info">
-          <div className="pc-eyebrow">
-            LET'S DISCUSS YOUR PROJECT
-          </div>
+      {/* FINAL CTA */}
 
-          <h2 className="pc-enquiry-title">
-            Get Your
-            <br />
-            Final Quotation.
-          </h2>
-
-          <p className="pc-enquiry-description">
-            Enter your contact details and send your
-            measurements directly to our team on WhatsApp.
-          </p>
-
-          <div className="pc-enquiry-product">
-            <span className="pc-enquiry-product-label">
-              SELECTED PRODUCT
-            </span>
-
-            <strong>{product.name}</strong>
-          </div>
-        </div>
-
-        <div className="pc-enquiry-form-card">
-          <h3 className="pc-form-title">
-            Request a Quotation
-          </h3>
-
-          <p className="pc-form-description">
-            Fill in your details to continue.
-          </p>
-
-          <form
-            className="pc-form"
-            onSubmit={handleWhatsAppEnquiry}
-          >
-            <div className="pc-field">
-              <label className="pc-field-label">
-                Your Name
-              </label>
-
-              <input
-                className="pc-input"
-                type="text"
-                placeholder="Enter your name"
-                value={customerName}
-                onChange={(event) =>
-                  setCustomerName(event.target.value)
-                }
-                required
-              />
-            </div>
-
-            <div className="pc-field">
-              <label className="pc-field-label">
-                Phone Number
-              </label>
-
-              <input
-                className="pc-input"
-                type="tel"
-                placeholder="10-digit mobile number"
-                pattern="[0-9]{10}"
-                maxLength="10"
-                value={phone}
-                onChange={(event) =>
-                  setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))
-                }
-                required
-              />
-            </div>
-
-            <div className="pc-field">
-              <label className="pc-field-label">
-                Your Location
-              </label>
-
-              <input
-                className="pc-input"
-                type="text"
-                placeholder="Enter your city or area"
-                value={customerLocation}
-                onChange={(event) =>
-                  setCustomerLocation(event.target.value)
-                }
-              />
-            </div>
-
-            <div className="pc-field">
-              <label className="pc-field-label">
-                Additional Requirements
-              </label>
-
-              <textarea
-                className="pc-input pc-textarea"
-                placeholder="Tell us about your project..."
-                value={message}
-                onChange={(event) =>
-                  setMessage(event.target.value)
-                }
-              />
-            </div>
-
-            <div className="pc-enquiry-calculation">
-              <div className="pc-enquiry-calculation-row">
-                <span>Selected Product</span>
-                <strong>{product.name}</strong>
-              </div>
-
-              <div className="pc-enquiry-calculation-row">
-                <span>Calculated Area</span>
-                <strong>
-                  {isValidDimensions
-                    ? `${formattedArea} sq.ft.`
-                    : "Not entered"}
-                </strong>
-              </div>
-
-              <div className="pc-enquiry-calculation-row">
-                <span>Estimated Amount</span>
-                <strong>
-                  {product.priceAvailable && isValidDimensions
-                    ? formatCurrency(total)
-                    : "Quotation required"}
-                </strong>
-              </div>
-            </div>
-
-            <button
-              className="pc-submit-button"
-              type="submit"
-            >
-              Send Enquiry on WhatsApp →
-            </button>
-
-            <p className="pc-form-footer">
-              Our team will contact you to discuss your
-              requirements and final quotation.
-            </p>
-          </form>
-        </div>
-      </section>
-
-      {/* FOOTER CTA */}
       <section className="pc-final-cta">
         <div className="pc-eyebrow">
           SIVENTHRA INTERIOR & DECORS
@@ -646,8 +787,8 @@ Thank you.
         </h2>
 
         <p className="pc-final-description">
-          Thoughtful partition solutions for beautiful
-          and functional interiors.
+          Thoughtful partition solutions for beautiful and functional
+          interiors.
         </p>
 
         <button
@@ -658,6 +799,7 @@ Thank you.
           Explore Other Collections →
         </button>
       </section>
+
     </main>
   );
 };

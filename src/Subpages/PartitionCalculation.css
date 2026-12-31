@@ -1,8 +1,6 @@
-
 /* =========================================================
    SIVENTHRA - PARTITION CALCULATOR
-   Premium | Responsive | Modern Interior Design
-   Class selectors only
+   Premium | Responsive | Class-based styling
 ========================================================= */
 
 .pc-page {
@@ -24,21 +22,44 @@
   box-sizing: border-box;
 }
 
-.pc-page *,
-.pc-page *::before,
-.pc-page *::after {
+.pc-hero,
+.pc-intro,
+.pc-calculator-section,
+.pc-details-section,
+.pc-final-cta,
+.pc-empty-state,
+.pc-unified-card,
+.pc-unified-main,
+.pc-unified-summary,
+.pc-field,
+.pc-input-wrap,
+.pc-hero-content,
+.pc-hero-image-wrap,
+.pc-hero-image,
+.pc-hero-overlay,
+.pc-card-heading,
+.pc-card-icon,
+.pc-dimension-fields,
+.pc-customer-fields,
+.pc-area-result,
+.pc-form-section-heading,
+.pc-form-step,
+.pc-product-indicator,
+.pc-indicator-dot,
+.pc-summary-top,
+.pc-summary-row,
+.pc-details-content,
+.pc-details-highlight {
   box-sizing: border-box;
 }
 
-/* =========================================================
-   COMMON
-========================================================= */
+/* COMMON TEXT */
 
 .pc-eyebrow {
   color: var(--pc-gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
   line-height: 1.7;
   text-transform: uppercase;
 }
@@ -47,29 +68,27 @@
   margin: 12px 0;
   color: var(--pc-green);
   font-family: "Playfair Display", serif;
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(29px, 4vw, 43px);
   font-weight: 600;
   line-height: 1.18;
 }
 
 .pc-section-description {
-  max-width: 620px;
+  max-width: 650px;
   margin: 0;
   color: var(--pc-muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.9;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
+/* HERO */
 
 .pc-hero {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 530px;
-  padding: 75px 9%;
+  min-height: 490px;
+  padding: 65px 9%;
   overflow: hidden;
   background: var(--pc-dark);
   isolation: isolate;
@@ -93,13 +112,12 @@
 .pc-hero-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(11, 37, 31, 0.97) 0%,
-      rgba(14, 45, 37, 0.86) 48%,
-      rgba(14, 45, 37, 0.35) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(11, 37, 31, 0.97),
+    rgba(14, 45, 37, 0.84) 52%,
+    rgba(14, 45, 37, 0.35)
+  );
 }
 
 .pc-hero-content {
@@ -114,14 +132,14 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 48px;
+  margin-bottom: 42px;
   padding: 10px 17px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
   transition: 0.3s ease;
 }
@@ -133,16 +151,17 @@
   transform: translateX(-4px);
 }
 
-.pc-hero .pc-eyebrow {
+.pc-hero .pc-eyebrow,
+.pc-final-cta .pc-eyebrow {
   color: #d4b67f;
 }
 
 .pc-hero-title {
   max-width: 720px;
-  margin: 16px 0;
+  margin: 15px 0;
   color: #ffffff;
   font-family: "Playfair Display", serif;
-  font-size: clamp(38px, 6vw, 68px);
+  font-size: clamp(38px, 6vw, 66px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -1px;
@@ -151,17 +170,17 @@
 .pc-hero-description {
   margin: 0;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
 .pc-hero-rate {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   width: fit-content;
-  margin-top: 30px;
-  padding: 17px 25px;
+  margin-top: 27px;
+  padding: 15px 23px;
   border-left: 3px solid var(--pc-gold);
   background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(8px);
@@ -169,28 +188,26 @@
 
 .pc-hero-rate-label {
   color: #d5bd91;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9px;
+  font-weight: 800;
   letter-spacing: 2px;
 }
 
 .pc-hero-rate-value {
   color: #ffffff;
   font-family: "Playfair Display", serif;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 600;
 }
 
-/* =========================================================
-   INTRODUCTION
-========================================================= */
+/* INTRO */
 
 .pc-intro {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 35px;
-  padding: 75px 9%;
+  gap: 30px;
+  padding: 58px 9%;
   background: var(--pc-cream);
 }
 
@@ -202,7 +219,7 @@
   max-width: 670px;
   margin: 0;
   color: var(--pc-muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.9;
 }
 
@@ -211,35 +228,33 @@
   align-items: center;
   gap: 11px;
   flex-shrink: 0;
-  padding: 15px 20px;
+  padding: 13px 18px;
   border: 1px solid #deded3;
   border-radius: 50px;
   background: #ffffff;
   color: var(--pc-green);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .pc-indicator-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #6c9c76;
   box-shadow: 0 0 0 5px rgba(108, 156, 118, 0.12);
 }
 
-/* =========================================================
-   CALCULATOR SECTION
-========================================================= */
+/* UNIFIED CALCULATOR + QUOTATION */
 
 .pc-calculator-section {
-  padding: 85px 9%;
+  padding: 72px 7%;
   background: #ffffff;
 }
 
 .pc-calculator-heading {
-  max-width: 750px;
-  margin: 0 auto 45px;
+  max-width: 760px;
+  margin: 0 auto 35px;
   text-align: center;
 }
 
@@ -247,88 +262,93 @@
   margin: 0 auto;
 }
 
-.pc-calculator-layout {
+.pc-unified-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  align-items: start;
-  gap: 28px;
-  max-width: 1180px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(285px, 0.75fr);
+  align-items: stretch;
+  gap: 0;
+  max-width: 1120px;
   margin: 0 auto;
-}
-
-/* =========================================================
-   DIMENSION CARD
-========================================================= */
-
-.pc-calculator-card {
-  padding: 35px;
+  overflow: hidden;
   border: 1px solid var(--pc-border);
-  border-radius: 15px;
+  border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 15px 50px rgba(24, 53, 43, 0.055);
-  transition: 0.35s ease;
+  box-shadow: 0 18px 55px rgba(24, 53, 43, 0.075);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.pc-calculator-card:hover {
-  border-color: rgba(185, 149, 88, 0.45);
-  box-shadow: 0 20px 55px rgba(24, 53, 43, 0.09);
-  transform: translateY(-3px);
+.pc-unified-card:hover {
+  box-shadow: 0 22px 60px rgba(24, 53, 43, 0.11);
+  transform: translateY(-2px);
+}
+
+.pc-unified-main {
+  min-width: 0;
+  padding: 34px 38px;
 }
 
 .pc-card-heading {
   display: flex;
   align-items: center;
-  gap: 17px;
-  margin-bottom: 32px;
+  gap: 15px;
+  margin-bottom: 27px;
 }
 
 .pc-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 12px;
   background: var(--pc-cream);
   color: var(--pc-gold);
-  font-size: 25px;
+  font-size: 24px;
 }
 
 .pc-card-title {
   margin: 0 0 5px;
   color: var(--pc-green);
   font-family: "Playfair Display", serif;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 600;
 }
 
 .pc-card-subtitle {
   margin: 0;
   color: var(--pc-muted);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
-.pc-dimension-fields {
+/* INPUT FIELDS */
+
+.pc-dimension-fields,
+.pc-customer-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 0 18px;
 }
 
 .pc-field {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
   min-width: 0;
-  margin-bottom: 19px;
+  margin-bottom: 17px;
+}
+
+.pc-field-full {
+  grid-column: 1 / -1;
 }
 
 .pc-field-label {
   color: var(--pc-green);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
 }
 
 .pc-input-wrap {
@@ -339,16 +359,20 @@
 .pc-input {
   display: block;
   width: 100%;
-  min-height: 49px;
-  padding: 13px 15px;
+  min-height: 46px;
+  padding: 12px 14px;
   border: 1px solid #e1e5df;
   border-radius: 7px;
   outline: none;
   background: #fafbf9;
   color: var(--pc-text);
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-size: 12px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  box-sizing: border-box;
 }
 
 .pc-input::placeholder {
@@ -364,109 +388,159 @@
 .pc-input-unit {
   position: absolute;
   top: 50%;
-  right: 15px;
+  right: 14px;
   color: var(--pc-gold);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .pc-input-wrap .pc-input {
-  padding-right: 48px;
+  padding-right: 45px;
 }
+
+/* MEASUREMENT NOTE */
 
 .pc-measurement-note {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  margin: 5px 0 27px;
+  gap: 8px;
+  margin: 0 0 22px;
   color: var(--pc-muted);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.7;
 }
 
 .pc-note-icon {
   color: var(--pc-gold);
-  font-size: 15px;
+  font-size: 14px;
 }
 
-/* =========================================================
-   AREA RESULT
-========================================================= */
+/* AREA CALCULATION */
 
 .pc-area-result {
-  padding: 24px;
+  padding: 19px 22px;
   border: 1px solid rgba(185, 149, 88, 0.25);
   border-radius: 10px;
-  background:
-    linear-gradient(
-      135deg,
-      #f9f7f0,
-      #f4f1e7
-    );
+  background: linear-gradient(135deg, #f9f7f0, #f4f1e7);
   text-align: center;
 }
 
 .pc-area-result-label {
   color: #8b7754;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 }
 
 .pc-area-result-value {
-  margin: 12px 0 7px;
+  margin: 8px 0 5px;
   color: var(--pc-green);
   font-family: "Playfair Display", serif;
-  font-size: 43px;
+  font-size: 37px;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.pc-area-result-value span {
+.pc-area-unit {
+  margin-left: 7px;
   font-family: "DM Sans", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .pc-area-formula {
   color: var(--pc-muted);
-  font-size: 12px;
+  font-size: 10px;
 }
 
-.pc-reset-button {
-  display: block;
-  margin: 20px auto 0;
-  padding: 9px 15px;
-  border: 1px solid #e2e6e0;
-  border-radius: 30px;
-  background: #ffffff;
-  color: var(--pc-muted);
+/* QUOTATION FORM HEADING */
+
+.pc-form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 30px 0 19px;
+  padding-top: 25px;
+  border-top: 1px solid #eceee9;
+}
+
+.pc-form-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pc-cream);
+  color: var(--pc-gold);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.pc-form-section-title {
+  margin: 0 0 4px;
+  color: var(--pc-green);
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.pc-form-section-subtitle {
+  margin: 0;
+  color: var(--pc-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* REQUIRED FIELDS */
+
+.pc-required-mark {
+  color: #c45c4b;
+  font-weight: 800;
+}
+
+.pc-required-info {
+  margin: 1px 0 0;
+  color: var(--pc-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.pc-field-hint {
+  margin-top: -2px;
+  color: var(--pc-muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* DROPDOWNS */
+
+.pc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-color: #fafbf9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b7754' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
   cursor: pointer;
-  transition: 0.3s ease;
 }
 
-.pc-reset-button:hover {
-  border-color: var(--pc-green);
-  background: var(--pc-green);
-  color: #ffffff;
+.pc-select:invalid {
+  color: #a5aca6;
 }
 
-/* =========================================================
-   PRICE SUMMARY
-========================================================= */
+/* SUMMARY PANEL */
 
-.pc-summary-card {
-  position: sticky;
-  top: 25px;
-  padding: 34px;
-  border-radius: 15px;
+.pc-unified-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px 27px;
   background: var(--pc-green);
   color: #ffffff;
-  box-shadow: 0 18px 45px rgba(18, 54, 43, 0.15);
 }
 
 .pc-summary-top .pc-eyebrow {
@@ -474,23 +548,23 @@
 }
 
 .pc-summary-title {
-  margin: 10px 0;
+  margin: 9px 0;
   color: #ffffff;
   font-family: "Playfair Display", serif;
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 500;
 }
 
 .pc-summary-product {
   margin: 0;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
 .pc-summary-divider {
   height: 1px;
-  margin: 25px 0;
+  margin: 21px 0;
   background: rgba(255, 255, 255, 0.17);
 }
 
@@ -498,77 +572,114 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 15px;
-  margin: 18px 0;
-  font-size: 12px;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 10px;
 }
 
-.pc-summary-row span {
+.pc-summary-row-label {
   color: rgba(255, 255, 255, 0.62);
 }
 
-.pc-summary-row strong {
-  max-width: 60%;
+.pc-summary-row-value {
+  max-width: 62%;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .pc-total-label {
   color: #d7bd8b;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 }
 
 .pc-total-value {
-  margin: 12px 0;
+  margin: 10px 0;
   color: #ffffff;
   font-family: "Playfair Display", serif;
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(27px, 3vw, 37px);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .pc-summary-note {
-  margin: 15px 0 24px;
+  margin: 8px 0 20px;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.8;
 }
 
-.pc-summary-button {
+/* SUBMIT BUTTON */
+
+.pc-submit-button {
   width: 100%;
-  min-height: 49px;
-  padding: 13px 18px;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px 14px;
   border: 1px solid var(--pc-gold);
   border-radius: 5px;
   background: var(--pc-gold);
   color: var(--pc-dark);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.3s ease;
 }
 
-.pc-summary-button:hover {
+.pc-submit-button:hover:not(:disabled) {
   border-color: #ffffff;
   background: #ffffff;
   transform: translateY(-3px);
 }
 
-/* =========================================================
-   PRODUCT DETAILS
-========================================================= */
+.pc-submit-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pc-reset-button {
+  display: block;
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.pc-reset-button:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.pc-form-footer {
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 9px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* PRODUCT DETAILS */
 
 .pc-details-section {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  gap: 50px;
-  padding: 80px 9%;
+  gap: 45px;
+  padding: 70px 9%;
   background: var(--pc-cream);
 }
 
@@ -577,7 +688,7 @@
 }
 
 .pc-details-highlight {
-  padding: 35px;
+  padding: 30px;
   border: 1px solid #e6e0d2;
   border-radius: 12px;
   background: #ffffff;
@@ -592,255 +703,96 @@
 
 .pc-highlight-mark {
   color: var(--pc-gold);
-  font-size: 35px;
+  font-size: 32px;
 }
 
 .pc-highlight-title {
-  margin: 12px 0;
+  margin: 10px 0;
   color: var(--pc-green);
   font-family: "Playfair Display", serif;
-  font-size: 23px;
+  font-size: 21px;
 }
 
 .pc-highlight-description {
   margin: 0;
   color: var(--pc-muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.9;
 }
 
-/* =========================================================
-   ENQUIRY SECTION
-========================================================= */
-
-.pc-enquiry-section {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: start;
-  gap: 65px;
-  padding: 90px 9%;
-  background: #ffffff;
-}
-
-.pc-enquiry-info {
-  position: sticky;
-  top: 35px;
-  padding-top: 25px;
-}
-
-.pc-enquiry-title {
-  margin: 18px 0;
-  color: var(--pc-green);
-  font-family: "Playfair Display", serif;
-  font-size: clamp(38px, 5vw, 57px);
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.pc-enquiry-description {
-  max-width: 410px;
-  margin: 0;
-  color: var(--pc-muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.pc-enquiry-product {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 35px;
-  padding: 19px;
-  border-left: 3px solid var(--pc-gold);
-  background: var(--pc-cream);
-}
-
-.pc-enquiry-product-label {
-  color: #9a8054;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.pc-enquiry-product strong {
-  color: var(--pc-green);
-  font-size: 14px;
-}
-
-/* =========================================================
-   FORM CARD
-========================================================= */
-
-.pc-enquiry-form-card {
-  padding: 38px;
-  border: 1px solid var(--pc-border);
-  border-radius: 13px;
-  background: #ffffff;
-  box-shadow: 0 15px 50px rgba(24, 53, 43, 0.07);
-}
-
-.pc-form-title {
-  margin: 0 0 8px;
-  color: var(--pc-green);
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-}
-
-.pc-form-description {
-  margin: 0 0 28px;
-  color: var(--pc-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.pc-form {
-  width: 100%;
-}
-
-.pc-textarea {
-  min-height: 105px;
-  resize: vertical;
-  line-height: 1.7;
-}
-
-.pc-enquiry-calculation {
-  margin: 10px 0 25px;
-  padding: 20px;
-  border: 1px solid #e9e6dc;
-  border-radius: 8px;
-  background: var(--pc-cream);
-}
-
-.pc-enquiry-calculation-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 15px;
-  margin: 12px 0;
-  font-size: 11px;
-}
-
-.pc-enquiry-calculation-row span {
-  color: var(--pc-muted);
-}
-
-.pc-enquiry-calculation-row strong {
-  max-width: 60%;
-  color: var(--pc-green);
-  font-size: 11px;
-  text-align: right;
-}
-
-.pc-submit-button {
-  width: 100%;
-  min-height: 52px;
-  padding: 14px 20px;
-  border: 1px solid var(--pc-green);
-  border-radius: 5px;
-  background: var(--pc-green);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.pc-submit-button:hover {
-  border-color: var(--pc-gold);
-  background: var(--pc-gold);
-  color: var(--pc-dark);
-  transform: translateY(-3px);
-}
-
-.pc-form-footer {
-  margin: 15px 0 0;
-  color: var(--pc-muted);
-  font-size: 10px;
-  line-height: 1.7;
-  text-align: center;
-}
-
-/* =========================================================
-   FINAL CTA
-========================================================= */
+/* FINAL CTA */
 
 .pc-final-cta {
   position: relative;
-  padding: 85px 20px;
+  padding: 75px 20px;
   overflow: hidden;
   background: var(--pc-dark);
   text-align: center;
   isolation: isolate;
 }
 
-.pc-final-cta::before {
+.pc-final-cta::before,
+.pc-final-cta::after {
   position: absolute;
-  top: -160px;
-  left: -100px;
   z-index: -1;
-  width: 380px;
-  height: 380px;
   border: 1px solid rgba(185, 149, 88, 0.18);
   border-radius: 50%;
   content: "";
+}
+
+.pc-final-cta::before {
+  top: -160px;
+  left: -100px;
+  width: 380px;
+  height: 380px;
 }
 
 .pc-final-cta::after {
-  position: absolute;
   right: -130px;
   bottom: -210px;
-  z-index: -1;
   width: 450px;
   height: 450px;
-  border: 1px solid rgba(185, 149, 88, 0.18);
-  border-radius: 50%;
-  content: "";
-}
-
-.pc-final-cta .pc-eyebrow {
-  color: #d2b47c;
 }
 
 .pc-final-title {
-  margin: 20px 0;
+  margin: 18px 0;
   color: #ffffff;
   font-family: "Playfair Display", serif;
-  font-size: clamp(38px, 5vw, 58px);
+  font-size: clamp(36px, 5vw, 55px);
   font-weight: 500;
   line-height: 1.15;
 }
 
 .pc-final-description {
   max-width: 530px;
-  margin: 0 auto 30px;
+  margin: 0 auto 27px;
   color: rgba(255, 255, 255, 0.68);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.9;
 }
 
-.pc-final-button {
-  min-height: 49px;
-  padding: 13px 25px;
+.pc-final-button,
+.pc-primary-button {
+  min-height: 46px;
+  padding: 12px 23px;
   border: 1px solid var(--pc-gold);
   border-radius: 4px;
   background: var(--pc-gold);
   color: var(--pc-dark);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.3s ease;
 }
 
-.pc-final-button:hover {
+.pc-final-button:hover,
+.pc-primary-button:hover {
   border-color: #ffffff;
   background: #ffffff;
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
-/* =========================================================
-   EMPTY STATE
-========================================================= */
+/* EMPTY STATE */
 
 .pc-empty-state {
   display: flex;
@@ -857,59 +809,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 75px;
-  height: 75px;
-  margin-bottom: 25px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 23px;
   border-radius: 50%;
   background: #ffffff;
   color: var(--pc-gold);
-  font-size: 35px;
+  font-size: 33px;
   box-shadow: 0 8px 25px rgba(20, 52, 41, 0.08);
 }
 
 .pc-empty-title {
-  margin: 15px 0;
+  margin: 14px 0;
   color: var(--pc-green);
   font-family: "Playfair Display", serif;
-  font-size: clamp(30px, 5vw, 45px);
+  font-size: clamp(29px, 5vw, 43px);
 }
 
 .pc-empty-description {
   max-width: 480px;
-  margin: 0 0 25px;
+  margin: 0 0 24px;
   color: var(--pc-muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.9;
 }
 
-.pc-primary-button {
-  min-height: 48px;
-  padding: 13px 23px;
-  border: 1px solid var(--pc-green);
-  border-radius: 5px;
-  background: var(--pc-green);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.pc-primary-button:hover {
-  border-color: var(--pc-gold);
-  background: var(--pc-gold);
-  color: var(--pc-dark);
-  transform: translateY(-3px);
-}
-
-/* =========================================================
-   ANIMATIONS
-========================================================= */
+/* ANIMATIONS */
 
 @keyframes pcFadeUp {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(22px);
   }
 
   to {
@@ -928,51 +858,44 @@
   }
 }
 
-/* =========================================================
-   TABLET RESPONSIVE
-========================================================= */
+/* TABLET */
 
-@media (max-width: 1000px) {
+@media (max-width: 950px) {
   .pc-hero {
-    min-height: 490px;
-    padding: 65px 6%;
+    min-height: 460px;
+    padding: 60px 6%;
   }
 
   .pc-intro,
-  .pc-calculator-section,
-  .pc-details-section,
-  .pc-enquiry-section {
+  .pc-details-section {
     padding-right: 6%;
     padding-left: 6%;
   }
 
-  .pc-calculator-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-    gap: 18px;
+  .pc-calculator-section {
+    padding-right: 5%;
+    padding-left: 5%;
   }
 
-  .pc-calculator-card,
-  .pc-summary-card {
-    padding: 26px;
+  .pc-unified-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
   }
 
-  .pc-enquiry-section {
-    gap: 35px;
-  }
-
-  .pc-enquiry-form-card {
+  .pc-unified-main {
     padding: 28px;
+  }
+
+  .pc-unified-summary {
+    padding: 28px 22px;
   }
 }
 
-/* =========================================================
-   MOBILE RESPONSIVE
-========================================================= */
+/* MOBILE */
 
 @media (max-width: 700px) {
   .pc-hero {
-    min-height: 460px;
-    padding: 45px 6%;
+    min-height: 420px;
+    padding: 42px 6%;
   }
 
   .pc-hero-overlay {
@@ -984,11 +907,11 @@
   }
 
   .pc-back-button {
-    margin-bottom: 40px;
+    margin-bottom: 35px;
   }
 
   .pc-hero-title {
-    font-size: clamp(36px, 10vw, 49px);
+    font-size: clamp(35px, 10vw, 48px);
   }
 
   .pc-hero-description {
@@ -996,168 +919,148 @@
   }
 
   .pc-hero-rate {
-    margin-top: 23px;
-    padding: 14px 19px;
+    margin-top: 21px;
+    padding: 13px 18px;
   }
 
   .pc-hero-rate-value {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .pc-intro {
     flex-direction: column;
     align-items: flex-start;
-    gap: 25px;
-    padding: 55px 6%;
+    gap: 22px;
+    padding: 48px 6%;
   }
 
   .pc-product-indicator {
     max-width: 100%;
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .pc-section-title {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .pc-calculator-section {
-    padding: 60px 5%;
+    padding: 52px 5%;
   }
 
   .pc-calculator-heading {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
-  .pc-calculator-layout {
+  .pc-unified-card {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 
-  .pc-calculator-card,
-  .pc-summary-card {
-    padding: 23px 19px;
+  .pc-unified-main {
+    padding: 24px 20px;
+  }
+
+  .pc-unified-summary {
+    padding: 25px 21px;
   }
 
   .pc-card-title {
-    font-size: 21px;
+    font-size: 20px;
   }
 
-  .pc-summary-card {
-    position: relative;
-    top: auto;
-  }
-
-  .pc-area-result-value {
-    font-size: 38px;
+  .pc-total-value {
+    font-size: 34px;
   }
 
   .pc-details-section {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 60px 6%;
+    gap: 25px;
+    padding: 52px 6%;
   }
 
   .pc-details-highlight {
-    padding: 28px 20px;
-  }
-
-  .pc-enquiry-section {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 60px 5%;
-  }
-
-  .pc-enquiry-info {
-    position: relative;
-    top: auto;
-    padding-top: 0;
-  }
-
-  .pc-enquiry-title {
-    font-size: 43px;
-  }
-
-  .pc-enquiry-form-card {
-    padding: 25px 19px;
-  }
-
-  .pc-form-title {
-    font-size: 25px;
+    padding: 26px 18px;
   }
 
   .pc-final-cta {
-    padding: 65px 6%;
+    padding: 60px 6%;
   }
 
   .pc-final-title {
-    font-size: 40px;
+    font-size: 38px;
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
+/* SMALL MOBILE */
 
-@media (max-width: 420px) {
-  .pc-dimension-fields {
+@media (max-width: 430px) {
+  .pc-dimension-fields,
+  .pc-customer-fields {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
+  .pc-field-full {
+    grid-column: auto;
+  }
+
   .pc-hero {
-    min-height: 430px;
+    min-height: 405px;
   }
 
   .pc-hero-title {
-    font-size: 35px;
+    font-size: 34px;
   }
 
-  .pc-calculator-card,
-  .pc-summary-card,
-  .pc-enquiry-form-card {
-    padding: 20px 15px;
+  .pc-unified-main,
+  .pc-unified-summary {
+    padding: 21px 16px;
   }
 
-  .pc-summary-row {
-    font-size: 11px;
-  }
-
-  .pc-summary-row strong {
-    font-size: 11px;
-  }
-
-  .pc-total-value {
-    font-size: 30px;
-  }
-
-  .pc-enquiry-calculation {
-    padding: 15px;
-  }
-
-  .pc-enquiry-calculation-row {
-    font-size: 10px;
-  }
-
-  .pc-enquiry-title {
-    font-size: 37px;
+  .pc-area-result-value {
+    font-size: 34px;
   }
 
   .pc-final-title {
-    font-size: 35px;
+    font-size: 34px;
   }
 }
 
-/* =========================================================
-   REDUCED MOTION ACCESSIBILITY
-========================================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-page *,
-  .pc-page *::before,
-  .pc-page *::after {
-    scroll-behavior: auto !important;
+  .pc-hero-image,
+  .pc-hero-content,
+  .pc-unified-card,
+  .pc-back-button,
+  .pc-submit-button,
+  .pc-reset-button,
+  .pc-details-highlight,
+  .pc-final-button,
+  .pc-primary-button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.pc-optional-text {
+  color: #888;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pc-textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 13px 15px;
+  font-family: inherit;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.pc-textarea:focus {
+  outline: none;
+  border-color: #b68a45;
+  box-shadow: 0 0 0 3px rgba(182, 138, 69, 0.12);
 }

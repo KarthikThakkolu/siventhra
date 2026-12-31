@@ -6,7 +6,9 @@ import {
   FaArrowRight,
   FaBars,
   FaTimes,
-  // FaLeaf
+  FaImages,
+  FaCalculator,
+  FaUserShield,
 } from "react-icons/fa";
 
 import "./Navbar.css";
@@ -15,19 +17,28 @@ import logo from "../assets/siventhra logo.jpeg";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [isWallpapersOpen, setIsWallpapersOpen] = useState(false);
 
   const closeMenu = () => {
     setIsMenuOpen(false);
     setIsProductsOpen(false);
+    setIsWallpapersOpen(false);
   };
 
   const toggleMenu = () => {
     setIsMenuOpen((previous) => !previous);
     setIsProductsOpen(false);
+    setIsWallpapersOpen(false);
   };
 
   const toggleProducts = () => {
     setIsProductsOpen((previous) => !previous);
+    setIsWallpapersOpen(false);
+  };
+
+  const toggleWallpapers = () => {
+    setIsWallpapersOpen((previous) => !previous);
+    setIsProductsOpen(false);
   };
 
   const navLinkClass = ({ isActive }) =>
@@ -35,19 +46,11 @@ const Navbar = () => {
 
   return (
     <div className="navbar-shell">
-
       <div className="navbar">
 
         {/* BRAND */}
-
         <div className="navbar-logo">
-
-          <Link
-            to="/"
-            className="logo-link"
-            onClick={closeMenu}
-          >
-
+          <Link to="/" className="logo-link" onClick={closeMenu}>
             <div className="logo-frame">
               <img
                 src={logo}
@@ -57,30 +60,20 @@ const Navbar = () => {
             </div>
 
             <div className="brand-content">
-
-              <div className="brand-name">
-                Siventhra
-              </div>
-
+              <div className="brand-name">Siventhra</div>
               <div className="brand-subtitle">
                 INTERIOR & DECORS
               </div>
-
             </div>
-
           </Link>
-
         </div>
 
-
-        {/* DESKTOP / MOBILE NAVIGATION */}
-
+        {/* NAVIGATION */}
         <div className={`navbar-menu ${isMenuOpen ? "active" : ""}`}>
-
           <div className="navbar-links">
 
+            {/* HOME */}
             <div className="navbar-item">
-
               <NavLink
                 to="/"
                 end
@@ -89,87 +82,164 @@ const Navbar = () => {
               >
                 Home
               </NavLink>
-
             </div>
 
-
             {/* PRODUCTS DROPDOWN */}
-
             <div
               className={`navbar-item services-item ${
                 isProductsOpen ? "services-open" : ""
               }`}
             >
-
               <button
                 type="button"
                 className="services-button"
                 onClick={toggleProducts}
                 aria-expanded={isProductsOpen}
               >
-
                 <span>Products</span>
-
                 <FaChevronDown className="services-arrow" />
-
               </button>
-
 
               <div
                 className={`dropdown-menu ${
                   isProductsOpen ? "show" : ""
                 }`}
               >
-
                 <div className="dropdown-heading">
                   EXPLORE OUR PRODUCTS
                 </div>
 
                 <Link
-                  to="/services/ss-automation"
+                  to="/Pages/CurtainExplorer"
                   className="dropdown-link"
                   onClick={closeMenu}
                 >
-                  <span>SS Automation</span>
+                  <span>Curtains</span>
                   <FaArrowRight />
                 </Link>
 
                 <Link
-                  to="/services/floor-designers"
+                  to="/Pages/BlindsPage"
                   className="dropdown-link"
                   onClick={closeMenu}
                 >
-                  <span>Floor Designers</span>
+                  <span>Blinds</span>
                   <FaArrowRight />
                 </Link>
 
                 <Link
-                  to="/services/the-best"
+                  to="/Pages/Wallpapers"
                   className="dropdown-link"
                   onClick={closeMenu}
                 >
-                  <span>The Best</span>
+                  <span>Wallpapers</span>
                   <FaArrowRight />
                 </Link>
 
                 <Link
-                  to="/services/pest-control"
+                  to="/Pages/MosquitoMesh"
                   className="dropdown-link"
                   onClick={closeMenu}
                 >
-                  <span>Pest Control</span>
+                  <span>Mosquito Meshes</span>
                   <FaArrowRight />
                 </Link>
 
+                <Link
+                  to="/Pages/CeilingHangers"
+                  className="dropdown-link"
+                  onClick={closeMenu}
+                >
+                  <span>ceiling hangers</span>
+                  <FaArrowRight />
+                </Link>
+
+                <Link
+                  to="/Pages/Flooring"
+                  className="dropdown-link"
+                  onClick={closeMenu}
+                >
+                  <span>Flooring</span>
+                  <FaArrowRight />
+                </Link>
               </div>
-
             </div>
 
+            {/* WALLPAPERS DROPDOWN */}
+            <div
+              className={`navbar-item services-item wallpaper-nav-item ${
+                isWallpapersOpen ? "services-open" : ""
+              }`}
+            >
+              <button
+                type="button"
+                className="services-button"
+                onClick={toggleWallpapers}
+                aria-expanded={isWallpapersOpen}
+              >
+                <span>Wallpapers</span>
+                <FaChevronDown className="services-arrow" />
+              </button>
+
+              <div
+                className={`dropdown-menu wallpaper-dropdown ${
+                  isWallpapersOpen ? "show" : ""
+                }`}
+              >
+                <div className="dropdown-heading">
+                  WALLPAPER COLLECTIONS
+                </div>
+
+                <Link
+                  to="/Pages/Wallpapers"
+                  className="dropdown-link"
+                  onClick={closeMenu}
+                >
+                  <FaImages />
+                  <span>Wallpaper Home</span>
+                  <FaArrowRight />
+                </Link>
+
+                <Link
+                  to="/Pages/WallpaperCatalogue"
+                  className="dropdown-link"
+                  onClick={closeMenu}
+                >
+                  <FaImages />
+                  <span>Explore PDF Catalogues</span>
+                  <FaArrowRight />
+                </Link>
+
+                <Link
+                  to="/Pages/WallpaperQuotation"
+                  className="dropdown-link"
+                  onClick={closeMenu}
+                >
+                  <FaCalculator />
+                  <span>My Wallpaper Quotation</span>
+                  <FaArrowRight />
+                </Link>
+
+                <div className="dropdown-divider"></div>
+
+                <div className="dropdown-heading">
+                  ADMINISTRATION
+                </div>
+
+                <Link
+                  to="/Pages/WallpaperAdminLogin"
+                  className="dropdown-link wallpaper-admin-link"
+                  onClick={closeMenu}
+                >
+                  <FaUserShield />
+                  <span>Admin Login</span>
+                  <FaArrowRight />
+                </Link>
+              </div>
+            </div>
 
             {/* ABOUT */}
-
             <div className="navbar-item">
-
               <NavLink
                 to="/about"
                 className={navLinkClass}
@@ -177,67 +247,48 @@ const Navbar = () => {
               >
                 About
               </NavLink>
-
             </div>
 
-
             {/* FEEDBACK */}
-
             <div className="navbar-item">
-
               <NavLink
-                to="/feedback"
+                to="/Feedback"
                 className={navLinkClass}
                 onClick={closeMenu}
               >
                 Feedback
               </NavLink>
-
             </div>
 
-
             {/* CONTACT */}
-
             <div className="navbar-item">
-
               <NavLink
-                to="/Contact"
+                to="/contact"
                 className={navLinkClass}
                 onClick={closeMenu}
               >
                 Contact
               </NavLink>
-
             </div>
 
           </div>
 
-
           {/* ORDER REQUEST */}
-
           <div className="navbar-action">
-
             <Link
               to="/orderrequest"
               className="order-link"
               onClick={closeMenu}
             >
-
               <span>Order Request</span>
-
               <span className="order-link-icon">
                 <FaArrowRight />
               </span>
-
             </Link>
-
           </div>
-
         </div>
 
-
         {/* MOBILE MENU BUTTON */}
-
         <button
           type="button"
           className={`menu-toggle ${isMenuOpen ? "active" : ""}`}
@@ -245,17 +296,12 @@ const Navbar = () => {
           aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isMenuOpen}
         >
-
           {isMenuOpen ? <FaTimes /> : <FaBars />}
-
         </button>
 
       </div>
 
-      {/* DECORATIVE BOTTOM LINE */}
-
       <div className="navbar-bottom-line"></div>
-
     </div>
   );
 };

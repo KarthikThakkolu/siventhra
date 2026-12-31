@@ -6,118 +6,126 @@ const mongoose = require("mongoose");
 const http = require("http");
 const WebSocket = require("ws");
 const path = require("path");
+const bcrypt = require("bcryptjs");
+const helmet = require("helmet");
 
-// ROUTES
-const feedbackRoutes = require("./routers/feedback");
-// const orderRoutes = require("./routers/orderRoutes");
-
-// ENVIRONMENT VARIABLES
 dotenv.config();
 
-// EXPRESS APP
-const app = express();
+const connectDB = require("./config/db");
+const Admin = require("./models/Admin");
 
-// PORT
+const feedbackRoutes = require("./routers/feedback");
+const adminRoutes = require("./routers/adminRoutes");
+const wallpaperRoutes = require("./routers/wallpaperRoutes");
+const quotationRoutes = require("./routers/quotationRoutes");
+
+const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "http://localhost:3000",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true }));
+
 app.use(
-    cors({
-        origin: process.env.FRONTEND_URL || "http://localhost:3000",
-        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization"]
-    })
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
 );
 
-// BODY PARSERS
-app.use(express.json({ limit: "10kb" }));
-
-app.use(
-    express.urlencoded({
-        extended: true
-    })
-);
-
-// STATIC UPLOADS
-app.use(
-    "/uploads",
-    express.static(path.join(__dirname, "uploads"))
-);
-
-// ROOT ROUTE
 app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Siventhra Interior & Decors backend is running successfully."
-    });
+  res.json({
+    success: true,
+    message: "Siventhra backend is running"
+  });
 });
 
-// FEEDBACK API
+// Existing feedback API
 app.use("/api/feedback", feedbackRoutes);
 
-// CURTAIN ORDER API
-// app.use("/api/orders", orderRoutes);
+// Admin API
+app.use("/api/admin", adminRoutes);
 
-// HTTP SERVER
+// Wallpaper catalogue API
+app.use("/api/wallpapers", wallpaperRoutes);
+
+// Wallpaper quotation API
+app.use("/api/wallpaper-quotations", quotationRoutes);
+
+// Error handler
+app.use((error, req, res, next) => {
+  console.error(error);
+
+  res.status(error.status || 400).json({
+    success: false,
+    message: error.message || "Something went wrong"
+  });
+});
+
 const server = http.createServer(app);
 
-// WEBSOCKET SERVER
 const wss = new WebSocket.Server({
-    server,
-    path: "/ws"
+  server,
+  path: "/ws"
 });
 
 wss.on("connection", (socket) => {
+  socket.send(JSON.stringify({
+    message: "WebSocket connected successfully"
+  }));
 
-    console.log("WebSocket client connected");
-
-    socket.send(
-        JSON.stringify({
-            message: "WebSocket connected successfully"
-        })
-    );
-
-    socket.on("close", () => {
-        console.log("WebSocket client disconnected");
-    });
-
-    socket.on("error", (error) => {
-        console.error("WebSocket error:", error);
-    });
+  socket.on("error", (error) => {
+    console.error("WebSocket error:", error);
+  });
 });
 
-// DATABASE CONNECTION AND SERVER START
-const startServer = async () => {
+// Create the first admin account from environment variables.
+// No public admin registration endpoint is provided.
+const createInitialAdmin = async () => {
+  const username = process.env.ADMIN_USERNAME;
+  const password = process.env.ADMIN_PASSWORD;
 
-    try {
+  if (!username || !password) {
+    throw new Error("ADMIN_USERNAME and ADMIN_PASSWORD are required");
+  }
 
-        // CONNECT MONGODB
-        await mongoose.connect(process.env.MONGO_URI);
+  const existingAdmin = await Admin.findOne({ username });
 
-        console.log("MongoDB connected successfully");
+  if (!existingAdmin) {
+    const hashedPassword = await bcrypt.hash(password, 12);
 
-        // START SERVER
-        server.listen(PORT, () => {
+    await Admin.create({
+      username,
+      password: hashedPassword
+    });
 
-            console.log(`Server running on http://localhost:${PORT}`);
-
-            console.log(`Feedback API: http://localhost:${PORT}/api/feedback`);
-
-            console.log(`Curtain Order API: http://localhost:${PORT}/api/orders`);
-
-            console.log(`WebSocket: ws://localhost:${PORT}/ws`);
-
-        });
-
-    } catch (error) {
-
-        console.error("Server startup failed:");
-        console.error(error);
-
-        process.exit(1);
-
-    }
+    console.log("Initial admin account created");
+  }
 };
 
-// START APPLICATION
+const startServer = async () => {
+  try {
+    await connectDB();
+    await createInitialAdmin();
+
+    server.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+      console.log(`Wallpaper API: http://localhost:${PORT}/api/wallpapers`);
+      console.log(`Admin API: http://localhost:${PORT}/api/admin`);
+      console.log(`Quotation API: http://localhost:${PORT}/api/wallpaper-quotations`);
+      console.log(`WebSocket: ws://localhost:${PORT}/ws`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+};
+
 startServer();

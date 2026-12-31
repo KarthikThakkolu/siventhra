@@ -1,0 +1,930 @@
+/* 
+/* ==========================================
+   SIVENTHRA WALLPAPER SYSTEM
+   PREMIUM RESPONSIVE DESIGN
+========================================== */
+
+.wp-system-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 6%;
+  background: #f8f7f3;
+  color: #263b32;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.wp-system-page .wp-admin-header,
+.wp-system-page .wp-admin-form-section,
+.wp-system-page .wp-admin-list-section,
+.wp-system-page .wp-catalogue-hero,
+.wp-system-page .wp-category-section,
+.wp-system-page .wp-catalogue-browser,
+.wp-system-page .wp-pdf-section,
+.wp-system-page .wp-quotation-section,
+.wp-system-page .wp-selected-design-card,
+.wp-system-page .wp-quotation-summary,
+.wp-system-page .wp-customer-form,
+.wp-system-page .wp-admin-catalogue-card {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+.wp-system-page .wp-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #a98448;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.wp-system-page .wp-main-title {
+  margin: 0 0 15px;
+  color: #263b32;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wp-system-page .wp-section-title {
+  margin: 0 0 12px;
+  color: #263b32;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wp-system-page .wp-subtitle {
+  max-width: 720px;
+  margin: 0;
+  color: #747a73;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.wp-system-page .wp-muted-text {
+  margin: 7px 0;
+  color: #7c827b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.wp-system-page .wp-section-heading {
+  margin-bottom: 27px;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.wp-system-page .wp-catalogue-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 45px;
+  padding: 65px 25px;
+  border: 1px solid rgba(169, 132, 72, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #263b32, #182b23);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.wp-system-page .wp-catalogue-hero .wp-eyebrow {
+  color: #d7b77e;
+}
+
+.wp-system-page .wp-catalogue-hero .wp-main-title {
+  color: #ffffff;
+}
+
+.wp-system-page .wp-catalogue-hero .wp-subtitle {
+  margin: 0 auto;
+  color: #e0e5df;
+}
+
+.wp-system-page .wp-coverage-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1d6a2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wp-system-page .wp-coverage-icon {
+  color: #e9c98d;
+  font-size: 18px;
+}
+
+/* ==========================================
+   COMMON SECTIONS
+========================================== */
+
+.wp-system-page .wp-category-section,
+.wp-system-page .wp-catalogue-browser,
+.wp-system-page .wp-pdf-section,
+.wp-system-page .wp-quotation-section {
+  margin-bottom: 35px;
+  padding: 32px;
+  border: 1px solid #e9e5dc;
+  border-radius: 16px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   CATEGORY FILTERS
+========================================== */
+
+.wp-system-page .wp-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.wp-system-page .wp-category-button {
+  min-height: 42px;
+  padding: 11px 19px;
+  border: 1px solid #e2dfd5;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #59665d;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-category-button:hover,
+.wp-system-page .wp-category-button.wp-category-active {
+  border-color: #263b32;
+  background: #263b32;
+  color: #ffffff;
+}
+
+/* ==========================================
+   CATALOGUE LIST
+========================================== */
+
+.wp-system-page .wp-catalogue-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.wp-system-page .wp-catalogue-option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid #e7e4dc;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-catalogue-option:hover,
+.wp-system-page .wp-catalogue-option.wp-catalogue-option-active {
+  border-color: #a98448;
+  background: #fbf8f0;
+  box-shadow: 0 8px 22px rgba(169, 132, 72, 0.12);
+  transform: translateY(-3px);
+}
+
+.wp-system-page .wp-catalogue-option-name {
+  color: #263b32;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.wp-system-page .wp-catalogue-option-category {
+  color: #92958e;
+  font-size: 11px;
+}
+
+.wp-system-page .wp-catalogue-option-price {
+  color: #98743b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   PDF HEADING
+========================================== */
+
+.wp-system-page .wp-pdf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.wp-system-page .wp-pdf-price {
+  display: flex;
+  min-width: 140px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 17px 22px;
+  border: 1px solid #eee5d3;
+  border-radius: 10px;
+  background: #fbf8f0;
+}
+
+.wp-system-page .wp-pdf-price strong {
+  color: #98743b;
+  font-size: 24px;
+}
+
+/* ==========================================
+   PDF VIEWER
+========================================== */
+
+.wp-system-page .wp-pdf-viewer {
+  width: 100%;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #ebe8df;
+  border-radius: 12px;
+  background: #faf9f6;
+  box-sizing: border-box;
+}
+
+.wp-system-page .wp-pdf-page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+}
+
+.wp-system-page .wp-pdf-page-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid #e7e4dc;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-pdf-page-card:hover {
+  border-color: #a98448;
+  box-shadow: 0 7px 20px rgba(38, 59, 50, 0.09);
+  transform: translateY(-4px);
+}
+
+.wp-system-page .wp-pdf-page-card.wp-pdf-page-selected {
+  border: 2px solid #a98448;
+  background: #fbf7ed;
+  box-shadow: 0 5px 18px rgba(169, 132, 72, 0.12);
+}
+
+.wp-system-page .wp-pdf-page-preview {
+  display: flex;
+  width: 100%;
+  min-height: 160px;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: #f1f0eb;
+}
+
+.wp-system-page .wp-pdf-page-preview .react-pdf__Page {
+  width: 100%;
+  max-width: 100%;
+}
+
+.wp-system-page .wp-pdf-page-preview .react-pdf__Page__canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+}
+
+.wp-system-page .wp-pdf-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding-top: 13px;
+  color: #263b32;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wp-system-page .wp-selection-indicator {
+  color: #98743b;
+  font-size: 10px;
+}
+
+.wp-system-page .wp-pdf-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eae6dd;
+}
+
+/* ==========================================
+   SELECTED DESIGNS
+========================================== */
+
+.wp-system-page .wp-selected-design-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wp-system-page .wp-selected-design-card {
+  padding: 25px;
+  border: 1px solid #e8e4db;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: box-shadow 0.25s ease;
+}
+
+.wp-system-page .wp-selected-design-card:hover {
+  box-shadow: 0 7px 20px rgba(38, 59, 50, 0.06);
+}
+
+.wp-system-page .wp-selected-design-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 23px;
+}
+
+.wp-system-page .wp-category-badge {
+  display: inline-flex;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #f2eee4;
+  color: #8c6d38;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wp-system-page .wp-card-title {
+  margin: 10px 0;
+  color: #263b32;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.wp-system-page .wp-remove-button {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #f7e9e6;
+  color: #a73c32;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wp-system-page .wp-remove-button:hover {
+  background: #a73c32;
+  color: #ffffff;
+}
+
+/* ==========================================
+   MEASUREMENTS
+========================================== */
+
+.wp-system-page .wp-measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wp-system-page .wp-form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wp-system-page .wp-form-label {
+  color: #37483e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wp-system-page .wp-form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #deded5;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #263b32;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.wp-system-page .wp-form-input:focus {
+  border-color: #a98448;
+  box-shadow: 0 0 0 3px rgba(169, 132, 72, 0.12);
+}
+
+/* ==========================================
+   DESIGN CALCULATION
+========================================== */
+
+.wp-system-page .wp-design-calculation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeae2;
+}
+
+.wp-system-page .wp-calculation-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wp-system-page .wp-calculation-item span {
+  color: #858a82;
+  font-size: 11px;
+}
+
+.wp-system-page .wp-calculation-item strong {
+  color: #263b32;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.wp-system-page .wp-calculation-total strong {
+  color: #98743b;
+}
+
+/* ==========================================
+   QUOTATION SUMMARY
+========================================== */
+
+.wp-system-page .wp-quotation-summary {
+  margin-top: 30px;
+  padding: 30px;
+  border: 1px solid rgba(169, 132, 72, 0.2);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #263b32, #182b23);
+  color: #ffffff;
+}
+
+.wp-system-page .wp-summary-heading .wp-section-title {
+  color: #ffffff;
+}
+
+.wp-system-page .wp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.wp-system-page .wp-summary-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.wp-system-page .wp-summary-item span {
+  color: #d1d8d0;
+  font-size: 11px;
+}
+
+.wp-system-page .wp-summary-item strong {
+  color: #ffffff;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.wp-system-page .wp-summary-grand-total strong {
+  color: #f1d6a2;
+  font-size: 24px;
+}
+
+.wp-system-page .wp-calculation-note {
+  margin: 22px 0 0;
+  color: #d1d8d0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   CUSTOMER FORM
+========================================== */
+
+.wp-system-page .wp-customer-form {
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid #e9e5dc;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.wp-system-page .wp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wp-system-page .wp-primary-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #263b32;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-primary-button:hover:not(:disabled) {
+  background: #a98448;
+  transform: translateY(-2px);
+}
+
+.wp-system-page .wp-primary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wp-system-page .wp-submit-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.wp-system-page .wp-form-footnote {
+  margin-top: 13px;
+  color: #92958e;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.wp-system-page .wp-success-message,
+.wp-system-page .wp-error-message {
+  padding: 13px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.wp-system-page .wp-success-message {
+  background: #eaf5eb;
+  color: #276438;
+}
+
+.wp-system-page .wp-error-message {
+  background: #faeae8;
+  color: #a73c32;
+}
+
+/* ==========================================
+   EMPTY AND LOADING STATES
+========================================== */
+
+.wp-system-page .wp-empty-state,
+.wp-system-page .wp-loading-state {
+  padding: 45px 20px;
+  border: 1px dashed #dcd8cc;
+  border-radius: 12px;
+  background: #fbfaf7;
+  color: #777f75;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.wp-system-page .wp-empty-icon {
+  display: block;
+  margin-bottom: 10px;
+  color: #a98448;
+  font-size: 35px;
+}
+
+/* ==========================================
+   ADMIN ELEMENTS
+========================================== */
+
+.wp-system-page .wp-admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.wp-system-page .wp-admin-heading {
+  max-width: 750px;
+}
+
+.wp-system-page .wp-admin-form-section,
+.wp-system-page .wp-admin-list-section {
+  margin-bottom: 45px;
+  padding: 32px;
+  border: 1px solid #e9e5dc;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.wp-system-page .wp-admin-form {
+  width: 100%;
+}
+
+.wp-system-page .wp-full-width {
+  grid-column: 1 / -1;
+}
+
+.wp-system-page .wp-form-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.wp-system-page .wp-file-input {
+  padding: 10px;
+}
+
+.wp-system-page .wp-secondary-button,
+.wp-system-page .wp-danger-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-secondary-button {
+  background: #ede9df;
+  color: #263b32;
+}
+
+.wp-system-page .wp-secondary-button:hover {
+  background: #dfd5c2;
+}
+
+.wp-system-page .wp-danger-button {
+  width: 100%;
+  margin-top: 15px;
+  background: #f8e9e7;
+  color: #a73c32;
+}
+
+.wp-system-page .wp-danger-button:hover {
+  background: #a73c32;
+  color: #ffffff;
+}
+
+.wp-system-page .wp-admin-catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wp-system-page .wp-admin-catalogue-card {
+  padding: 23px;
+  border: 1px solid #e9e5dc;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.wp-system-page .wp-admin-catalogue-card:hover {
+  box-shadow: 0 10px 25px rgba(35, 50, 40, 0.08);
+  transform: translateY(-4px);
+}
+
+.wp-system-page .wp-catalogue-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.wp-system-page .wp-pdf-label {
+  color: #a73c32;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wp-system-page .wp-price-display {
+  margin-top: 18px;
+  color: #263b32;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.wp-system-page .wp-price-unit {
+  color: #83877f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.wp-system-page .wp-file-name {
+  color: #92958e;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ACCESSIBILITY AND INTERACTION
+========================================== */
+
+.wp-system-page .wp-category-button:focus-visible,
+.wp-system-page .wp-catalogue-option:focus-visible,
+.wp-system-page .wp-pdf-page-card:focus-visible,
+.wp-system-page .wp-primary-button:focus-visible,
+.wp-system-page .wp-remove-button:focus-visible {
+  outline: 3px solid rgba(169, 132, 72, 0.45);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+  .wp-system-page .wp-admin-catalogue-grid,
+  .wp-system-page .wp-catalogue-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-system-page .wp-pdf-page-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wp-system-page .wp-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+  .wp-system-page {
+    padding: 25px 13px;
+  }
+
+  .wp-system-page .wp-catalogue-hero {
+    padding: 40px 17px;
+    margin-bottom: 25px;
+  }
+
+  .wp-system-page .wp-category-section,
+  .wp-system-page .wp-catalogue-browser,
+  .wp-system-page .wp-pdf-section,
+  .wp-system-page .wp-quotation-section,
+  .wp-system-page .wp-admin-form-section,
+  .wp-system-page .wp-admin-list-section {
+    padding: 20px 15px;
+    margin-bottom: 24px;
+  }
+
+  .wp-system-page .wp-admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wp-system-page .wp-form-grid,
+  .wp-system-page .wp-measurement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-system-page .wp-admin-catalogue-grid,
+  .wp-system-page .wp-catalogue-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-system-page .wp-pdf-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .wp-system-page .wp-pdf-viewer {
+    padding: 10px;
+  }
+
+  .wp-system-page .wp-pdf-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wp-system-page .wp-pdf-price {
+    align-items: flex-start;
+  }
+
+  .wp-system-page .wp-selected-design-heading {
+    flex-direction: column;
+  }
+
+  .wp-system-page .wp-design-calculation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-system-page .wp-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-system-page .wp-quotation-summary,
+  .wp-system-page .wp-customer-form {
+    padding: 20px 15px;
+  }
+
+  .wp-system-page .wp-pdf-pagination {
+    flex-direction: column;
+  }
+
+  .wp-system-page .wp-coverage-note {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .wp-system-page .wp-pdf-page-grid,
+  .wp-system-page .wp-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-system-page .wp-design-calculation {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wp-system-page .wp-main-title {
+    font-size: 28px;
+  }
+
+  .wp-system-page .wp-quotation-summary {
+    padding: 17px 12px;
+  }
+} 
