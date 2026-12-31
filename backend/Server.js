@@ -20,54 +20,208 @@ const wallpaperRoutes = require("./routers/wallpaperRoutes");
 const quotationRoutes = require("./routers/quotationRoutes");
 
 const app = express();
+
 const PORT = process.env.PORT || 5000;
 
-app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
-}));
+/* =========================================================
+   FRONTEND CORS CONFIGURATION
+========================================================= */
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+// Add your production Netlify URL in FRONTEND_URL.
+// Multiple frontend URLs can be separated by commas.
 
-app.use(express.json({ limit: "2mb" }));
-app.use(express.urlencoded({ extended: true }));
+const frontendOrigins = (
+  process.env.FRONTEND_URL ||
+  (process.env.NODE_ENV === "production"
+    ? ""
+    : "http://localhost:3000")
+)
+  .split(",")
+  .map((url) => url.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow server-to-server requests without an Origin header.
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (frontendOrigins.includes(origin.replace(/\/+$/, ""))) {
+      return callback(null, true);
+    }
+
+    console.error("Blocked CORS origin:", origin);
+
+    return callback(
+      new Error(`Origin not allowed by CORS: ${origin}`)
+    );
+  },
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization"
+  ],
+
+  exposedHeaders: [
+    "Content-Length",
+    "Content-Range",
+    "Accept-Ranges"
+  ],
+
+  credentials: false,
+
+  optionsSuccessStatus: 204
+};
+
+/* =========================================================
+   SECURITY AND MIDDLEWARE
+========================================================= */
+
+// CORS must run before other middleware.
+app.use(cors(corsOptions));
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: {
+      policy: "cross-origin"
+    }
+  })
+);
+
+app.use(
+  express.json({
+    limit: "2mb"
+  })
+);
+
+app.use(
+  express.urlencoded({
+    extended: true
+  })
+);
+
+/* =========================================================
+   STATIC PDF AND IMAGE FILES
+========================================================= */
+
+const uploadsDirectory = path.join(
+  __dirname,
+  "uploads"
+);
 
 app.use(
   "/uploads",
-  express.static(path.join(__dirname, "uploads"))
+  express.static(uploadsDirectory, {
+    dotfiles: "deny",
+    index: false,
+    setHeaders: (res, filePath) => {
+      if (filePath.toLowerCase().endsWith(".pdf")) {
+        res.setHeader(
+          "Content-Type",
+          "application/pdf"
+        );
+
+        res.setHeader(
+          "Content-Disposition",
+          "inline"
+        );
+
+        res.setHeader(
+          "Access-Control-Allow-Origin",
+          "*"
+        );
+
+        res.setHeader(
+          "Cross-Origin-Resource-Policy",
+          "cross-origin"
+        );
+      }
+    }
+  })
 );
 
+/* =========================================================
+   BACKEND HEALTH CHECK
+========================================================= */
+
 app.get("/", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
-    message: "Siventhra backend is running"
+    message: "Siventhra backend is running",
+    environment: process.env.NODE_ENV || "development"
   });
 });
 
-// Existing feedback API
-app.use("/api/feedback", feedbackRoutes);
+/* =========================================================
+   API ROUTES
+========================================================= */
 
-// Admin API
-app.use("/api/admin", adminRoutes);
+// Feedback
+app.use(
+  "/api/feedback",
+  feedbackRoutes
+);
 
-// Wallpaper catalogue API
-app.use("/api/wallpapers", wallpaperRoutes);
+// Admin
+app.use(
+  "/api/admin",
+  adminRoutes
+);
 
-// Wallpaper quotation API
-app.use("/api/wallpaper-quotations", quotationRoutes);
+// Wallpaper catalogues
+app.use(
+  "/api/wallpapers",
+  wallpaperRoutes
+);
 
-// Error handler
+// Wallpaper quotations
+app.use(
+  "/api/wallpaper-quotations",
+  quotationRoutes
+);
+
+/* =========================================================
+   404 HANDLER
+========================================================= */
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API endpoint not found",
+    path: req.originalUrl
+  });
+});
+
+/* =========================================================
+   ERROR HANDLER
+========================================================= */
+
 app.use((error, req, res, next) => {
-  console.error(error);
+  console.error("Backend error:", error);
 
-  res.status(error.status || 400).json({
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  res.status(error.status || 500).json({
     success: false,
     message: error.message || "Something went wrong"
   });
 });
+
+/* =========================================================
+   HTTP SERVER AND WEBSOCKET
+========================================================= */
 
 const server = http.createServer(app);
 
@@ -77,29 +231,46 @@ const wss = new WebSocket.Server({
 });
 
 wss.on("connection", (socket) => {
-  socket.send(JSON.stringify({
-    message: "WebSocket connected successfully"
-  }));
+  console.log("WebSocket client connected");
+
+  socket.send(
+    JSON.stringify({
+      message: "WebSocket connected successfully"
+    })
+  );
 
   socket.on("error", (error) => {
     console.error("WebSocket error:", error);
   });
+
+  socket.on("close", () => {
+    console.log("WebSocket client disconnected");
+  });
 });
 
-// Create the first admin account from environment variables.
-// No public admin registration endpoint is provided.
+/* =========================================================
+   INITIAL ADMIN ACCOUNT
+========================================================= */
+
 const createInitialAdmin = async () => {
   const username = process.env.ADMIN_USERNAME;
   const password = process.env.ADMIN_PASSWORD;
 
   if (!username || !password) {
-    throw new Error("ADMIN_USERNAME and ADMIN_PASSWORD are required");
+    throw new Error(
+      "ADMIN_USERNAME and ADMIN_PASSWORD are required"
+    );
   }
 
-  const existingAdmin = await Admin.findOne({ username });
+  const existingAdmin = await Admin.findOne({
+    username
+  });
 
   if (!existingAdmin) {
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const hashedPassword = await bcrypt.hash(
+      password,
+      12
+    );
 
     await Admin.create({
       username,
@@ -107,23 +278,53 @@ const createInitialAdmin = async () => {
     });
 
     console.log("Initial admin account created");
+  } else {
+    console.log("Admin account already exists");
   }
 };
+
+/* =========================================================
+   START SERVER
+========================================================= */
 
 const startServer = async () => {
   try {
     await connectDB();
+
     await createInitialAdmin();
 
-    server.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-      console.log(`Wallpaper API: http://localhost:${PORT}/api/wallpapers`);
-      console.log(`Admin API: http://localhost:${PORT}/api/admin`);
-      console.log(`Quotation API: http://localhost:${PORT}/api/wallpaper-quotations`);
-      console.log(`WebSocket: ws://localhost:${PORT}/ws`);
+    server.listen(PORT, "0.0.0.0", () => {
+      console.log(
+        `Siventhra backend listening on port ${PORT}`
+      );
+
+      console.log(
+        "Allowed frontend origins:",
+        frontendOrigins
+      );
+
+      console.log(
+        "Wallpaper API: /api/wallpapers"
+      );
+
+      console.log(
+        "Quotation API: /api/wallpaper-quotations"
+      );
+
+      console.log(
+        "PDF storage: /uploads"
+      );
+
+      console.log(
+        "WebSocket: /ws"
+      );
     });
   } catch (error) {
-    console.error("Server startup failed:", error);
+    console.error(
+      "Server startup failed:",
+      error
+    );
+
     process.exit(1);
   }
 };
