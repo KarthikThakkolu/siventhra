@@ -1,8 +1,6 @@
-
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Document, Page, pdfjs } from "react-pdf";
-
 
 import {
   getWallpapers,
@@ -19,25 +17,14 @@ pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.
 const ROLL_COVERAGE = 50;
 const WHATSAPP_NUMBER = "6383431936";
 
-// Convert category names into a comparable format.
-// Example: "Texture Wallpapers" becomes "texturewallpapers".
-const normalizeCategory = (value) => {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
-};
+const normalizeCategory = (value) =>
+  String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-// Match homepage category names with database category names.
 const findMatchingCategory = (catalogues, requestedCategory) => {
-  if (!requestedCategory || requestedCategory === "All") {
-    return "All";
-  }
+  if (!requestedCategory || requestedCategory === "All") return "All";
 
   const requested = normalizeCategory(requestedCategory);
-
-  if (!requested) {
-    return "All";
-  }
+  if (!requested) return "All";
 
   const matchingCatalogue = catalogues.find((item) => {
     const actual = normalizeCategory(item.category || "Other");
@@ -65,7 +52,6 @@ const WallpaperCatalogue = () => {
   const [activeCatalogueId, setActiveCatalogueId] = useState("");
 
   const [numPages, setNumPages] = useState(0);
-  const [pageNumber, setPageNumber] = useState(1);
   const [pdfLoading, setPdfLoading] = useState(false);
   const [pdfError, setPdfError] = useState("");
 
@@ -78,7 +64,7 @@ const WallpaperCatalogue = () => {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  // Load catalogues from the backend.
+  // Load catalogues.
   useEffect(() => {
     const loadCatalogues = async () => {
       try {
@@ -86,10 +72,7 @@ const WallpaperCatalogue = () => {
         setError("");
 
         const data = await getWallpapers();
-
-        const validCatalogues = Array.isArray(data) ? data : [];
-
-        setCatalogues(validCatalogues);
+        setCatalogues(Array.isArray(data) ? data : []);
       } catch (err) {
         setError(
           err.message || "Unable to load wallpaper catalogues."
@@ -102,12 +85,9 @@ const WallpaperCatalogue = () => {
     loadCatalogues();
   }, []);
 
-  // Automatically select the category received from the homepage URL.
-  // Also updates when the user navigates to another category.
+  // Select category from URL.
   useEffect(() => {
-    if (loading) {
-      return;
-    }
+    if (loading) return;
 
     if (catalogues.length === 0) {
       setActiveCategory("All");
@@ -136,12 +116,11 @@ const WallpaperCatalogue = () => {
         : ""
     );
 
-    setPageNumber(1);
     setNumPages(0);
     setPdfError("");
-  }, [catalogues, location.search, loading]);
+  }, [catalogues, requestedCategory, loading]);
 
-  // Build category list dynamically from uploaded catalogues.
+  // Available categories.
   const categories = useMemo(() => {
     const available = catalogues
       .map((item) => item.category || "Other")
@@ -150,34 +129,29 @@ const WallpaperCatalogue = () => {
     return ["All", ...new Set(available)];
   }, [catalogues]);
 
-  // Filter catalogues based on selected category.
+  // Filter catalogues.
   const filteredCatalogues = useMemo(() => {
-    if (activeCategory === "All") {
-      return catalogues;
-    }
+    if (activeCategory === "All") return catalogues;
 
     return catalogues.filter(
-      (item) =>
-        (item.category || "Other") === activeCategory
+      (item) => (item.category || "Other") === activeCategory
     );
   }, [catalogues, activeCategory]);
 
-  // Find currently selected catalogue.
-  const activeCatalogue = useMemo(() => {
-    return (
+  // Active catalogue.
+  const activeCatalogue = useMemo(
+    () =>
       filteredCatalogues.find(
         (item) => String(item._id) === String(activeCatalogueId)
       ) ||
       filteredCatalogues[0] ||
-      null
-    );
-  }, [filteredCatalogues, activeCatalogueId]);
+      null,
+    [filteredCatalogues, activeCatalogueId]
+  );
 
-  // Calculate price per wallpaper roll.
+  // Price per roll.
   const getPricePerRoll = (catalogue) => {
-    if (!catalogue) {
-      return 0;
-    }
+    if (!catalogue) return 0;
 
     if (
       catalogue.pricePerRoll !== null &&
@@ -189,22 +163,24 @@ const WallpaperCatalogue = () => {
     return Number(catalogue.ratePerSqFt || 0) * ROLL_COVERAGE;
   };
 
-  // Reset PDF viewer when the selected catalogue changes.
+  // Stable catalogue ID for PDF reset.
+  const activeCatalogueKey = activeCatalogue?._id
+    ? String(activeCatalogue._id)
+    : "";
+
+  // Reset PDF viewer when catalogue changes.
   useEffect(() => {
     setNumPages(0);
-    setPageNumber(1);
     setPdfError("");
-    setPdfLoading(Boolean(activeCatalogue));
-  }, [activeCatalogue?._id]);
+    setPdfLoading(Boolean(activeCatalogueKey));
+  }, [activeCatalogueKey]);
 
-  // PDF loading success.
   const onDocumentLoadSuccess = ({ numPages: totalPages }) => {
     setNumPages(totalPages);
     setPdfLoading(false);
     setPdfError("");
   };
 
-  // PDF loading error.
   const onDocumentLoadError = () => {
     setPdfLoading(false);
     setPdfError(
@@ -212,20 +188,17 @@ const WallpaperCatalogue = () => {
     );
   };
 
-  // Check whether a particular PDF page is selected.
-  const isDesignSelected = (catalogueId, selectedPage) => {
-    return selectedDesigns.some(
+  // Check selected design.
+  const isDesignSelected = (catalogueId, selectedPage) =>
+    selectedDesigns.some(
       (item) =>
         String(item.catalogueId) === String(catalogueId) &&
         Number(item.pageNumber) === Number(selectedPage)
     );
-  };
 
-  // Select or deselect a wallpaper design.
+  // Select or deselect design.
   const toggleDesign = (selectedPage) => {
-    if (!activeCatalogue) {
-      return;
-    }
+    if (!activeCatalogue) return;
 
     const catalogueId = String(activeCatalogue._id);
 
@@ -263,7 +236,7 @@ const WallpaperCatalogue = () => {
     ]);
   };
 
-  // Update selected design measurements.
+  // Update measurements.
   const updateMeasurement = (index, field, value) => {
     setSelectedDesigns((previous) =>
       previous.map((item, itemIndex) =>
@@ -274,47 +247,46 @@ const WallpaperCatalogue = () => {
     );
   };
 
-  // Remove selected design.
+  // Remove design.
   const removeDesign = (index) => {
     setSelectedDesigns((previous) =>
       previous.filter((_, itemIndex) => itemIndex !== index)
     );
   };
 
-  // Calculate area, rolls and amount for each design.
-  const quotationItems = useMemo(() => {
-    return selectedDesigns.map((item) => {
-      const width = Number(item.width);
-      const height = Number(item.height);
+  // Calculate quotation.
+  const quotationItems = useMemo(
+    () =>
+      selectedDesigns.map((item) => {
+        const width = Number(item.width);
+        const height = Number(item.height);
 
-      const validMeasurements =
-        Number.isFinite(width) &&
-        Number.isFinite(height) &&
-        width > 0 &&
-        height > 0;
+        const validMeasurements =
+          Number.isFinite(width) &&
+          Number.isFinite(height) &&
+          width > 0 &&
+          height > 0;
 
-      const area = validMeasurements
-        ? width * height
-        : 0;
+        const area = validMeasurements ? width * height : 0;
 
-      const rollsRequired = validMeasurements
-        ? Math.ceil(area / ROLL_COVERAGE)
-        : 0;
+        const rollsRequired = validMeasurements
+          ? Math.ceil(area / ROLL_COVERAGE)
+          : 0;
 
-      const amount =
-        rollsRequired * Number(item.pricePerRoll || 0);
+        const amount =
+          rollsRequired * Number(item.pricePerRoll || 0);
 
-      return {
-        ...item,
-        area,
-        rollsRequired,
-        amount,
-        validMeasurements
-      };
-    });
-  }, [selectedDesigns]);
+        return {
+          ...item,
+          area,
+          rollsRequired,
+          amount,
+          validMeasurements
+        };
+      }),
+    [selectedDesigns]
+  );
 
-  // Overall quotation calculations.
   const totalArea = quotationItems.reduce(
     (sum, item) => sum + item.area,
     0
@@ -330,7 +302,6 @@ const WallpaperCatalogue = () => {
     0
   );
 
-  // Indian currency formatting.
   const formatPrice = (value) =>
     `₹${Number(value || 0).toLocaleString("en-IN", {
       maximumFractionDigits: 2
@@ -384,7 +355,6 @@ const WallpaperCatalogue = () => {
       };
 
       const result = await createWallpaperQuotation(payload);
-
       const savedQuotation = result.quotation;
 
       const messageLines = [
@@ -469,22 +439,16 @@ const WallpaperCatalogue = () => {
           Loading wallpaper collections...
         </div>
       ) : error && catalogues.length === 0 ? (
-        <div className="wp-error-message">
-          {error}
-        </div>
+        <div className="wp-error-message">{error}</div>
       ) : catalogues.length === 0 ? (
         <div className="wp-empty-state">
           No wallpaper catalogues are available yet.
         </div>
       ) : (
         <>
-          {/* CATEGORY SECTION */}
           <section className="wp-category-section">
             <div className="wp-section-heading">
-              <span className="wp-eyebrow">
-                FIND YOUR STYLE
-              </span>
-
+              <span className="wp-eyebrow">FIND YOUR STYLE</span>
               <h2 className="wp-section-title">
                 Wallpaper Categories
               </h2>
@@ -517,7 +481,6 @@ const WallpaperCatalogue = () => {
                         : ""
                     );
 
-                    setPageNumber(1);
                     setNumPages(0);
                     setPdfError("");
                   }}
@@ -528,13 +491,11 @@ const WallpaperCatalogue = () => {
             </div>
           </section>
 
-          {/* CATALOGUE LIST */}
           <section className="wp-catalogue-browser">
             <div className="wp-section-heading">
               <span className="wp-eyebrow">
                 AVAILABLE COLLECTIONS
               </span>
-
               <h2 className="wp-section-title">
                 Choose a Catalogue
               </h2>
@@ -560,8 +521,6 @@ const WallpaperCatalogue = () => {
                       setActiveCatalogueId(
                         String(catalogue._id)
                       );
-
-                      setPageNumber(1);
                       setNumPages(0);
                       setPdfError("");
                     }}
@@ -583,7 +542,6 @@ const WallpaperCatalogue = () => {
             )}
           </section>
 
-          {/* PDF VIEWER */}
           {activeCatalogue && (
             <section className="wp-pdf-section">
               <div className="wp-pdf-heading">
@@ -636,7 +594,7 @@ const WallpaperCatalogue = () => {
                   {numPages > 0 && (
                     <div className="wp-pdf-page-grid">
                       {Array.from(
-                        new Array(numPages),
+                        { length: numPages },
                         (_, index) => index + 1
                       ).map((page) => {
                         const selected = isDesignSelected(
@@ -665,14 +623,10 @@ const WallpaperCatalogue = () => {
                             </span>
 
                             <span className="wp-pdf-page-footer">
-                              <span>
-                                Page {page}
-                              </span>
+                              <span>Page {page}</span>
 
                               <span className="wp-selection-indicator">
-                                {selected
-                                  ? "✓ Selected"
-                                  : "Select"}
+                                {selected ? "✓ Selected" : "Select"}
                               </span>
                             </span>
                           </button>
@@ -703,15 +657,12 @@ const WallpaperCatalogue = () => {
             </section>
           )}
 
-          {/* QUOTATION SECTION */}
           <section
             className="wp-quotation-section"
             id="wallpaper-quotation"
           >
             <div className="wp-section-heading">
-              <span className="wp-eyebrow">
-                YOUR SELECTION
-              </span>
+              <span className="wp-eyebrow">YOUR SELECTION</span>
 
               <h2 className="wp-section-title">
                 Measurements & Quotation
@@ -815,7 +766,6 @@ const WallpaperCatalogue = () => {
                     <div className="wp-design-calculation">
                       <div className="wp-calculation-item">
                         <span>Area</span>
-
                         <strong>
                           {item.validMeasurements
                             ? `${item.area.toFixed(2)} sq.ft.`
@@ -825,7 +775,6 @@ const WallpaperCatalogue = () => {
 
                       <div className="wp-calculation-item">
                         <span>Rolls required</span>
-
                         <strong>
                           {item.validMeasurements
                             ? item.rollsRequired
@@ -835,7 +784,6 @@ const WallpaperCatalogue = () => {
 
                       <div className="wp-calculation-item">
                         <span>Price per roll</span>
-
                         <strong>
                           {formatPrice(item.pricePerRoll)}
                         </strong>
@@ -843,10 +791,7 @@ const WallpaperCatalogue = () => {
 
                       <div className="wp-calculation-item wp-calculation-total">
                         <span>Design total</span>
-
-                        <strong>
-                          {formatPrice(item.amount)}
-                        </strong>
+                        <strong>{formatPrice(item.amount)}</strong>
                       </div>
                     </div>
                   </article>
@@ -854,12 +799,9 @@ const WallpaperCatalogue = () => {
               </div>
             )}
 
-            {/* QUOTATION SUMMARY */}
             <div className="wp-quotation-summary">
               <div className="wp-summary-heading">
-                <span className="wp-eyebrow">
-                  ESTIMATED COST
-                </span>
+                <span className="wp-eyebrow">ESTIMATED COST</span>
 
                 <h3 className="wp-section-title">
                   Quotation Summary
@@ -874,9 +816,7 @@ const WallpaperCatalogue = () => {
 
                 <div className="wp-summary-item">
                   <span>Total Area</span>
-                  <strong>
-                    {totalArea.toFixed(2)} sq.ft.
-                  </strong>
+                  <strong>{totalArea.toFixed(2)} sq.ft.</strong>
                 </div>
 
                 <div className="wp-summary-item">
@@ -886,9 +826,7 @@ const WallpaperCatalogue = () => {
 
                 <div className="wp-summary-item wp-summary-grand-total">
                   <span>Estimated Total</span>
-                  <strong>
-                    {formatPrice(grandTotal)}
-                  </strong>
+                  <strong>{formatPrice(grandTotal)}</strong>
                 </div>
               </div>
 
@@ -900,15 +838,12 @@ const WallpaperCatalogue = () => {
               </p>
             </div>
 
-            {/* CUSTOMER DETAILS FORM */}
             <form
               className="wp-customer-form"
               onSubmit={handleSubmitQuotation}
             >
               <div className="wp-section-heading">
-                <span className="wp-eyebrow">
-                  SEND YOUR ENQUIRY
-                </span>
+                <span className="wp-eyebrow">SEND YOUR ENQUIRY</span>
 
                 <h3 className="wp-section-title">
                   Your Contact Details
@@ -958,9 +893,7 @@ const WallpaperCatalogue = () => {
               </div>
 
               {error && (
-                <p className="wp-error-message">
-                  {error}
-                </p>
+                <p className="wp-error-message">{error}</p>
               )}
 
               {successMessage && (
