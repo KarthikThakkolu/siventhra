@@ -1,8 +1,6 @@
-
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const mongoose = require("mongoose");
 const http = require("http");
 const WebSocket = require("ws");
 const path = require("path");
@@ -23,38 +21,49 @@ const app = express();
 
 const PORT = process.env.PORT || 5000;
 
-/* =========================================================
-   FRONTEND CORS CONFIGURATION
-========================================================= */
+/* =========================================
+   CORS CONFIGURATION
+========================================= */
 
-// Add your production Netlify URL in FRONTEND_URL.
-// Multiple frontend URLs can be separated by commas.
+// Your deployed frontend
+const allowedOrigins = [
+  "https://siventhradecors.netlify.app",
+  "http://localhost:3000",
+  "http://localhost:5173"
+];
 
-const frontendOrigins = (
-  process.env.FRONTEND_URL ||
-  (process.env.NODE_ENV === "production"
-    ? ""
-    : "http://localhost:3000")
+// Also allow additional origins from Render environment variables
+const environmentOrigins = (
+  process.env.FRONTEND_URL || ""
 )
   .split(",")
   .map((url) => url.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
+const frontendOrigins = [
+  ...new Set([
+    ...allowedOrigins,
+    ...environmentOrigins
+  ])
+];
+
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow server-to-server requests without an Origin header.
+    // Allow requests without browser Origin headers
     if (!origin) {
       return callback(null, true);
     }
 
-    if (frontendOrigins.includes(origin.replace(/\/+$/, ""))) {
+    const normalizedOrigin = origin.replace(/\/+$/, "");
+
+    if (frontendOrigins.includes(normalizedOrigin)) {
       return callback(null, true);
     }
 
     console.error("Blocked CORS origin:", origin);
 
     return callback(
-      new Error(`Origin not allowed by CORS: ${origin}`)
+      new Error("Origin not allowed by CORS")
     );
   },
 
@@ -72,22 +81,15 @@ const corsOptions = {
     "Authorization"
   ],
 
-  exposedHeaders: [
-    "Content-Length",
-    "Content-Range",
-    "Accept-Ranges"
-  ],
-
   credentials: false,
-
   optionsSuccessStatus: 204
 };
 
-/* =========================================================
-   SECURITY AND MIDDLEWARE
-========================================================= */
+/* =========================================
+   MIDDLEWARE
+========================================= */
 
-// CORS must run before other middleware.
+// CORS must be before all API routes
 app.use(cors(corsOptions));
 
 app.use(
@@ -110,9 +112,9 @@ app.use(
   })
 );
 
-/* =========================================================
-   STATIC PDF AND IMAGE FILES
-========================================================= */
+/* =========================================
+   STATIC UPLOADS
+========================================= */
 
 const uploadsDirectory = path.join(
   __dirname,
@@ -150,61 +152,55 @@ app.use(
   })
 );
 
-/* =========================================================
-   BACKEND HEALTH CHECK
-========================================================= */
+/* =========================================
+   HEALTH CHECK
+========================================= */
 
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Siventhra backend is running",
-    environment: process.env.NODE_ENV || "development"
+    message: "Siventhra backend is running"
   });
 });
 
-/* =========================================================
+/* =========================================
    API ROUTES
-========================================================= */
+========================================= */
 
-// Feedback
-app.use(
-  "/api/feedback",
-  feedbackRoutes
-);
+// FEEDBACK API
+app.use("/api/feedback", feedbackRoutes);
 
-// Admin
-app.use(
-  "/api/admin",
-  adminRoutes
-);
+// ADMIN API
+app.use("/api/admin", adminRoutes);
 
-// Wallpaper catalogues
-app.use(
-  "/api/wallpapers",
-  wallpaperRoutes
-);
+// WALLPAPER API
+app.use("/api/wallpapers", wallpaperRoutes);
 
-// Wallpaper quotations
-app.use(
-  "/api/wallpaper-quotations",
-  quotationRoutes
-);
+// WALLPAPER QUOTATION API
+app.use("/api/wallpaper-quotations", quotationRoutes);
 
-/* =========================================================
+/* =========================================
    404 HANDLER
-========================================================= */
+========================================= */
 
 app.use((req, res) => {
+  console.error(
+    "API endpoint not found:",
+    req.method,
+    req.originalUrl
+  );
+
   res.status(404).json({
     success: false,
     message: "API endpoint not found",
+    method: req.method,
     path: req.originalUrl
   });
 });
 
-/* =========================================================
-   ERROR HANDLER
-========================================================= */
+/* =========================================
+   GLOBAL ERROR HANDLER
+========================================= */
 
 app.use((error, req, res, next) => {
   console.error("Backend error:", error);
@@ -219,9 +215,9 @@ app.use((error, req, res, next) => {
   });
 });
 
-/* =========================================================
+/* =========================================
    HTTP SERVER AND WEBSOCKET
-========================================================= */
+========================================= */
 
 const server = http.createServer(app);
 
@@ -248,9 +244,9 @@ wss.on("connection", (socket) => {
   });
 });
 
-/* =========================================================
-   INITIAL ADMIN ACCOUNT
-========================================================= */
+/* =========================================
+   CREATE INITIAL ADMIN
+========================================= */
 
 const createInitialAdmin = async () => {
   const username = process.env.ADMIN_USERNAME;
@@ -283,9 +279,9 @@ const createInitialAdmin = async () => {
   }
 };
 
-/* =========================================================
+/* =========================================
    START SERVER
-========================================================= */
+========================================= */
 
 const startServer = async () => {
   try {
@@ -295,12 +291,20 @@ const startServer = async () => {
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(
-        `Siventhra backend listening on port ${PORT}`
+        `Siventhra backend running on port ${PORT}`
       );
 
       console.log(
         "Allowed frontend origins:",
         frontendOrigins
+      );
+
+      console.log(
+        "Feedback API: /api/feedback"
+      );
+
+      console.log(
+        "Admin API: /api/admin"
       );
 
       console.log(
@@ -312,13 +316,14 @@ const startServer = async () => {
       );
 
       console.log(
-        "PDF storage: /uploads"
+        "Uploads: /uploads"
       );
 
       console.log(
         "WebSocket: /ws"
       );
     });
+
   } catch (error) {
     console.error(
       "Server startup failed:",

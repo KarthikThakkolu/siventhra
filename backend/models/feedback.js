@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const feedbackSchema = new mongoose.Schema(
@@ -57,11 +56,10 @@ const feedbackSchema = new mongoose.Schema(
       max: 5
     },
 
-    images: [
-      {
-        type: String
-      }
-    ]
+    images: {
+      type: [String],
+      default: []
+    }
   },
   {
     timestamps: true

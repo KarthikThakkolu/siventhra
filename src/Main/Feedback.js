@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -20,6 +19,7 @@ import {
 
 import "./Feedback.css";
 
+// Render backend URL
 const API_URL = (
   process.env.REACT_APP_API_URL ||
   "https://siventhra-izsh.onrender.com"
@@ -122,6 +122,7 @@ const Feedback = () => {
     }));
   };
 
+  // IMAGE UPLOAD
   const handleImageUpload = (e) => {
     const selectedFiles = Array.from(e.target.files || []);
     const remainingSlots = 5 - images.length;
@@ -137,8 +138,14 @@ const Feedback = () => {
     const validFiles = selectedFiles
       .slice(0, remainingSlots)
       .filter((file) => {
-        if (!file.type.startsWith("image/")) {
-          alert(`${file.name} is not a valid image.`);
+        const allowedTypes = [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+          alert(`${file.name} is not a valid JPG, PNG or WEBP image.`);
           return false;
         }
 
@@ -156,9 +163,11 @@ const Feedback = () => {
     }));
 
     setImages((prev) => [...prev, ...newImages]);
+
     e.target.value = "";
   };
 
+  // REMOVE IMAGE
   const removeImage = (index) => {
     setImages((prev) => {
       const selectedImage = prev[index];
@@ -171,11 +180,13 @@ const Feedback = () => {
     });
   };
 
+  // SUBMIT FEEDBACK
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (isSubmitting) return;
 
+    // FRONTEND VALIDATION
     if (!formData.name.trim()) {
       alert("Please enter your name.");
       return;
@@ -206,7 +217,7 @@ const Feedback = () => {
       return;
     }
 
-    if (!rating) {
+    if (!rating || rating < 1 || rating > 5) {
       alert("Please select your overall rating.");
       return;
     }
@@ -219,62 +230,102 @@ const Feedback = () => {
     setIsSubmitting(true);
 
     try {
+      // CHECK API URL
+      if (!API_URL) {
+        throw new Error("Backend API URL is missing.");
+      }
+
+      // CREATE FORMDATA
       const data = new FormData();
 
-      Object.entries(formData).forEach(([key, value]) => {
-        data.append(key, String(value));
-      });
-
+      data.append("name", formData.name.trim());
+      data.append("phone", formData.phone.trim());
+      data.append("email", formData.email.trim().toLowerCase());
+      data.append("city", formData.city.trim());
+      data.append("service", formData.service);
+      data.append("date", formData.date || "");
+      data.append("feedback", formData.feedback.trim());
+      data.append("recommend", String(formData.recommend));
       data.append("rating", String(rating));
 
+      // APPEND IMAGES
       images.forEach((image) => {
         data.append("images", image.file);
       });
 
+      console.log("Submitting feedback to:", `${API_URL}/api/feedback`);
+
+      // SEND REQUEST
       const response = await fetch(`${API_URL}/api/feedback`, {
         method: "POST",
         body: data
       });
 
-      const contentType = response.headers.get("content-type") || "";
+      // READ SERVER RESPONSE
+      const responseText = await response.text();
 
-      if (!contentType.includes("application/json")) {
+      let result = {};
+
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch (parseError) {
+        console.error("Invalid server response:", responseText);
+
         throw new Error(
-          `Unexpected server response (${response.status}).`
+          `Server returned an unexpected response. HTTP status: ${response.status}.`
         );
       }
 
-      const result = await response.json();
+      console.log("Feedback API response:", response.status, result);
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Failed to submit feedback.");
+      // HANDLE BACKEND ERRORS
+      if (!response.ok || result.success === false) {
+        throw new Error(
+          result.message ||
+          `Feedback submission failed. HTTP status: ${response.status}.`
+        );
       }
 
+      // SUCCESS
       alert(
         result.message ||
         "Thank you! Your feedback has been submitted successfully."
       );
 
+      // CLEAR IMAGE PREVIEWS
       images.forEach((image) => {
-        URL.revokeObjectURL(image.preview);
+        if (image.preview) {
+          URL.revokeObjectURL(image.preview);
+        }
       });
 
+      // RESET FORM
       setFormData(initialForm);
       setRating(0);
       setHover(0);
       setImages([]);
+
     } catch (error) {
       console.error("Feedback submission error:", error);
 
-      alert(
-        error.message ||
-        "Something went wrong while submitting your feedback."
-      );
+      let errorMessage = error.message;
+
+      if (
+        error instanceof TypeError ||
+        error.message === "Failed to fetch"
+      ) {
+        errorMessage =
+          "Cannot connect to the Siventhra server. Please check the backend URL, Render server status and CORS settings.";
+      }
+
+      alert(`Failed to submit feedback: ${errorMessage}`);
+
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // REVIEW CAROUSEL
   const currentReview = feedbackData[activeReview];
 
   const showPreviousReview = () => {
@@ -615,7 +666,7 @@ const Feedback = () => {
                 />
               </div>
 
-              {/* UPLOAD */}
+              {/* IMAGE UPLOAD */}
               <div className="feedback-upload-section">
                 <label className="feedback-form-label">
                   Add Project Images
