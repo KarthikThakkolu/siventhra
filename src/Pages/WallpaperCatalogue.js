@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -12,6 +13,7 @@ import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import "./WallpaperSystem.css";
 
+// Use the locally hosted PDF.js worker.
 pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.mjs`;
 
 const ROLL_COVERAGE = 50;
@@ -54,6 +56,7 @@ const WallpaperCatalogue = () => {
   const [numPages, setNumPages] = useState(0);
   const [pdfLoading, setPdfLoading] = useState(false);
   const [pdfError, setPdfError] = useState("");
+  const [pdfProgress, setPdfProgress] = useState("");
 
   const [selectedDesigns, setSelectedDesigns] = useState([]);
   const [customerName, setCustomerName] = useState("");
@@ -66,23 +69,35 @@ const WallpaperCatalogue = () => {
 
   // Load catalogues.
   useEffect(() => {
+    let isMounted = true;
+
     const loadCatalogues = async () => {
       try {
         setLoading(true);
         setError("");
 
         const data = await getWallpapers();
-        setCatalogues(Array.isArray(data) ? data : []);
+
+        if (isMounted) {
+          setCatalogues(Array.isArray(data) ? data : []);
+        }
       } catch (err) {
-        setError(
-          err.message || "Unable to load wallpaper catalogues."
-        );
+        if (isMounted) {
+          console.error("Wallpaper catalogue loading error:", err);
+          setError(err.message || "Unable to load wallpaper catalogues.");
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     loadCatalogues();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Select category from URL.
@@ -118,6 +133,7 @@ const WallpaperCatalogue = () => {
 
     setNumPages(0);
     setPdfError("");
+    setPdfProgress("");
   }, [catalogues, requestedCategory, loading]);
 
   // Available categories.
@@ -168,24 +184,79 @@ const WallpaperCatalogue = () => {
     ? String(activeCatalogue._id)
     : "";
 
+  // PDF URL.
+  const activePdfUrl = activeCatalogue
+    ? getPdfUrl(activeCatalogue.pdfFile)
+    : "";
+
   // Reset PDF viewer when catalogue changes.
   useEffect(() => {
     setNumPages(0);
     setPdfError("");
+    setPdfProgress("");
     setPdfLoading(Boolean(activeCatalogueKey));
-  }, [activeCatalogueKey]);
 
+    if (activeCatalogueKey) {
+      console.log("Selected catalogue:", activeCatalogue?.name);
+      console.log("PDF file path:", activeCatalogue?.pdfFile);
+      console.log("PDF URL:", activePdfUrl);
+      console.log("PDF.js version:", pdfjs.version);
+      console.log("PDF worker URL:", pdfjs.GlobalWorkerOptions.workerSrc);
+    }
+  }, [activeCatalogueKey, activePdfUrl]);
+
+  // PDF successfully loaded.
   const onDocumentLoadSuccess = ({ numPages: totalPages }) => {
+    console.log("PDF loaded successfully.");
+    console.log("Total PDF pages:", totalPages);
+
     setNumPages(totalPages);
     setPdfLoading(false);
     setPdfError("");
+    setPdfProgress("");
   };
 
-  const onDocumentLoadError = () => {
+  // PDF loading failed.
+  const onDocumentLoadError = (error) => {
+    console.error("PDF DOCUMENT LOAD ERROR:", error);
+    console.error("PDF error details:", error?.stack || error);
+
     setPdfLoading(false);
     setPdfError(
-      "Unable to open this PDF. Please try another catalogue."
+      `PDF loading failed: ${error?.message || "Unknown error"}`
     );
+  };
+
+  // PDF source failed.
+  const onDocumentSourceError = (error) => {
+    console.error("PDF SOURCE ERROR:", error);
+    console.error("PDF source error details:", error?.stack || error);
+
+    setPdfLoading(false);
+    setPdfError(
+      `PDF source failed: ${error?.message || "Unknown error"}`
+    );
+  };
+
+  // PDF source received.
+  const onDocumentSourceSuccess = () => {
+    console.log("PDF source received successfully.");
+  };
+
+  // PDF download progress.
+  const onDocumentLoadProgress = ({ loaded, total }) => {
+    if (total) {
+      const percentage = Math.round((loaded / total) * 100);
+
+      console.log(
+        `PDF loading progress: ${percentage}% (${loaded}/${total})`
+      );
+
+      setPdfProgress(`Downloading PDF: ${percentage}%`);
+    } else {
+      console.log("PDF loading bytes:", loaded);
+      setPdfProgress("Downloading PDF...");
+    }
   };
 
   // Check selected design.
@@ -202,10 +273,7 @@ const WallpaperCatalogue = () => {
 
     const catalogueId = String(activeCatalogue._id);
 
-    const exists = isDesignSelected(
-      catalogueId,
-      selectedPage
-    );
+    const exists = isDesignSelected(catalogueId, selectedPage);
 
     if (exists) {
       setSelectedDesigns((previous) =>
@@ -404,6 +472,8 @@ const WallpaperCatalogue = () => {
         "noopener,noreferrer"
       );
     } catch (err) {
+      console.error("Wallpaper quotation submission error:", err);
+
       setError(
         err.message || "Unable to submit quotation."
       );
@@ -449,6 +519,7 @@ const WallpaperCatalogue = () => {
           <section className="wp-category-section">
             <div className="wp-section-heading">
               <span className="wp-eyebrow">FIND YOUR STYLE</span>
+
               <h2 className="wp-section-title">
                 Wallpaper Categories
               </h2>
@@ -483,6 +554,7 @@ const WallpaperCatalogue = () => {
 
                     setNumPages(0);
                     setPdfError("");
+                    setPdfProgress("");
                   }}
                 >
                   {item}
@@ -496,6 +568,7 @@ const WallpaperCatalogue = () => {
               <span className="wp-eyebrow">
                 AVAILABLE COLLECTIONS
               </span>
+
               <h2 className="wp-section-title">
                 Choose a Catalogue
               </h2>
@@ -521,8 +594,10 @@ const WallpaperCatalogue = () => {
                       setActiveCatalogueId(
                         String(catalogue._id)
                       );
+
                       setNumPages(0);
                       setPdfError("");
+                      setPdfProgress("");
                     }}
                   >
                     <span className="wp-catalogue-option-name">
@@ -565,9 +640,7 @@ const WallpaperCatalogue = () => {
                   </span>
 
                   <strong>
-                    {formatPrice(
-                      getPricePerRoll(activeCatalogue)
-                    )}
+                    {formatPrice(getPricePerRoll(activeCatalogue))}
                   </strong>
                 </div>
               </div>
@@ -579,66 +652,93 @@ const WallpaperCatalogue = () => {
               )}
 
               <div className="wp-pdf-viewer">
-                <Document
-                  key={activeCatalogue._id}
-                  file={getPdfUrl(activeCatalogue.pdfFile)}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                  onLoadError={onDocumentLoadError}
-                  loading={
-                    <div className="wp-loading-state">
-                      Loading PDF catalogue...
-                    </div>
-                  }
-                  onSourceError={onDocumentLoadError}
-                >
-                  {numPages > 0 && (
-                    <div className="wp-pdf-page-grid">
-                      {Array.from(
-                        { length: numPages },
-                        (_, index) => index + 1
-                      ).map((page) => {
-                        const selected = isDesignSelected(
-                          activeCatalogue._id,
-                          page
-                        );
+                {activePdfUrl ? (
+                  <Document
+                    key={activeCatalogueKey}
+                    file={activePdfUrl}
+                    onLoadSuccess={onDocumentLoadSuccess}
+                    onLoadError={onDocumentLoadError}
+                    onSourceError={onDocumentSourceError}
+                    onSourceSuccess={onDocumentSourceSuccess}
+                    onLoadProgress={onDocumentLoadProgress}
+                    loading={
+                      <div className="wp-loading-state">
+                        Loading PDF catalogue...
+                      </div>
+                    }
+                    error={
+                      <div className="wp-error-message">
+                        Unable to display this PDF catalogue.
+                      </div>
+                    }
+                    noData={
+                      <div className="wp-error-message">
+                        No PDF file was provided.
+                      </div>
+                    }
+                  >
+                    {numPages > 0 && (
+                      <div className="wp-pdf-page-grid">
+                        {Array.from(
+                          { length: numPages },
+                          (_, index) => index + 1
+                        ).map((page) => {
+                          const selected = isDesignSelected(
+                            activeCatalogue._id,
+                            page
+                          );
 
-                        return (
-                          <button
-                            type="button"
-                            key={page}
-                            className={`wp-pdf-page-card ${
-                              selected
-                                ? "wp-pdf-page-selected"
-                                : ""
-                            }`}
-                            onClick={() => toggleDesign(page)}
-                          >
-                            <span className="wp-pdf-page-preview">
-                              <Page
-                                pageNumber={page}
-                                width={190}
-                                renderTextLayer={false}
-                                renderAnnotationLayer={false}
-                              />
-                            </span>
-
-                            <span className="wp-pdf-page-footer">
-                              <span>Page {page}</span>
-
-                              <span className="wp-selection-indicator">
-                                {selected ? "✓ Selected" : "Select"}
+                          return (
+                            <button
+                              type="button"
+                              key={page}
+                              className={`wp-pdf-page-card ${
+                                selected
+                                  ? "wp-pdf-page-selected"
+                                  : ""
+                              }`}
+                              onClick={() => toggleDesign(page)}
+                            >
+                              <span className="wp-pdf-page-preview">
+                                <Page
+                                  pageNumber={page}
+                                  width={190}
+                                  renderTextLayer={false}
+                                  renderAnnotationLayer={false}
+                                  onRenderError={(renderError) => {
+                                    console.error(
+                                      `PDF page ${page} render error:`,
+                                      renderError
+                                    );
+                                  }}
+                                />
                               </span>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </Document>
 
-                {pdfLoading && (
+                              <span className="wp-pdf-page-footer">
+                                <span>Page {page}</span>
+
+                                <span className="wp-selection-indicator">
+                                  {selected ? "✓ Selected" : "Select"}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </Document>
+                ) : (
+                  <div className="wp-error-message">
+                    PDF URL is missing for this catalogue.
+                  </div>
+                )}
+
+                {pdfLoading && !pdfError && (
                   <div className="wp-loading-state">
                     Preparing PDF catalogue...
+                    {pdfProgress && (
+                      <p>{pdfProgress}</p>
+                    )}
                   </div>
                 )}
 
